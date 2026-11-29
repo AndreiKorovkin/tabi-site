@@ -603,8 +603,8 @@ var TARGETS = {
   }
   function dbState(db) { var sh = db / DB_QUOTA; return !ok_(db) ? ["", "нет данных"] : sh < TARGETS.dbShareMax ? ["good", "в норме"] : db < DB_WORK ? ["warn", "выше цели"] : ["crit", "у предела"]; }
   // Люди без ключа карты за период — разные люди: сервер отдаёт пары [день, обезличенная метка человека].
-  function nokeyPeople(R) {
-    var from = R.days[R.a], to = R.days[R.b], seen = {};
+  function nokeyPeople(R, a) {
+    var from = R.days[a == null ? R.a : a], to = R.days[R.b], seen = {};
     ((ST.ser && ST.ser.nokey) || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) seen[x[1]] = 1; });
     return Object.keys(seen).length;
   }
@@ -614,9 +614,13 @@ var TARGETS = {
     var has = V("gp_installs").some(function (x) { return x != null; }), from = R.days[R.a], to = R.days[R.b], cc = {};
     ((ST.ser && ST.ser.gp_cc) || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) cc[x[1]] = (cc[x[1]] || 0) + (+x[2] || 0); });
     var top = Object.keys(cc).sort(function (x, y) { return cc[y] - cc[x]; }).slice(0, 3).map(function (k) { return ccName(k).replace(/^[A-Z]{2} · /, "") + " — " + num(cc[k]); });
-    var l = has ? lastOf("gp_installs", R.a, R.b) : null;
+    var l = has ? lastOf("gp_installs", R.a, R.b) : null,
+      // Отчёты Google отстают на несколько суток (29.11.2026: число до последнего дня отчёта читалось как все установки —
+      // 27 при 175 установках рекламы за 23–28.11): день отчёта — первым, и знак, если отчёт старше двух суток.
+      lag = l ? R.b - l.i : 0;
     return { l: "Установки по Google Play", v: has ? num(sum("gp_installs", R.a, R.b)) : "—", k: has ? "gp_installs" : null,
-      s: !has ? "Отчёты Google ещё не пришли." : (top.length ? top.join(", ") : "по странам — нет данных") + (l ? "; последний день отчёта — " + dShort(R.days[l.i]) : ""),
+      st: l && lag > 2 ? ["warn", "отчёт Google только по " + dShort(R.days[l.i])] : null,
+      s: !has ? "Отчёты Google ещё не пришли." : (l ? "по отчёту Google до " + dShort(R.days[l.i]) + " включительно; " : "") + (top.length ? top.join(", ") : "по странам — нет данных"),
       def: "Установки Tabi за период по ежедневным отчётам Google Play: столбец «Daily User Installs», то есть новые установки учётными записями Google. Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой около двух суток, поэтому последние дни периода могут быть пусты. Сюда входят и проверочные устройства Google." };
   }
   function renderKpis(R) {
@@ -676,8 +680,10 @@ var TARGETS = {
         { l: "Ошибки за сутки", v: num(errY), k: "errors", st: errY <= TARGETS.errorsPerDay && errT <= TARGETS.errorsPerDay ? ["good", "в норме"] : ["crit", "есть ошибки"],
           s: "сегодня — " + num(errT) + ", за период — " + num(sum("errors", a, b)),
           def: "Ошибки приложения у настоящих людей и до входа в учётную запись за прошедшие полные сутки по пражскому времени." },
-        { l: "Люди без ключа карты", v: num(refP), k: "map_key_refusals", st: refP <= TARGETS.mapKeyRefusalsPerDay ? ["good", "в норме"] : ["crit", "есть люди без ключа"],
-          s: "выдано ключей — " + num(sum("map_keys", a, b)),
+        // Знак — по последним двум суткам периода (29.11.2026: прежде число за весь период сравнивалось с пределом на сутки, и
+        // люди дней давно исправленной ошибки держали знак красным).
+        { l: "Люди без ключа карты", v: num(refP), k: "map_key_refusals", st: nokeyPeople(R, Math.max(R.a, b - 1)) <= TARGETS.mapKeyRefusalsPerDay ? ["good", "в норме за двое суток"] : ["crit", "есть люди без ключа за двое суток"],
+          s: "за двое суток — " + num(nokeyPeople(R, Math.max(R.a, b - 1))) + " · выдано ключей — " + num(sum("map_keys", a, b)),
           def: "Сколько разных настоящих людей за период открывали приложение на телефоне, который к концу сеанса и ещё через 10 минут не получил ключа карты. Без ключа у человека пусты карта, коллекция и карточки мест. Дни до начала хранения сеансов (21 сутки) считаются по журналу ключа: отказ, за которым ключ не выдан в следующие 10 минут." },
         { l: "Размер базы", v: ok_(db) ? num1(db) + " МБ" : "—", k: "db_mb", st: dbState(db), s: ok_(db) ? pct(db / DB_QUOTA) + " из " + num(DB_QUOTA) + " МБ" : "",
           def: "Размер базы по счёту Supabase. Квота — " + num(DB_QUOTA) + " МБ, рабочий предел записи — " + num(DB_WORK) + " МБ; цель — меньше " + pct(TARGETS.dbShareMax) + " квоты." },
