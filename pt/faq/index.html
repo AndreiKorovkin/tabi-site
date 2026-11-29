@@ -20,6 +20,7 @@
 <meta name="theme-color" content="#121010">
 <meta name="color-scheme" content="dark light">
 <script>try{localStorage.getItem("tabiTheme")==="light"&&document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest("a[hreflang]");if(a)try{localStorage.setItem("tabiLang",a.getAttribute("hreflang"))}catch(x){}},true);</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">

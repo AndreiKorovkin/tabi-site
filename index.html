@@ -20,6 +20,7 @@
 <meta name="theme-color" content="#121010">
 <meta name="color-scheme" content="dark light">
 <script>try{localStorage.getItem("tabiTheme")==="light"&&document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>try{var S=["cs", "de", "es", "fr", "it", "ja", "ko", "pt", "ru"],s=localStorage.getItem("tabiLang"),l=s||String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();if(S.indexOf(l)>=0)location.replace("/"+l+"/"+location.search+location.hash)}catch(x){}document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest("a[hreflang]");if(a)try{localStorage.setItem("tabiLang",a.getAttribute("hreflang"))}catch(x){}},true);</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
