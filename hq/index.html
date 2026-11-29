@@ -897,7 +897,7 @@ var TARGETS = {
     var P = [
       ["Финансы", "Сколько Tabi зарабатывает.", [["Подписчиков Tabi Plus", num(money.plus_active)], ["Платили когда-либо", num(ov.payers)], ["Оплаченных покупок за период", num(paid)],
         ["Роликов за период", num(money.ads && money.ads.n)], ["Монет у людей", num(money.coins_total)]]],
-      ["Люди", "Сколько людей пользуются Tabi и возвращаются.", [["Людей всего", num(ov.users)], ["Заходили за 7 дней", num(ov.active7)], ["Заходили за 30 дней", num(ov.active30)],
+      ["Люди", "Сколько людей пользуются Tabi и возвращаются.", [["Людей всего", num(ov.users)], ["Из них гостей", ov.guests == null ? "—" : num(ov.guests)], ["Заходили за 7 дней", num(ov.active7)], ["Заходили за 30 дней", num(ov.active30)],
         ["Удержание D7 по периоду", ret7 && ret7.of ? pct(ret7.back / ret7.of) + " из " + num(ret7.of) : "—"]]],
       ["Процессы", "Насколько надёжно работают приложение и сервер.", [["Ошибок за период", ST.ser ? num(sum("errors", R.a, R.b)) : "—"],
         ["Людей без ключа карты за период", ST.ser ? num(nokeyPeople(R)) : "—"], ["Запуск приложения, медиана", ok_(eng.ready_ms) ? num(eng.ready_ms) + " мс" : "—"],
@@ -977,7 +977,7 @@ var TARGETS = {
     var kids = [funnelBlock(R)];
     $("sumApp").textContent = ov ? cnt(ov.users, ["человек", "человека", "человек"]) + " всего" + (e ? ", " + cnt(e.sessions, ["сеанс", "сеанса", "сеансов"]) + " " + perNote() : "") + "." : "";
     if (ov) {
-      kids.push(block("Учётные записи", [tiles([["Людей всего", num(ov.users)], ["Открывали приложение", num(ov.seen)], ["Заходили за 7 дней", num(ov.active7)], ["Заходили за 30 дней", num(ov.active30)],
+      kids.push(block("Учётные записи", [tiles([["Людей всего", num(ov.users)], ["Из них гостей", ov.guests == null ? "—" : num(ov.guests)], ["Открывали приложение", num(ov.seen)], ["Заходили за 7 дней", num(ov.active7)], ["Заходили за 30 дней", num(ov.active30)],
         ["Платили когда-либо", num(ov.payers)], ["С подпиской сейчас", num(ov.plus)], ["Удалили учётную запись", num(ov.gone)], ["Выключили статистику", num(ov.opt_out)]])]));
     } else kids.push(line("Сводка приложения не загрузилась: " + failText(cur.ov), true));
     if (e) {

@@ -41,7 +41,7 @@
 
 <section id="main">
 <h1>Zásady ochrany soukromí Tabi</h1>
-<p class="sub">Znění ze dne 27. listopadu 2026 (první znění: 27. září 2026).</p>
+<p class="sub">Znění ze dne 29. listopadu 2026 (první znění: 27. září 2026).</p>
 
 <h2>Kdo jsme</h2>
 <p>Tabi je aplikace pro cestovatele, ve které si sbíráte navštívená místa. Vývojář: Andrei Korovkin. Kontakt: <a href="mailto:support@tabimobile.com">support@tabimobile.com</a>.</p>
@@ -72,7 +72,7 @@
 
 <h2>Společné pro aplikaci a web</h2>
 <ul>
-<li><b>Účet.</b> Tabi lze používat jen s účtem: přihlášení e-mailem, přes Google nebo Facebook; ukládá se vaše e-mailová adresa. Váš účet má přezdívku pro žebříčky: aplikace přidělí náhodnou a vy ji můžete změnit; ostatní lidé vidí jen přezdívku a číslo v žebříčcích.</li>
+<li><b>Účet.</b> Tabi lze používat jako host nebo s účtem. Host dostane anonymní účet bez e-mailové adresy: je uložen na serveru a otevřít ho může jen tento telefon. Účet znamená přihlášení e-mailem, přes Google nebo Facebook; ukládá se vaše e-mailová adresa. Váš účet má přezdívku pro žebříčky: aplikace přidělí náhodnou a vy ji můžete změnit; ostatní lidé vidí jen přezdívku a číslo v žebříčcích.</li>
 <li><b>E-maily.</b> Novinky Tabi posíláme e-mailem jen s vaším souhlasem: zaškrtávací políčko při přihlášení nebo přepínač v nastavení; odhlásit se můžete v každém takovém e-mailu nebo v nastavení. Servisní e-maily — přihlašovací kódy, povinné aktualizace, zabezpečení účtu, změny podmínek, připomenutí, že brzy končí předplatné s vypnutým obnovením — se posílají bez zvláštního souhlasu. Zprávy týmu Tabi se zobrazují i v aplikaci.</li>
 <li><b>Zprávy podpoře.</b> Pokud nám napíšete v aplikaci („Kontaktujte nás“) nebo na support@tabimobile.com, uchováváme vaše zprávy, odpovědi týmu Tabi, typ požadavku a vaši e-mailovou adresu a s první zprávou z aplikace i verzi Tabi, model telefonu, verzi Androidu a jazyk aplikace. Potřebujeme to, abychom vám mohli odpovědět a opravit problémy. Tyto zprávy čtou jen vývojáři a moderátoři Tabi; nepředávají se reklamním sítím ani třetím stranám.</li>
 </ul>
@@ -87,7 +87,7 @@
 <p>Databáze — Supabase, EU (Frankfurt). Web aplikace (tabimobile.com) — GitHub Pages. E-maily s přihlašovacími kódy odesílá Resend (EU, Irsko), který dostává jen e-mailovou adresu a text zprávy. E-maily na adresu podpory přijímá a odpovědi na ně, novinky i servisní e-maily odesílá tentýž Resend. Cloudflare Turnstile ověřuje, že se přihlašuje člověk, a ne program. Google Play Integrity ověřuje, že aplikace a telefon jsou pravé (Google dostává údaje o zařízení a aplikaci). Když si vyžádáte popis místa ve svém jazyce, překlad provádí model Claude společnosti Anthropic (USA): dostává jen text popisu z Wikipedie, název místa a cílový jazyk, bez vašich osobních údajů. Popisy míst pocházejí z naší vlastní kopie úvodů článků Wikipedie; pokud kopie pro místo ještě není, telefon si popis vyžádá přímo od Wikipedie (Wikimedia Foundation, USA), která dostane IP adresu telefonu a název článku, ale ne váš účet ani vaši polohu. Přihlášení přes Google zajišťuje Google, přihlášení přes Facebook společnost Meta. Data se přenášejí šifrovaným spojením (HTTPS).</p>
 
 <h2>Jak dlouho data uchováváme</h2>
-<p>Dokud máte účet, včetně zpráv podpoře: smažou se spolu s účtem. Diagnostický deník — 14 dní, podrobné relace používání — nejvýše 21 dní na serveru. Dřívější anonymní účty bez jediné návštěvy a trasy se smažou po 30 dnech nečinnosti. Účty zablokované za porušení podmínek používání (výhrůžky, vydírání, podvod) a data s nimi spojená uchováváme čtyři roky od zablokování jako důkaz k ochraně našich práv; poté se smažou. Body odeslané stránkou pro počítač před přihlášením se uchovávají 30 dní, pokud se nepřihlásíte dříve.</p>
+<p>Dokud máte účet, včetně zpráv podpoře: smažou se spolu s účtem. Diagnostický deník — 14 dní, podrobné relace používání — nejvýše 21 dní na serveru. Anonymní účet hosta se smaže se všemi daty po 180 dnech, během nichž aplikace nebyla ani jednou otevřena. Účty zablokované za porušení podmínek používání (výhrůžky, vydírání, podvod) a data s nimi spojená uchováváme čtyři roky od zablokování jako důkaz k ochraně našich práv; poté se smažou. Body odeslané stránkou pro počítač před přihlášením se uchovávají 30 dní, pokud se nepřihlásíte dříve.</p>
 
 <h2>Vaše práva</h2>
 <p>Přístup k poloze a fotkám můžete kdykoli vypnout v nastavení telefonu, odhlásit se a smazat účet se všemi daty (viz níže).</p>
@@ -104,6 +104,7 @@
 <section id="delete">
 <h2>Smazání účtu</h2>
 <p><b>V aplikaci nebo na webu:</b> v aplikaci — Nastavení → úplně dole „Smazat účet“; na webu — tabimobile.com/account, úplně dole „Smazat účet“; poté kód z e-mailu. Účet se hned uzavře a za 30 dní se smaže spolu s výjimečnými místy ve vaší sbírce, trasou, místy pobytu, zeměmi, městy, záznamy z fotek, body mediálních souborů z počítače, mincemi, zařízeními, deníky i samotným účtem. Po smazání zůstávají jen anonymizované souhrny — počet dní a relací v aplikaci, nákupy bez čísel objednávek a denní součty mincí podle druhu — bez čísla účtu, zařízení, míst a času přesnějšího než den. Pokud byly statistiky používání vypnuté, souhrny používání se neuchovávají. Přihlášení během těchto 30 dní smazání zruší. Obnovování předplatného Tabi Plus se při smazání zruší.</p>
+<p><b>Host:</b> v aplikaci — Nastavení → úplně dole „Smazat moje data“. Data se smažou hned a natrvalo, bez kódu.</p>
 <p><b>Bez aplikace:</b> napište na <a href="mailto:support@tabimobile.com?subject=Tabi%20account%20deletion">support@tabimobile.com</a> s předmětem „Smazání účtu Tabi“ a uveďte e-mail svého účtu. Účet smažeme do 30 dní.</p>
 </section>
 </main>
