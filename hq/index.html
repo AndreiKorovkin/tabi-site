@@ -211,6 +211,10 @@ dialog.win .pc-b{display:grid;gap:16px}
       <summary><h2>Сайт</h2><span class="sum" id="sumSite"></span><span class="tg"></span></summary>
       <div class="sec-b"><div class="sec-in" id="secSite"></div></div>
     </details>
+    <details class="sec" data-k="mkt">
+      <summary><h2>Маркетинг</h2><span class="sum" id="sumMkt"></span><span class="tg"></span></summary>
+      <div class="sec-b"><div class="sec-in" id="secMkt"></div></div>
+    </details>
     <details class="sec" data-k="app">
       <summary><h2>Приложение</h2><span class="sum" id="sumApp"></span><span class="tg"></span></summary>
       <div class="sec-b"><div class="sec-in" id="secApp"></div></div>
@@ -442,8 +446,8 @@ var TARGETS = {
     if (ST.per[p]) return Promise.resolve(ST.per[p]);
     var d = PER[p].p;
     return Promise.all([rpc("stat_site", { p_days: d }), rpc("stat_overview", { p_days: d }), rpc("stat_engage", { p_days: d }),
-      rpc("stat_money", { p_days: d }), rpc("stat_errors", { p_days: PER[p].e })]).then(function (r) {
-      var o = { site: r[0], ov: r[1], eng: r[2], money: r[3], err: r[4] };
+      rpc("stat_money", { p_days: d }), rpc("stat_errors", { p_days: PER[p].e }), rpc("stat_marketing", { p_days: d })]).then(function (r) {
+      var o = { site: r[0], ov: r[1], eng: r[2], money: r[3], err: r[4], mkt: r[5] };
       // Удачный ответ хранится до «Обновить»; неудачный запрос при следующем выборе периода повторяется.
       r.every(function (x) { return x.kind === "ok"; }) && (ST.per[p] = o);
       return o;
@@ -461,7 +465,7 @@ var TARGETS = {
       var p = ST.period;
       Promise.all([rpc("stat_series"), perLoad(p), rpc("stat_server"), rpc("stat_people", { p_q: "", p_all: false, p_limit: 300 })]).then(function (r) {
         if (gen !== ST.gen) return;
-        var site = r[1].site, all = [r[0], r[2], r[3], site, r[1].ov, r[1].eng, r[1].money, r[1].err];
+        var site = r[1].site, all = [r[0], r[2], r[3], site, r[1].ov, r[1].eng, r[1].money, r[1].err, r[1].mkt];
         // Владельца подтверждает сервер: отказ хоть одной сводки — «только владельцу».
         if (all.some(function (x) { return x && x.kind === "deny"; })) return deny();
         if (!ACC.get()) return view("vIn");
@@ -523,7 +527,10 @@ var TARGETS = {
   }
   function renderSections() {
     var R = range();
-    renderOkr(R); renderBsc(R); renderSite(R); renderApp(R); renderErr(); renderSrv(R); renderMoney(); renderPeople();
+    renderOkr(R); renderBsc(R); renderSite(R);
+    // Сбой раздела маркетинга не должен останавливать остальные разделы штаба.
+    try { renderMkt(); } catch (e) { $("sumMkt").textContent = ""; put("secMkt", line("Раздел не построился: " + e.message, true)); }
+    renderApp(R); renderErr(); renderSrv(R); renderMoney(); renderPeople();
   }
 
   // ===== Ключевые числа =====
@@ -1088,6 +1095,76 @@ var TARGETS = {
     ]);
   }
   var noFmt = function (n) { return "#" + String(n || "").replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
+
+  // ===== Маркетинг (30.11.2026, слово Андрея) =====
+  // Наша работа в соцсетях по Tabi и Claylings и числа рабочих учётных записей. Сервер (stat_marketing) отдаёт учётные записи
+  // с последним числом каждого показателя и числом на начало периода, действия по дням и переходы на страницу компьютера по
+  // меткам ссылок. Числа присылает tools/mkt_stats.py с компьютера Андрея раз в час: журнал действий маркетинга, открытые
+  // интерфейсы Telegram и Discord, ручные замеры маркетинга (Instagram, Threads, TikTok, YouTube, Google Ads).
+  var MK_PROD = { tabi: "Tabi", claylings: "Claylings" };
+  var MK_NET = { instagram: "Instagram", threads: "Threads", tiktok: "TikTok", youtube: "YouTube", telegram: "Telegram", discord: "Discord",
+    "google-play": "Google Play", "google-ads": "Google Ads", reddit: "Reddit", other: "Без сети" };
+  var MK_KIND = [["pub", "Публикации", ["post", "reel", "announcement", "article", "video_new"]], ["com", "Комментарии", ["comment"]],
+    ["rep", "Ответы", ["reply"]], ["dm", "Личные сообщения", ["dm_sent", "dm_followup"]], ["got", "Ответы людей", ["got_reply"]],
+    ["etc", "Прочее", ["account_created", "other"]]];
+  var MK_MET = { followers: "подписчики", members: "участники", views: "просмотры", views_30d: "просмотры за 30 дней", likes: "отметки",
+    videos: "ролики", online: "в сети", spend_czk: "расход, крон", installs: "установки", impressions: "показы", clicks: "нажатия" };
+  var mkName = function (a) { return MK_PROD[a.product] + " · " + (MK_NET[a.network] || a.network) + (a.lang ? " · " + a.lang.toUpperCase() : ""); };
+  function renderMkt() {
+    var r = (ST.cur || {}).mkt, m = good(r);
+    if (!m) { $("sumMkt").textContent = ""; return put("secMkt", line(failText(r), true)); }
+    var kindOf = {}, ord = {};
+    MK_KIND.forEach(function (k, i) { ord[k[0]] = i; k[2].forEach(function (a) { kindOf[a] = k[0]; }); });
+    var zero = function () { var o = {}; MK_KIND.forEach(function (k) { o[k[0]] = 0; }); return o; };
+    var tot = { tabi: zero(), claylings: zero() }, byCh = {}, byDay = {};
+    (m.actions || []).forEach(function (a) {
+      var p = a[1] === "claylings" ? "claylings" : "tabi", k = kindOf[a[4]] || "etc", n = +a[5] || 0, ch = p + "|" + a[2] + "|" + (a[3] || "");
+      tot[p][k] += n;
+      (byCh[ch] = byCh[ch] || { p: p, net: a[2], lang: a[3] || "", v: zero() }).v[k] += n;
+      var d = byDay[a[0]] = byDay[a[0]] || { tabi: 0, claylings: 0, got: 0 };
+      k !== "etc" && k !== "got" && (d[p] += n);
+      k === "got" && (d.got += n);
+    });
+    var work = function (o) { return o.pub + o.com + o.rep + o.dm; };
+    // Аудитория — подписчики, а где их нет (Discord, чат Telegram) — участники; прирост — от числа на начало периода.
+    var aud = 0, audBase = 0;
+    var accRows = (m.accounts || []).map(function (a) {
+      var mm = a.m || {}, f = mm.followers || mm.members, v = mm.views || mm.views_30d;
+      f && (aud += +f.n || 0, audBase += +f.base || 0);
+      var grow = f && f.base != null && +f.n !== +f.base ? (+f.n > +f.base ? "+" : "") + num(+f.n - +f.base) + " за период" : null;
+      var rest = Object.keys(mm).filter(function (k) { return mm[k] !== f && mm[k] !== v; })
+        .map(function (k) { return (MK_MET[k] || k) + " " + num1(mm[k].n); }).join(", ");
+      var last = Object.keys(mm).map(function (k) { return mm[k]; }).sort(function (x, y) { return x.day < y.day ? 1 : -1; })[0];
+      return [[mkName(a), a.handle], f ? [num(f.n), grow] : "—", v ? [num(v.n), mm.views ? null : "за 30 дней"] : "—", rest || "—",
+        last ? [dShort(last.day), last.src === "manual" ? "замер маркетинга" : "автоматически"] : [a.network === "google-play" ? "в рядах Google Play" : "нет замера", null]];
+    });
+    var chRows = Object.keys(byCh).map(function (k) { return byCh[k]; }).sort(function (x, y) { return work(y.v) - work(x.v); }).map(function (c) {
+      return [MK_PROD[c.p] + " · " + (MK_NET[c.net] || c.net) + (c.lang ? " · " + c.lang.toUpperCase() : "")].concat(MK_KIND.map(function (k) { return num(c.v[k[0]]); }));
+    });
+    var totRow = function (p) { return [MK_PROD[p] + " — всего"].concat(MK_KIND.map(function (k) { return num(tot[p][k[0]]); })); };
+    var dayRows = Object.keys(byDay).sort().reverse().map(function (d) { var x = byDay[d]; return [dShort(d), num(x.tabi), num(x.claylings), num(x.got)]; });
+    var refRows = (m.refs || []).map(function (x) { return [x[0] || "без метки", num(x[1]), num(x[2]), num(x[3]), num(x[4])]; });
+    var tw = work(tot.tabi), cw = work(tot.claylings);
+    $("sumMkt").textContent = "Tabi — " + cnt(tw, ["действие", "действия", "действий"]) + ", Claylings — " + num(cw) + "; ответов людей — " +
+      num(tot.tabi.got + tot.claylings.got) + " " + perNote() + ".";
+    put("secMkt", [
+      tiles([["Действий по Tabi", num(tw)], ["Действий по Claylings", num(cw)], ["Ответов людей", num(tot.tabi.got + tot.claylings.got)],
+        ["Публикаций", num(tot.tabi.pub + tot.claylings.pub)], ["Комментариев", num(tot.tabi.com + tot.claylings.com)],
+        ["Подписчиков и участников", num(aud) + (aud !== audBase ? " (" + (aud > audBase ? "+" : "") + num(aud - audBase) + ")" : "")],
+        ["Учётных записей", num((m.accounts || []).length)]]),
+      block("Учётные записи", [table(["Учётная запись", "#Подписчики", "#Просмотры", "Другие числа", "Последний замер"], accRows, { limit: 30 })],
+        "Telegram и Discord программа снимает сама раз в час; Instagram, Threads, TikTok, YouTube и Google Ads — ручной замер маркетинга " +
+        "(у этих сетей нет открытого бесплатного интерфейса). Числа Google Play — в общем графике."),
+      block("Наша работа " + perNote(), [table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [totRow("tabi"), totRow("claylings")].concat(chRows), { limit: 20 })],
+        "Действия — по журналу маркетинга: каждое записывается в момент выполнения. Действием считаются публикации, комментарии, ответы и личные сообщения."),
+      h("div", "g2", [
+        block("По дням", [table(["День", "#Tabi", "#Claylings", "#Ответы людей"], dayRows, { limit: 14 })]),
+        block("Метки ссылок на странице компьютера", [table(["Метка", "#Открытия", "#С телефона", "#Проверки", "#Сохранения"], refRows)],
+          "Метка — приписка ?src= в ссылке, которую маркетинг ставит в каждой соцсети.")
+      ]),
+      line("Числа пришли " + (m.at ? dTime(m.at) : "ещё ни разу") + ".")
+    ]);
+  }
 
   // ===== Люди =====
   var PQ = { q: "", all: false, res: null };
