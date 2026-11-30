@@ -1100,7 +1100,7 @@ var TARGETS = {
   // Наша работа в соцсетях по Tabi и Claylings и числа рабочих учётных записей. Сервер (stat_marketing) отдаёт учётные записи
   // с последним числом каждого показателя и числом на начало периода, действия по дням и переходы на страницу компьютера по
   // меткам ссылок. Числа присылает tools/mkt_stats.py с компьютера Андрея раз в час: журнал действий маркетинга, открытые
-  // интерфейсы Telegram и Discord, ручные замеры маркетинга (Instagram, Threads, TikTok, YouTube, Google Ads).
+  // интерфейсы Telegram, Discord и YouTube, ручные замеры маркетинга (Instagram, Threads, TikTok, Google Ads).
   var MK_PROD = { tabi: "Tabi", claylings: "Claylings" };
   var MK_NET = { instagram: "Instagram", threads: "Threads", tiktok: "TikTok", youtube: "YouTube", telegram: "Telegram", discord: "Discord",
     "google-play": "Google Play", "google-ads": "Google Ads", reddit: "Reddit", other: "Без сети" };
@@ -1153,8 +1153,8 @@ var TARGETS = {
         ["Подписчиков и участников", num(aud) + (aud !== audBase ? " (" + (aud > audBase ? "+" : "") + num(aud - audBase) + ")" : "")],
         ["Учётных записей", num((m.accounts || []).length)]]),
       block("Учётные записи", [table(["Учётная запись", "#Подписчики", "#Просмотры", "Другие числа", "Последний замер"], accRows, { limit: 30 })],
-        "Telegram и Discord программа снимает сама раз в час; Instagram, Threads, TikTok, YouTube и Google Ads — ручной замер маркетинга " +
-        "(у этих сетей нет открытого бесплатного интерфейса). Числа Google Play — в общем графике."),
+        "Telegram, Discord и YouTube программа снимает сама раз в час; Instagram, Threads, TikTok и Google Ads — ручной замер маркетинга " +
+        "раз в сутки (у этих сетей нет открытого бесплатного интерфейса). Числа Google Play — в общем графике."),
       block("Наша работа " + perNote(), [table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [totRow("tabi"), totRow("claylings")].concat(chRows), { limit: 20 })],
         "Действия — по журналу маркетинга: каждое записывается в момент выполнения. Действием считаются публикации, комментарии, ответы и личные сообщения."),
       h("div", "g2", [
