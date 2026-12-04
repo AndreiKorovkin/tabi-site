@@ -487,7 +487,7 @@ var TARGETS = {
 
   // ===== Период =====
   // n — дней, заканчивая сегодняшними сутками; p — период запросов вкладок; e — период ошибок (сервер отдаёт не больше 90).
-  var PER = { d7: { n: 7, p: 7, e: 7, t: "7 дней" }, d30: { n: 30, p: 30, e: 30, t: "30 дней" }, all: { n: 0, p: 366, e: 90, t: "С начала" } };
+  var PER = { d7: { n: 7, p: 7, e: 7, t: "7 дней", dat: "7 дням" }, d30: { n: 30, p: 30, e: 30, t: "30 дней", dat: "30 дням" }, all: { n: 0, p: 366, e: 90, t: "С начала" } };
   var ST = { period: PER[ls.get("tabiHqPeriod")] ? ls.get("tabiHqPeriod") : "d30", ser: null, serR: null, srv: null, people: null, mkt: null, mktR: null, mk: null,
     per: {}, gen: 0, at: null, idx: null };
   function range() {
@@ -890,18 +890,20 @@ var TARGETS = {
   function tileSub(k, R) {
     var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b), out = [];
     if (li == null) return "нет данных за период";
-    var lagging = p.lag && li < R.b;
-    lagging && out.push("данные по " + dShort(R.days[li]));
+    // Строка короткая, чтобы помещаться в плитку: у накопительного числа с задержкой источника — «+216 · данные по 30 нояб.».
+    var lagging = p.lag && li < R.b, lagT = lagging ? "данные по " + dShort(R.days[li]) : null;
     if (p.agg === "last") {
       var base = null;
       for (var i = R.a - 1; i >= 0; i--) if (v[i] != null) { base = v[i]; break; }
       if (base == null) for (var j = R.a; j <= li; j++) if (v[j] != null) { base = v[j]; break; }
-      var d = base == null ? 0 : v[li] - base;
-      out.push(d ? (d > 0 ? "+" : "−") + num1(Math.abs(d)) + " за период" : "без изменений за период");
-    } else if (p.agg === "avg") out.push("в среднем в сутки");
+      var d = base == null ? 0 : v[li] - base, ds = d ? (d > 0 ? "+" : "−") + num1(Math.abs(d)) : "";
+      return lagT ? (ds || "±0") + " · " + lagT : ds ? ds + " за период" : "без изменений за период";
+    }
+    lagT && out.push(lagT);
+    if (p.agg === "avg") out.push("в среднем в сутки");
     else if (p.agg === "sum" && PER[ST.period].n && !lagging) {
       var n = R.b - R.a + 1, pa = R.a - n, prev = pa >= 0 ? sumA(v, pa, R.a - 1) : null, cur = sumA(v, R.a, R.b) || 0;
-      prev != null && out.push(prev ? (cur >= prev ? "+" : "−") + PF.format(Math.abs(cur / prev - 1)) + " к прошлым " + PER[ST.period].t : "в прошлые " + PER[ST.period].t + " — 0");
+      prev != null && out.push(prev ? (cur >= prev ? "+" : "−") + PF.format(Math.abs(cur / prev - 1)) + " к прошлым " + PER[ST.period].dat : "в прошлые " + PER[ST.period].t + " — 0");
     } else if (!lagging) out.push(ST.period === "all" ? "с начала" : "за " + PER[ST.period].t);
     return out.join(" · ");
   }
