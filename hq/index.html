@@ -50,7 +50,9 @@ body{background:var(--bg)}
 .busy{opacity:.55;transition:opacity .2s;pointer-events:none}
 #vIn,#vDeny,#vNet{max-width:560px;display:grid;gap:12px;justify-items:start}
 #vData{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.tabp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+/* Общий стиль сайта даёт разделам страницы отступы и откладывает их отрисовку (content-visibility) — во вкладках штаба это
+   давало пустую полосу над графиком и скачки высоты. */
+.hq section.tabp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;padding:0;content-visibility:visible;contain-intrinsic-size:none}
 /* Вкладки */
 .tabs{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid var(--line)}
 .tabs button{appearance:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--sub);font:inherit;font-weight:700;font-size:14.5px;padding:9px 12px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -781,7 +783,8 @@ var TARGETS = {
   P("gp_installs", "Установки по Google Play", "n", "sum", "Новые установки Tabi за сутки по ежедневному отчёту Google Play; сюда входят и устройства проверки Google." + GP_LAG, ser("gp_installs"), 1);
   P("gp_uninstalls", "Удаления по Google Play", "n", "sum", "Удаления Tabi за сутки по ежедневному отчёту Google Play." + GP_LAG, ser("gp_uninstalls"), 1);
   P("gp_visitors", "Посетители страницы в Google Play", "n", "sum", "Люди, открывшие страницу Tabi в Google Play за сутки." + GP_LAG, ser("gp_visitors"), 1);
-  P("gp_conv", "Конверсия страницы в Google Play", "pct", ratio("gp_acquisitions", "gp_visitors"), "Доля посетителей страницы Tabi в Google Play, которые установили приложение со страницы." + GP_LAG, div("gp_acquisitions", "gp_visitors"), 1);
+  P("gp_conv", "Конверсия страницы в Google Play", "pct", ratio("~gp_acq", "gp_visitors"), "Доля посетителей страницы Tabi в Google Play, которые установили приложение со страницы." + GP_LAG, div("~gp_acq", "gp_visitors"), 1);
+  PARAM["~gp_acq"] = { fn: ser("gp_acquisitions") };
   P("gp_active", "Устройства с Tabi", "n", "last", "Сколько устройств держат Tabi установленным, по отчёту Google Play на последние сутки отчёта." + GP_LAG, ser("gp_active"), 1);
   P("fn_first_open", "Первые открытия", "n", "sum", "Первые открытия приложения после установки за сутки; приложение отмечает их без учётной записи со сборки 218.", ser("fn_first_open"));
   P("new_people", "Новые люди", "n", "sum", "Люди, которые впервые открыли приложение за сутки; считаются только настоящие люди.", ser("new_people"));
@@ -1248,7 +1251,7 @@ var TARGETS = {
     if (!ST.ser) { $("sumGp").textContent = ""; return put("secGp", line(failText(ST.serR), true)); }
     var from = R.days[R.a], to = R.days[R.b], cc = {}, tot = 0, l = lastOf("gp_installs", 0, R.b);
     (ST.ser.gp_cc || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) { cc[x[1]] = (cc[x[1]] || 0) + (+x[2] || 0); tot += +x[2] || 0; } });
-    $("sumGp").textContent = "Установок " + perNote() + " — " + num(tot) + (l ? "; отчёт Google — по " + dFull(R.days[l.i]) : "") + ".";
+    $("sumGp").textContent = "Установок " + perNote() + " — " + num(tot) + (l ? "; отчёт Google — по " + dFull(R.days[l.i]) : ".");
     put("secGp", block("Установки по странам " + perNote(), [table(["Страна", "#Установок"], Object.keys(cc).sort(function (x, y) { return cc[y] - cc[x]; }).map(function (k) { return [ccName(k), num(cc[k])]; }),
       { limit: 15, none: "За период отчётов Google с установками нет." })],
       "Новые установки по ежедневным отчётам Google Play, сюда входят и устройства проверки Google. Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой 3–4 суток."));
@@ -1363,7 +1366,7 @@ var TARGETS = {
         "Открытые ролики, от самых просматриваемых. Просмотры, отметки и комментарии — по YouTube Data API каждый час; досмотр, минуты, подписки и «поделиться» — по YouTube Analytics за всё время ролика."),
       block("Учётные записи", [table(["Учётная запись", "#Подписчики", "#Просмотры", "Другие числа", "Последний замер"], accRows, { limit: 30 })],
         "Подписчики и просмотры — на конец периода, прирост — за период. YouTube, Telegram и Discord программа снимает сама каждый час; Instagram, Threads, TikTok и Google Ads — ручной замер маркетинга."),
-      block("Наша работа " + perNote(), [stale ? line("Журнал действий маркетинга не пополняется с " + dFull(mk.actLast) + ".", true) : null,
+      block("Наша работа " + perNote(), [stale ? line("Журнал действий маркетинга не пополняется с " + dFull(mk.actLast), true) : null,
         table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [[(all ? "Tabi и Claylings" : MK_PROD[p]) + " — всего"].concat(MK_KIND.map(function (k) { return num(tot[k[0]]); }))].concat(chRows), { limit: 20 })],
         "Действия — по журналу маркетинга: каждое записывается в момент выполнения. Действием считаются публикации, комментарии, ответы и личные сообщения."),
       p !== "claylings" ? block("Метки ссылок на странице компьютера " + perNote(), [table(["Метка", "#Открытия", "#С телефона", "#Проверки", "#Сохранения"], refRows)],
