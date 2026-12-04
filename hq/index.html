@@ -14,34 +14,34 @@
 <!-- Вход — общий для всего сайта (/assets/account.js, ключ входа localStorage «tabiAcc»); метку версии ставит сборка сайта. -->
 <script src="/assets/account.js?v=7587f176fb"></script>
 <style>
-/* Штаб владельца Tabi (27.11.2026): ключевые числа по пути человека (привлечение, активация, удержание, активность,
-   деньги) и здоровье системы сверху, один общий график по дням, цели (OKR), сбалансированная система показателей и
-   подробные разделы, которые открываются и закрываются. Цвета рядов графика — восемь мест проверенной палитры: каждое
-   место различимо и при нарушениях цветового зрения (проверка на фоне панели сайта в обеих темах); цвет состояния —
-   всегда вместе со словом. Тема сайта по умолчанию тёмная, светлая — по переключателю (data-theme=light). */
-:root{--c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#0ca30c;--c7:#9085e9;--c8:#e66767;
+/* Штаб владельца Tabi (перестроен 04.12.2026 по слову Андрея). Вкладки: «Обзор» — один график по дням и выбор показателей
+   четырёх разделов (приложение Tabi, игра Claylings, сайт Tabi, маркетинг в целом); подробные таблицы — во вкладках
+   разделов, людей и сервера. Пояснения — подсказками при наведении, без абзацев. График всегда одной высоты: выбор
+   показателей и разделов ничего на странице не сдвигает. Цвета рядов — двенадцать мест палитры (первые восемь проверены на
+   различимость при нарушениях цветового зрения); цвет состояния — всегда вместе со словом. */
+:root{--c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#0ca30c;--c7:#9085e9;--c8:#e66767;--c9:#2fa8b5;--c10:#b07d3a;--c11:#7fa22e;--c12:#b25fc4;
   --good:#0ca30c;--warn:#fab219;--serious:#ec835a;--crit:#d03b3b;--none:#7d766e}
-:root[data-theme=light]{--c1:#2a78d6;--c2:#eb6834;--c3:#1baf7a;--c4:#eda100;--c5:#e87ba4;--c6:#008300;--c7:#6250d6;--c8:#e34948}
+:root[data-theme=light]{--c1:#2a78d6;--c2:#eb6834;--c3:#1baf7a;--c4:#eda100;--c5:#e87ba4;--c6:#008300;--c7:#6250d6;--c8:#e34948;--c9:#1d95a3;--c10:#a86b22;--c11:#6b8f1f;--c12:#a24bb5}
 body{background:var(--bg)}
 [hidden]{display:none!important}
 .hq{max-width:1240px;margin:0 auto;padding:22px 16px 72px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:15px;line-height:1.5;align-content:start}
-#vData{grid-template-columns:minmax(0,1fr)}
-.hq h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.hq h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.02em;display:flex;align-items:center}
 .hq h2{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.01em}
-.hq h3{margin:0 0 8px;font-size:15px;line-height:1.3;font-weight:800}
+.hq h3{margin:0 0 8px;font-size:15px;line-height:1.3;font-weight:800;display:flex;align-items:center}
 .hq p{margin:0}
 .s{color:var(--sub);font-size:13.5px}
-.hq-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
-.hq-meta{margin-top:4px;color:var(--sub);font-size:13.5px}
+.hq-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
 .hq-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{appearance:none;border:0;background:transparent;color:var(--sub);font:inherit;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.seg.sm button{font-size:13px;padding:5px 12px}
 .qb{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;padding:6px 12px;border-radius:999px;cursor:pointer}
 .qb:hover{border-color:var(--sub)}
 .qb:disabled{opacity:.55;cursor:default}
 .btn{appearance:none;border:0;display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel>h2{margin-bottom:14px;display:flex;align-items:center}
 .line{color:var(--sub);font-size:14px}
 .line.bad{color:var(--ink)}
 .line.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--crit);margin-right:8px;vertical-align:1px}
@@ -49,44 +49,53 @@ body{background:var(--bg)}
 @keyframes hqPulse{50%{opacity:.45}}
 .busy{opacity:.55;transition:opacity .2s;pointer-events:none}
 #vIn,#vDeny,#vNet{max-width:560px;display:grid;gap:12px;justify-items:start}
-/* Ключевые числа: группы по пути человека, в группе — карточки; ширина группы — по числу её карточек (--n), группы
-   встают в строку, сколько поместится. */
-.kg{display:flex;flex-wrap:wrap;gap:14px}
-.kgrp{flex:var(--n,3) 1 calc(var(--n,3) * 150px + 30px);min-width:0;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);display:grid;gap:10px;align-content:start}
-.kgrp>h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);font-weight:800}
-.kc{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-.kpi{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;display:flex;flex-direction:column;min-width:0;min-height:128px}
-.kpi-h{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.3;color:var(--sub);font-weight:600}
-.kpi-h>span{flex:1;min-width:0}
-.kpi-i{appearance:none;flex:none;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--sub);font:700 11px/16px Onest,system-ui,sans-serif;padding:0;cursor:help}
-.kpi-i:hover,.kpi-i[aria-expanded=true]{color:var(--ink);border-color:var(--sub)}
-.kpi-d{position:absolute;left:6px;right:6px;top:30px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;font-weight:500;color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
-.kpi-i:hover+.kpi-d,.kpi-i:focus-visible+.kpi-d,.kpi.open .kpi-d{opacity:1;visibility:visible}
-.kpi-v{margin-top:4px;font-size:24px;line-height:1.15;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi-s{margin-top:2px;font-size:12px;line-height:1.35;color:var(--sub)}
-.kpi .sp{display:block;width:100%;height:28px;margin-top:auto;padding-top:6px}
-.st{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
-.st::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--k,var(--none))}
-.st.good{--k:var(--good)}.st.warn{--k:var(--warn)}.st.serious{--k:var(--serious)}.st.crit{--k:var(--crit)}
-/* Разделы — открываются и закрываются; открытые запоминаются в этом браузере. */
-details.sec{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-details.sec>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;border-radius:20px;user-select:none}
-details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-details.sec>summary h2{flex:0 1 auto;min-width:0}
-.sum{flex:1;min-width:0;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tg{flex:none;margin-left:auto;color:var(--sub);font-size:13px;font-weight:600}
-.tg::after{content:"Открыть"}
-details.sec[open]>summary .tg::after{content:"Свернуть"}
-.sec-b{overflow:hidden}
-.sec-in{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-details.sec,.obj,.bsc>div,.g2>div{min-width:0}
-.note{color:var(--sub);font-size:13px;line-height:1.5;max-width:64em}
+#vData{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.tabp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+/* Вкладки */
+.tabs{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--sub);font:inherit;font-weight:700;font-size:14.5px;padding:9px 12px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--k,var(--none))}
+.dot.crit{--k:var(--crit)}.dot.warn{--k:var(--warn)}
+/* Подсказки: значок «i» и любые элементы с data-tip; одна всплывающая карточка на странице. */
+.hint{appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--sub);font:700 11px/1 Onest,system-ui,sans-serif;padding:0;margin-left:8px;cursor:help}
+.hint:hover,.hint:focus-visible{color:var(--ink);border-color:var(--sub)}
+h1 .hint{width:20px;height:20px;font-size:12px;margin-left:10px}
+#tip{position:fixed;left:0;top:0;z-index:60;max-width:min(360px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.45;font-weight:500;color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.3);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}
+#tip.on{opacity:1;visibility:visible}
+td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
+/* Обзор: разделы, шкала, график, показатели */
+.ov{display:grid;gap:6px}
+.ov-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#chart{width:100%;height:380px}
+.pgs{display:grid;gap:14px;margin-top:6px}
+.pg{display:grid;gap:8px}
+.pg-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.pms{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.pm{appearance:none;--k:var(--line);text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 11px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-width:0;height:96px;transition:border-color .15s,box-shadow .15s}
+.pm:hover{border-color:var(--sub)}
+.pm[aria-pressed=true]{border-color:color-mix(in srgb,var(--k) 75%,transparent);box-shadow:inset 0 3px 0 var(--k)}
+.pm-n{font-size:12.5px;font-weight:600;color:var(--sub);line-height:1.3;height:2.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pm-n i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--line);margin-right:7px;vertical-align:3px}
+.pm[aria-pressed=true] .pm-n{color:var(--ink)}
+.pm[aria-pressed=true] .pm-n i{background:var(--k)}
+.pm-v{font-size:21px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.pm-s{font-size:12px;line-height:1.3;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.tt{font:13px/1.45 Onest,system-ui,sans-serif;color:var(--ink);min-width:170px}
+.tt-d{color:var(--sub);margin-bottom:4px}
+.tt-r{display:flex;align-items:center;gap:8px}
+.tt-r i{flex:none;width:12px;height:3px;border-radius:2px}
+.tt-r b{font-variant-numeric:tabular-nums}
+.tt-r span{color:var(--sub)}
+/* Плитки чисел и таблицы подробных вкладок */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{background:var(--bg2);border-radius:14px;padding:10px 12px;min-width:0}
 .tile b{display:block;font-size:20px;line-height:1.2;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile span{display:block;font-size:12.5px;line-height:1.35;color:var(--sub)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.g2>div{min-width:0}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
 .tw table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.4}
 .tw th,.tw td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -99,25 +108,24 @@ details.sec,.obj,.bsc>div,.g2>div{min-width:0}
 .tw .rb{all:unset;cursor:pointer;color:var(--ink);font-weight:700;border-bottom:1px dotted var(--sub)}
 .tw .rb:hover{color:var(--accent)}
 .more{margin-top:8px}
-/* Общий график */
-.chips{display:grid;gap:8px}
-.cgr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.cg{min-width:136px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
-@media (max-width:560px){.cg{min-width:0;width:100%}}
-.chip{appearance:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.chip i{width:14px;height:3px;border-radius:2px;background:var(--line)}
-.chip[aria-pressed=true]{color:var(--ink);background:var(--bg2);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
-.chip[aria-pressed=true] i{background:var(--k)}
-#chart{width:100%;height:360px}
-.tt{font:13px/1.45 Onest,system-ui,sans-serif;color:var(--ink);min-width:160px}
-.tt-d{color:var(--sub);margin-bottom:4px}
-.tt-r{display:flex;align-items:center;gap:8px}
-.tt-r i{flex:none;width:12px;height:3px;border-radius:2px}
-.tt-r b{font-variant-numeric:tabular-nums}
-.tt-r span{color:var(--sub)}
+.st{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
+.st::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--k,var(--none))}
+.st.good{--k:var(--good)}.st.warn{--k:var(--warn)}.st.serious{--k:var(--serious)}.st.crit{--k:var(--crit)}
+/* Разделы вкладки приложения — открываются и закрываются; открытые запоминаются. */
+details.sec{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}
+details.sec>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;border-radius:20px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.sec>summary h2{flex:0 1 auto;min-width:0}
+.sum{flex:1;min-width:0;color:var(--sub);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{flex:none;margin-left:auto;color:var(--sub);font-size:13px;font-weight:600}
+.tg::after{content:"Открыть"}
+details.sec[open]>summary .tg::after{content:"Свернуть"}
+.sec-b{overflow:hidden}
+.sec-in{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 /* Цели */
 .okr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
-.obj{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;align-content:start}
+.obj{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;align-content:start;min-width:0}
 .obj-h{display:flex;align-items:baseline;gap:10px}
 .obj-h b{font-size:12.5px;color:var(--sub);font-weight:800}
 .obj-h h3{flex:1;margin:0}
@@ -130,14 +138,13 @@ details.sec,.obj,.bsc>div,.g2>div{min-width:0}
 .kr .s{font-size:12.5px}
 /* Сбалансированная система показателей */
 .bsc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.bsc>div{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
-.bsc p.s{margin-bottom:4px}
+.bsc>div{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
 .kv span{color:var(--sub)}
 .kv b{font-variant-numeric:tabular-nums;text-align:right}
 /* Воронка до входа */
 .fun{display:grid;gap:6px}
-.fun-r{display:grid;grid-template-columns:minmax(110px,160px) 1fr auto auto;align-items:center;gap:10px;font-size:14px}
+.fun-r{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto auto;align-items:center;gap:10px;font-size:14px}
 .fun-r .fb{height:14px;border-radius:4px;background:color-mix(in srgb,var(--c1) 14%,transparent);overflow:hidden}
 .fun-r .fb i{display:block;height:100%;border-radius:4px;background:var(--c1)}
 .fun-r b{font-variant-numeric:tabular-nums;min-width:3em;text-align:right}
@@ -150,7 +157,7 @@ dialog.win .pc-b{display:grid;gap:16px}
 .srch input[type=search]{flex:1 1 220px;min-width:0;font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .srch label{display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-size:13.5px;cursor:pointer}
 .srch input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
-@media (max-width:560px){.hq h1{font-size:25px}.kpi-v{font-size:21px}.kpi{min-height:120px}details.sec>summary{padding:14px}.sec-in{padding:0 14px 14px}.panel{padding:14px}
+@media (max-width:560px){.hq h1{font-size:25px}#chart{height:320px}.pms{grid-template-columns:repeat(2,minmax(0,1fr))}details.sec>summary{padding:14px}.sec-in{padding:0 14px 14px}.panel{padding:14px}
   .fun-r{grid-template-columns:96px 1fr auto auto;gap:8px}.sum{display:none}}
 @media (prefers-reduced-motion:reduce){.wait{animation:none}}
 </style></head>
@@ -164,13 +171,14 @@ dialog.win .pc-b{display:grid;gap:16px}
 </div></header>
 <main class="hq" id="main">
   <div class="hq-top">
-    <div><h1>Штаб Tabi</h1><p class="hq-meta" id="meta">Все числа — только настоящие люди: учётные записи владельца, эмуляторы, проверка Google и тестировщики считаются отдельно.</p></div>
+    <h1>Штаб Tabi<button class="hint" type="button" aria-label="Как считаются числа" data-tip="Все числа приложения — только настоящие люди: учётные записи владельца, эмуляторы, проверка Google и тестировщики считаются отдельно. Сутки — по пражскому времени; числа Google Play и YouTube Analytics — по суткам Google (тихоокеанское время).">i</button></h1>
     <div class="hq-ctl" id="ctl" hidden>
       <div class="seg" role="group" aria-label="Период" id="per"></div>
       <button class="qb" id="bRe" type="button">Обновить</button>
       <span class="s" id="at"></span>
     </div>
   </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы штаба" hidden></nav>
   <p class="wait" id="vWait" hidden>Загружаю данные…</p>
   <div class="panel" id="vIn" hidden>
     <h2>Вход владельца</h2>
@@ -185,62 +193,92 @@ dialog.win .pc-b{display:grid;gap:16px}
     <p class="line bad" id="netX"></p>
     <button class="qb" id="bNet" type="button">Обновить</button>
   </div>
-  <div id="vData" hidden style="display:grid;gap:16px">
+  <div id="vData" hidden>
     <p class="line bad" id="serErr" hidden></p>
-    <div class="kg" id="kpis"></div>
-    <details class="sec" data-k="chart" data-open="1">
-      <summary><h2>Общий график</h2><span class="sum">Показатели по дням; ряды включаются кнопками под графиком.</span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in">
-        <div id="chart" role="img" aria-label="Общий график показателей по дням"></div>
+
+    <section class="tabp" id="t-overview" role="tabpanel" aria-labelledby="tb-overview">
+      <div class="panel ov">
+        <div class="ov-h">
+          <div class="seg" role="group" aria-label="Раздел" id="ctx"></div>
+          <div class="seg sm" role="group" aria-label="Шкала графика" id="scale"></div>
+        </div>
+        <div id="chart" role="img" aria-label="График выбранных показателей по дням"></div>
         <p class="line bad" id="chartErr" hidden></p>
-        <div class="chips" id="chips" aria-label="Ряды графика"></div>
-        <p class="s" id="chipMsg" hidden>Одновременно показываются не больше восьми рядов: снимите один из выбранных.</p>
-        <div><button class="qb" id="bTab" type="button" aria-expanded="false">Показать значения таблицей</button></div>
-        <div id="chartTab" hidden></div>
-      </div></div>
-    </details>
-    <details class="sec" data-k="okr" data-open="1">
-      <summary><h2>Цели (OKR)</h2><span class="sum" id="sumOkr"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secOkr"></div></div>
-    </details>
-    <details class="sec" data-k="bsc">
-      <summary><h2>Сбалансированная система показателей (BSC)</h2><span class="sum">Финансы, люди, процессы, развитие.</span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secBsc"></div></div>
-    </details>
-    <details class="sec" data-k="app">
-      <summary><h2>Приложение Tabi</h2><span class="sum" id="sumApp"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secApp"></div></div>
-    </details>
-    <details class="sec" data-k="site">
-      <summary><h2>Сайт</h2><span class="sum" id="sumSite"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secSite"></div></div>
-    </details>
-    <details class="sec" data-k="mkt">
-      <summary><h2>Соцсети Tabi</h2><span class="sum" id="sumMkt"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secMkt"></div></div>
-    </details>
-    <details class="sec" data-k="clay">
-      <summary><h2>Игра Claylings</h2><span class="sum" id="sumClay"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secClay"></div></div>
-    </details>
-    <details class="sec" data-k="err">
-      <summary><h2>Ошибки</h2><span class="sum" id="sumErr"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secErr"></div></div>
-    </details>
-    <details class="sec" data-k="srv">
-      <summary><h2>Сервер</h2><span class="sum" id="sumSrv"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secSrv"></div></div>
-    </details>
-    <details class="sec" data-k="money">
-      <summary><h2>Деньги</h2><span class="sum" id="sumMoney"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secMoney"></div></div>
-    </details>
-    <details class="sec" data-k="people">
-      <summary><h2>Люди</h2><span class="sum" id="sumPeople"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secPeople"></div></div>
-    </details>
+        <div class="pgs" id="params" aria-label="Показатели раздела"></div>
+      </div>
+    </section>
+
+    <section class="tabp" id="t-app" role="tabpanel" aria-labelledby="tb-app" hidden>
+      <details class="sec" data-k="okr" data-open="1">
+        <summary><h2>Цели</h2><span class="sum" id="sumOkr"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secOkr"></div></div>
+      </details>
+      <details class="sec" data-k="fun" data-open="1">
+        <summary><h2>Воронка до входа</h2><span class="sum" id="sumFun"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secFun"></div></div>
+      </details>
+      <details class="sec" data-k="use" data-open="1">
+        <summary><h2>Люди и сеансы</h2><span class="sum" id="sumUse"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secUse"></div></div>
+      </details>
+      <details class="sec" data-k="gp">
+        <summary><h2>Google Play по странам</h2><span class="sum" id="sumGp"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secGp"></div></div>
+      </details>
+      <details class="sec" data-k="rel">
+        <summary><h2>Выпуски и обновления</h2><span class="sum" id="sumRel"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secRel"></div></div>
+      </details>
+      <details class="sec" data-k="money">
+        <summary><h2>Деньги</h2><span class="sum" id="sumMoney"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secMoney"></div></div>
+      </details>
+      <details class="sec" data-k="err">
+        <summary><h2>Ошибки</h2><span class="sum" id="sumErr"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secErr"></div></div>
+      </details>
+      <details class="sec" data-k="days">
+        <summary><h2>Итоги по суткам</h2><span class="sum" id="sumDays"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secDays"></div></div>
+      </details>
+      <details class="sec" data-k="bsc">
+        <summary><h2>Сбалансированная система показателей</h2><span class="sum">Финансы, люди, процессы, развитие.</span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secBsc"></div></div>
+      </details>
+      <details class="sec" data-k="mktT">
+        <summary><h2>Маркетинг Tabi</h2><span class="sum" id="sumMktT"></span><span class="tg"></span></summary>
+        <div class="sec-b"><div class="sec-in" id="secMktT"></div></div>
+      </details>
+    </section>
+
+    <section class="tabp" id="t-clay" role="tabpanel" aria-labelledby="tb-clay" hidden>
+      <div class="panel"><div class="stack" id="secClay"></div></div>
+    </section>
+
+    <section class="tabp" id="t-site" role="tabpanel" aria-labelledby="tb-site" hidden>
+      <div class="panel"><div class="stack" id="secSite"></div></div>
+    </section>
+
+    <section class="tabp" id="t-mkt" role="tabpanel" aria-labelledby="tb-mkt" hidden>
+      <div class="panel">
+        <div class="stack">
+          <div><div class="seg sm" role="group" aria-label="Продукт" id="mkF"></div></div>
+          <div class="stack" id="secMkt"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabp" id="t-people" role="tabpanel" aria-labelledby="tb-people" hidden>
+      <div class="panel"><div class="stack" id="secPeople"></div></div>
+    </section>
+
+    <section class="tabp" id="t-srv" role="tabpanel" aria-labelledby="tb-srv" hidden>
+      <div class="panel"><h2>Откуда приходят числа<button class="hint" type="button" aria-label="Что это" data-tip="Каждый источник штаба, последние сутки, за которые пришли его числа, и соответствует ли это обычной задержке источника.">i</button></h2><div class="stack" id="secFresh"></div></div>
+      <div class="panel"><h2>Сервер</h2><div class="stack" id="secSrv"></div></div>
+    </section>
   </div>
 </main>
+<div id="tip" role="tooltip"></div>
 <dialog class="win wide" id="pDlg" aria-labelledby="pName">
   <button class="win-x" type="button" data-close aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   <div id="pBody"></div>
@@ -272,8 +310,9 @@ var TARGETS = {
     set: function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   };
   var jget = function (k, d) { try { var v = JSON.parse(ls.get(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
-  // Прежний вход штаба жил во вкладке (до 27.11.2026) — убираем его следы.
+  // Следы прежних устройств штаба: вход во вкладке (до 27.11.2026) и выбор рядов прежнего графика (до 04.12.2026).
   try { sessionStorage.removeItem("tabiHq"); sessionStorage.removeItem("tabiHqVer"); } catch (e) {}
+  ls.set("tabiHqOn", null);
   var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // ===== Числа и даты =====
@@ -296,6 +335,7 @@ var TARGETS = {
     return d && isFinite(d) ? d.toLocaleString("ru-RU", { timeZone: "Europe/Prague", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
   };
   var dDay = function (s) { var d = s ? new Date(s) : null; return d && isFinite(d) ? d.toLocaleDateString("ru-RU", { timeZone: "Europe/Prague", day: "numeric", month: "short", year: "numeric" }) : "—"; };
+  var dayDiff = function (a, b) { var x = Date.parse(a + "T00:00:00Z"), y = Date.parse(b + "T00:00:00Z"); return isFinite(x) && isFinite(y) ? Math.round((y - x) / 864e5) : null; };
   var REG = null;
   try { REG = new Intl.DisplayNames(["ru"], { type: "region" }); } catch (e) {}
   var ccName = function (cc) { cc = String(cc || "").toUpperCase(); var n = ""; try { n = REG && /^[A-Z]{2}$/.test(cc) ? REG.of(cc) : ""; } catch (e) {} return n && n !== cc ? cc + " · " + n : cc || "—"; };
@@ -312,12 +352,23 @@ var TARGETS = {
   }
   function put(id, kids) { var e = typeof id === "string" ? $(id) : id; e.textContent = ""; (Array.isArray(kids) ? kids : [kids]).forEach(function (k) { k && e.appendChild(k); }); return e; }
   function line(t, bad) { return h("p", "line" + (bad ? " bad" : ""), t); }
-  function block(title, kids, note) { return h("div", null, [title ? h("h3", null, title) : null].concat(kids, note ? h("p", "note", note) : null)); }
+  // Значок «i» с подсказкой: текст — по наведению, по фокусу и по касанию.
+  function hint(text, label) {
+    if (!text) return null;
+    var b = h("button", "hint", "i");
+    b.type = "button"; b.setAttribute("data-tip", text); b.setAttribute("aria-label", label || "Пояснение");
+    return b;
+  }
+  // Блок с заголовком; пояснение — подсказкой у заголовка, а не абзацем под таблицей.
+  function block(title, kids, note) {
+    return h("div", null, [title ? h("h3", null, [title, hint(note)]) : null].concat(kids));
+  }
   function tiles(list) {
     return h("div", "tiles", list.filter(Boolean).map(function (t) { return h("div", "tile", [h("b", null, t[1]), h("span", null, t[0])]); }));
   }
-  // Таблица: первые limit строк, остальные — кнопкой «Показать все». Ячейка — текст, число или [текст, пояснение]; колонка
-  // с «#» в начале заголовка — числовая (вправо). Строка с функцией open — кнопка в первой ячейке.
+  // Таблица: первые limit строк, остальные — кнопкой «Показать все». Ячейка — текст, число, [текст, пояснение],
+  // { st: [класс, текст] } — состояние со знаком, или { v: текст, tip: подсказка }. Колонка с «#» в начале заголовка —
+  // числовая (вправо). Строка с функцией open — кнопка в первой ячейке.
   function table(head, rows, opt) {
     opt = opt || {};
     var lim = opt.limit || 10, wrap = h("div", null), tw = h("div", "tw"), t = h("table"), tr = h("tr");
@@ -329,10 +380,15 @@ var TARGETS = {
       var row = h("tr", ri >= lim ? "hid" : null), cells = r.cells || r;
       cells.forEach(function (c, i) {
         var td = h("td", numCol[i] ? "n" : null);
-        var main = Array.isArray(c) ? c[0] : c, sub = Array.isArray(c) ? c[1] : null;
-        if (i === 0 && r.open) { var b = h("button", "rb", main); b.type = "button"; b.onclick = r.open; td.appendChild(b); }
-        else td.appendChild(document.createTextNode(main == null ? "—" : String(main)));
-        sub && td.appendChild(h("span", "x", sub));
+        if (c && typeof c === "object" && !Array.isArray(c)) {
+          if (c.st) td.appendChild(h("span", "st " + c.st[0], c.st[1]));
+          else { td.appendChild(h("span", c.tip ? "u" : null, c.v == null ? "—" : String(c.v))); c.tip && td.setAttribute("data-tip", c.tip); }
+        } else {
+          var main = Array.isArray(c) ? c[0] : c, sub = Array.isArray(c) ? c[1] : null;
+          if (i === 0 && r.open) { var b = h("button", "rb", main); b.type = "button"; b.onclick = r.open; td.appendChild(b); }
+          else td.appendChild(document.createTextNode(main == null ? "—" : String(main)));
+          sub && td.appendChild(h("span", "x", sub));
+        }
         row.appendChild(td);
       });
       tb.appendChild(row);
@@ -351,6 +407,37 @@ var TARGETS = {
     return Object.keys(o || {}).sort(function (a, b) { return (+o[b] || 0) - (+o[a] || 0); }).slice(0, lim || 1000)
       .map(function (k) { return [lab ? lab(k) : k, num(o[k])]; });
   };
+
+  // ===== Подсказки: одна карточка на странице для всех элементов с data-tip =====
+  // Значок «i» и ячейка таблицы показывают подсказку сразу, плитка показателя — после короткой задержки, чтобы подсказки
+  // не мелькали, когда мышь просто проходит над плитками. Касание значка открывает и закрывает подсказку.
+  var TIP = $("tip"), tipEl = null, tipT = 0;
+  function tipShow(el) {
+    var t = el && el.getAttribute("data-tip");
+    if (!t) return tipHide();
+    tipEl = el; TIP.textContent = t; TIP.classList.add("on");
+    var r = el.getBoundingClientRect(), w = TIP.offsetWidth, hh = TIP.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var x = Math.max(12, Math.min(vw - w - 12, r.left + r.width / 2 - w / 2)), y = r.bottom + 8;
+    y + hh > vh - 8 && (y = Math.max(8, r.top - hh - 8));
+    TIP.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+  }
+  function tipHide() { clearTimeout(tipT); tipEl = null; TIP.classList.remove("on"); }
+  document.addEventListener("mouseover", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-tip]") : null;
+    if (t === tipEl) return;
+    clearTimeout(tipT);
+    if (!t) return tipHide();
+    TIP.classList.remove("on"); tipEl = null;
+    tipT = setTimeout(function () { t.isConnected && tipShow(t); }, t.classList.contains("pm") ? 450 : 80);
+  });
+  document.addEventListener("focusin", function (e) { var t = e.target.closest ? e.target.closest("[data-tip]") : null; t ? tipShow(t) : tipHide(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".hint") : null;
+    if (t) { e.preventDefault(); tipEl === t && TIP.classList.contains("on") ? tipHide() : tipShow(t); }
+    else if (!(e.target.closest && e.target.closest(".pm"))) tipHide();
+  });
+  document.addEventListener("keydown", function (e) { e.key === "Escape" && tipHide(); });
+  window.addEventListener("scroll", tipHide, { passive: true });
 
   // ===== Запросы к серверу =====
   // Не больше четырёх запросов одновременно: сервер пускает шесть одновременных запросов от одной учётной записи, и
@@ -397,9 +484,10 @@ var TARGETS = {
   var good = function (r) { return r && r.kind === "ok" ? r.j : null; };
 
   // ===== Период =====
-  // n — дней, заканчивая сегодняшними сутками; p — период запросов разделов; e — период ошибок (сервер отдаёт не больше 90).
-  var PER = { all: { n: 0, p: 366, e: 90, t: "С начала" }, d30: { n: 30, p: 30, e: 30, t: "30 дней" }, d7: { n: 7, p: 7, e: 7, t: "7 дней" } };
-  var ST = { period: PER[ls.get("tabiHqPeriod")] ? ls.get("tabiHqPeriod") : "all", ser: null, serR: null, srv: null, people: null, per: {}, gen: 0, at: null };
+  // n — дней, заканчивая сегодняшними сутками; p — период запросов вкладок; e — период ошибок (сервер отдаёт не больше 90).
+  var PER = { d7: { n: 7, p: 7, e: 7, t: "7 дней" }, d30: { n: 30, p: 30, e: 30, t: "30 дней" }, all: { n: 0, p: 366, e: 90, t: "С начала" } };
+  var ST = { period: PER[ls.get("tabiHqPeriod")] ? ls.get("tabiHqPeriod") : "d30", ser: null, serR: null, srv: null, people: null, mkt: null, mktR: null, mk: null,
+    per: {}, gen: 0, at: null, idx: null };
   function range() {
     var d = ST.ser ? ST.ser.days || [] : [], b = d.length - 1, n = PER[ST.period].n, a = n ? Math.max(0, b - n + 1) : 0;
     // Полные сутки — без сегодняшних: средние за сутки по ним не занижаются неполным днём.
@@ -409,51 +497,24 @@ var TARGETS = {
   function sum(k, a, b) { var v = V(k), s = 0; for (var i = a; i <= b; i++) s += +v[i] || 0; return s; }
   function lastOf(k, a, b) { var v = V(k); for (var i = b; i >= a; i--) if (v[i] != null) return { v: +v[i], i: i }; return null; }
   function anyOf(k) { return V(k).some(function (x) { return +x > 0; }); }
-  function maxOf(k, a, b) { var v = V(k), m = null; for (var i = a; i <= b; i++) v[i] != null && (m = m == null ? +v[i] : Math.max(m, +v[i])); return m; }
-
-  // ===== Ряды по дням (stat_series): подписи, единицы, группы =====
-  // u: n — число, pct — доля 0..1, mb — мегабайты. Ряд, которого здесь нет, но который пришёл с сервера, показывается
-  // своим именем в группе «Прочее» — ничто не теряется.
-  var SERIES = [
-    ["app", "Приложение", [["new_people", "Новые люди"], ["active_people", "Активные люди"], ["sessions", "Сеансы"], ["minutes", "Минуты в приложении"],
-      ["minutes_per_person", "Минут на человека"], ["places", "Засчитанные места"], ["countries", "Засчитанные страны"]]],
-    ["fn", "Воронка до входа", [["fn_first_open", "Установки"], ["fn_open", "Открыли до входа"], ["fn_photos", "Экран медиафайлов"],
-      ["fn_scan_done", "Проверили медиафайлы до входа"], ["fn_scan_found", "Проверка нашла места"], ["fn_scan_skip", "Пропустили проверку"],
-      ["fn_account", "Экран входа"], ["fn_auth_tap", "Нажали вход"], ["fn_auth_error", "Ошибки входа"], ["fn_signed", "Вошли"]]],
-    ["site", "Сайт", [["site_visitors", "Посетители сайта"], ["site_opens", "Открытия страницы компьютера"], ["site_picks", "Выбор папки"], ["site_scans", "Проверки на сайте"],
-      ["site_saves", "Сохранения итога"], ["site_phones", "Заходы с телефона"]]],
-    ["money", "Деньги", [["coin_buys", "Покупки монет"], ["plus_buys", "Покупки Tabi Plus"], ["plus_active", "Подписчики Tabi Plus"], ["ads", "Ролики"]]],
-    ["health", "Здоровье", [["errors", "Ошибки приложения"], ["map_key_refusals", "Люди без ключа карты"], ["map_keys", "Выданные ключи карты"]]],
-    ["ret", "Удержание, доли", [["d1", "Удержание D1", "pct"], ["d7", "Удержание D7", "pct"], ["d30", "Удержание D30", "pct"]]],
-    ["srv", "Сервер", [["db_mb", "Размер базы, МБ", "mb"]]],
-    ["gp", "Google Play", [["gp_installs", "Установки по Google Play"], ["gp_uninstalls", "Удаления по Google Play"],
-      ["gp_device_installs", "Установки на устройства по Google Play"], ["gp_active", "Устройства с Tabi по Google Play"],
-      ["gp_visitors", "Посетители страницы в Google Play"], ["gp_acquisitions", "Установки со страницы в Google Play"]]]
-  ];
-  var SM = {};
-  SERIES.forEach(function (g) { g[2].forEach(function (s) { SM[s[0]] = { k: s[0], n: s[1], u: s[2] || "n", g: g[0] }; }); });
-  var MKG = [];   // группы рядов соцсетей и роликов (mkMerge)
-  function seriesGroups() {
-    var base = SERIES.concat(MKG);
-    var extra = Object.keys((ST.ser && ST.ser.series) || {}).filter(function (k) { return !SM[k]; });
-    extra.forEach(function (k) { SM[k] = { k: k, n: k, u: "n", g: "other" }; });
-    return extra.length ? base.concat([["other", "Прочее", extra.map(function (k) { return [k, k]; })]]) : base;
-  }
-  var fmtV = function (k, v) { var u = (SM[k] || {}).u; return v == null ? "—" : u === "pct" ? pct(v) : u === "mb" ? num1(v) + " МБ" : num1(v); };
+  var perNote = function () { return ST.period === "all" ? "с начала статистики" : "за " + PER[ST.period].t; };
 
   // ===== Виды ===== (ожидание, вход, нет доступа, нет связи, данные)
   function view(v) {
     ["vWait", "vIn", "vDeny", "vNet", "vData"].forEach(function (id) { $(id).hidden = id !== v; });
-    $("ctl").hidden = v !== "vData";
+    $("ctl").hidden = $("tabs").hidden = v !== "vData";
+    v === "vData" && tabShow(TAB, true);
   }
 
-  // ===== Загрузка: один параллельный проход всех функций =====
+  // ===== Загрузка =====
+  // Сводки вкладок — за выбранный период; ряды по дням, сервер, список людей и маркетинг (все числа с первого дня) — один
+  // раз на загрузку: период для них считает сама страница.
   function perLoad(p) {
     if (ST.per[p]) return Promise.resolve(ST.per[p]);
     var d = PER[p].p;
     return Promise.all([rpc("stat_site", { p_days: d }), rpc("stat_overview", { p_days: d }), rpc("stat_engage", { p_days: d }),
-      rpc("stat_money", { p_days: d }), rpc("stat_errors", { p_days: PER[p].e }), rpc("stat_marketing", { p_days: d })]).then(function (r) {
-      var o = { site: r[0], ov: r[1], eng: r[2], money: r[3], err: r[4], mkt: r[5] };
+      rpc("stat_money", { p_days: d }), rpc("stat_errors", { p_days: PER[p].e })]).then(function (r) {
+      var o = { site: r[0], ov: r[1], eng: r[2], money: r[3], err: r[4] };
       // Удачный ответ хранится до «Обновить»; неудачный запрос при следующем выборе периода повторяется.
       r.every(function (x) { return x.kind === "ok"; }) && (ST.per[p] = o);
       return o;
@@ -468,21 +529,22 @@ var TARGETS = {
       if (gen !== ST.gen) return;
       if (me && me.owner === false) return deny();
       ecLoad();
-      var p = ST.period;
-      Promise.all([rpc("stat_series"), perLoad(p), rpc("stat_server"), rpc("stat_people", { p_q: "", p_all: false, p_limit: 300 })]).then(function (r) {
+      Promise.all([rpc("stat_series"), perLoad(ST.period), rpc("stat_server"), rpc("stat_people", { p_q: "", p_all: false, p_limit: 300 }),
+        rpc("stat_marketing", { p_days: 400 })]).then(function (r) {
         if (gen !== ST.gen) return;
-        var site = r[1].site, all = [r[0], r[2], r[3], site, r[1].ov, r[1].eng, r[1].money, r[1].err, r[1].mkt];
+        var c = r[1], all = [r[0], r[2], r[3], r[4], c.site, c.ov, c.eng, c.money, c.err];
         // Владельца подтверждает сервер: отказ хоть одной сводки — «только владельцу».
         if (all.some(function (x) { return x && x.kind === "deny"; })) return deny();
         if (!ACC.get()) return view("vIn");
         if (all.every(function (x) { return !x || x.kind !== "ok"; })) {
-          $("netX").textContent = failText(r[0].kind === "ver" ? site : r[0]);
+          $("netX").textContent = failText(r[0].kind === "ver" ? c.site : r[0]);
           return view("vNet");
         }
-        ST.serR = r[0]; ST.ser = good(r[0]); ST.srv = r[2]; ST.people = r[3]; ST.cur = r[1]; ST.at = new Date(); ST.data = true;
-        mkMerge(good(r[1].mkt));
-        render();
+        ST.serR = r[0]; ST.ser = good(r[0]); ST.srv = r[2]; ST.people = r[3]; ST.mktR = r[4]; ST.mkt = good(r[4]); ST.cur = c;
+        ST.at = new Date(); ST.data = true; ST.idx = null; ARR = {};
+        try { mkPrep(); } catch (e) { ST.mk = null; window.console && console.error("mkPrep", e); }
         view("vData");
+        render();
         $("vData").classList.remove("busy");
       });
     });
@@ -497,16 +559,14 @@ var TARGETS = {
     if (!PER[p] || p === ST.period) return;
     ST.period = p; ls.set("tabiHqPeriod", p);
     periodButtons();
-    // Ключевые числа и график — сразу из рядов по дням; разделы — после ответа своего периода (прежний вид остаётся
-    // приглушённым, страница не прыгает).
-    ZOOM = null;
+    // Обзор — сразу из рядов по дням; вкладки — после ответа своего периода (прежний вид остаётся приглушённым).
+    overviewDraw();
     var gen = ST.gen;
-    if (ST.per[p]) { ST.cur = ST.per[p]; mkMerge(good(ST.cur.mkt)); renderTop(); return renderSections(); }
-    renderTop();
+    if (ST.per[p]) { ST.cur = ST.per[p]; return renderTabs(); }
     $("vData").classList.add("busy");
     perLoad(p).then(function (o) {
       if (gen !== ST.gen || p !== ST.period) return;
-      ST.cur = o; mkMerge(good(o.mkt)); renderSections(); renderTop();
+      ST.cur = o; renderTabs();
       $("vData").classList.remove("busy");
     });
   }
@@ -520,210 +580,379 @@ var TARGETS = {
   }
   $("bRe").onclick = $("bNet").onclick = function () { ST.per = {}; load(); };
 
+  // ===== Вкладки =====
+  var TABS = [["overview", "Обзор"], ["app", "Приложение Tabi"], ["clay", "Игра Claylings"], ["site", "Сайт Tabi"], ["mkt", "Маркетинг"],
+    ["people", "Люди"], ["srv", "Сервер"]];
+  var tabOk = function (k) { return TABS.some(function (t) { return t[0] === k; }); };
+  var TAB = tabOk(location.hash.slice(1)) ? location.hash.slice(1) : tabOk(ls.get("tabiHqTab")) ? ls.get("tabiHqTab") : "overview";
+  var DOTS = {};
+  function tabsDraw() {
+    put("tabs", TABS.map(function (t) {
+      var b = h("button", null, [t[1], DOTS[t[0]] ? h("span", "dot " + DOTS[t[0]][0]) : null]);
+      b.type = "button"; b.id = "tb-" + t[0]; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "t-" + t[0]);
+      b.setAttribute("aria-selected", t[0] === TAB ? "true" : "false"); b.tabIndex = t[0] === TAB ? 0 : -1;
+      DOTS[t[0]] && b.setAttribute("data-tip", DOTS[t[0]][1]);
+      b.onclick = function () { tabShow(t[0]); };
+      b.onkeydown = function (e) {
+        var i = TABS.findIndex(function (x) { return x[0] === TAB; }), j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+        if (j == null) return;
+        e.preventDefault(); tabShow(TABS[(j + TABS.length) % TABS.length][0]); $("tb-" + TAB).focus();
+      };
+      return b;
+    }));
+  }
+  function tabShow(k, quiet) {
+    if (!tabOk(k)) k = "overview";
+    var changed = k !== TAB;
+    TAB = k; ls.set("tabiHqTab", k);
+    TABS.forEach(function (t) {
+      $("t-" + t[0]).hidden = t[0] !== k;
+      var b = $("tb-" + t[0]);
+      b && (b.setAttribute("aria-selected", t[0] === k ? "true" : "false"), b.tabIndex = t[0] === k ? 0 : -1);
+    });
+    if (location.hash.slice(1) !== k) try { history.replaceState(null, "", "#" + k); } catch (e) {}
+    tipHide();
+    k === "overview" && ST.ser && (changed || quiet) && chartDraw();
+  }
+  window.addEventListener("hashchange", function () { var k = location.hash.slice(1); tabOk(k) && k !== TAB && tabShow(k); });
+
   // ===== Всё на странице =====
-  function render() { periodButtons(); renderTop(); renderSections(); }
-  function renderTop() {
-    var R = range();
-    $("meta").textContent = (ST.ser ? "Период: с " + dFull(R.days[R.a]) + " по " + dFull(R.days[R.b]) + "; сутки — по пражскому времени, числа Google Play — по суткам Google (тихоокеанское время). " : "") +
-      "Все числа — только настоящие люди: учётные записи владельца, эмуляторы, проверка Google и тестировщики считаются отдельно.";
+  function render() {
+    periodButtons();
     $("at").textContent = ST.at ? "Обновлено в " + ST.at.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
     $("serErr").hidden = !!ST.ser;
     ST.ser || ($("serErr").textContent = "Ряды по дням не загрузились: " + failText(ST.serR).replace(/^./, function (c) { return c.toLowerCase(); }));
-    renderKpis(R);
-    chartDraw();
+    overviewDraw();
+    renderTabs();
   }
-  function renderSections() {
+  // Сбой одной вкладки не останавливает остальные: каждая строится отдельно.
+  function safe(id, f) { try { f(); } catch (e) { window.console && console.error(id, e); put(id, line("Раздел не построился: " + e.message, true)); } }
+  function renderTabs() {
     var R = range();
-    renderOkr(R); renderBsc(R); renderSite(R);
-    // Сбой раздела маркетинга не должен останавливать остальные разделы штаба.
-    try { renderMkt("tabi"); } catch (e) { $("sumMkt").textContent = ""; put("secMkt", line("Раздел не построился: " + e.message, true)); }
-    try { renderMkt("claylings"); } catch (e) { $("sumClay").textContent = ""; put("secClay", line("Раздел не построился: " + e.message, true)); }
-    renderApp(R); renderErr(); renderSrv(R); renderMoney(); renderPeople();
+    safe("secOkr", function () { renderOkr(R); });
+    safe("secFun", function () { renderFunnel(R); });
+    safe("secUse", function () { renderUse(); });
+    safe("secGp", function () { renderGp(R); });
+    safe("secRel", function () { renderRel(); });
+    safe("secMoney", function () { renderMoney(); });
+    safe("secErr", function () { renderErr(); });
+    safe("secDays", function () { renderDays(); });
+    safe("secBsc", function () { renderBsc(R); });
+    safe("secMktT", function () { renderMkt("tabi", "secMktT", "sumMktT"); });
+    safe("secClay", function () { renderMkt("claylings", "secClay"); });
+    safe("secMkt", function () { mkFilter(); renderMkt(MKF, "secMkt"); });
+    safe("secSite", function () { renderSite(R); });
+    safe("secPeople", function () { renderPeople(); });
+    safe("secSrv", function () { renderSrv(); });
+    safe("secFresh", function () { renderFresh(); });
+    dotsCompute(R);
+    tabsDraw();
   }
 
-  // ===== Ключевые числа =====
-  // Карточка: подпись, значение, строка пояснения, малый график ряда за период; определение — по наведению или касанию
-  // значка «i». def — полное предложение о том, что именно считается.
-  function spark(k, R, vals) {
-    var v = vals || V(k).slice(R.a, R.b + 1);
-    if (!v.length || !v.some(function (x) { return x != null; })) return null;
-    // Счётные ряды — от нуля; размер базы — от своего наименьшего значения, иначе его изменения не видны.
-    var nn = v.filter(function (x) { return x != null; }).map(Number), mx = Math.max.apply(null, nn), mn = (SM[k] || {}).u === "mb" ? Math.min.apply(null, nn) : Math.min(0, Math.min.apply(null, nn)),
-      W = 100, H = 28, n = v.length, sx = n > 1 ? W / (n - 1) : 0, d = "", area = "", seg = [];
-    var y = function (x) { return mx === mn ? H - 2 : H - 2 - ((x - mn) / (mx - mn)) * (H - 4); };
-    v.forEach(function (x, i) {
-      if (x == null) { seg.length && (d += pathOf(seg), area += areaOf(seg)); seg = []; return; }
-      seg.push([n > 1 ? i * sx : W / 2, y(+x)]);
+  // ===== Маркетинг: подготовка чисел (stat_marketing, все числа с первого дня) =====
+  // met[учётная запись][показатель][день] = число. Показатели учётных записей — подписчики, участники и просмотры (снимок
+  // на сутки), а у каналов YouTube ещё суточные числа YouTube Analytics (day_views, day_likes и другие, сутки Google).
+  var MK_PROD = { tabi: "Tabi", claylings: "Claylings" };
+  var MK_NET = { instagram: "Instagram", threads: "Threads", tiktok: "TikTok", youtube: "YouTube", telegram: "Telegram", discord: "Discord",
+    "google-play": "Google Play", "google-ads": "Google Ads", reddit: "Reddit", other: "Без сети" };
+  var MK_KIND = [["pub", "Публикации", ["post", "reel", "announcement", "article", "video_new"]], ["com", "Комментарии", ["comment"]],
+    ["rep", "Ответы", ["reply"]], ["dm", "Личные сообщения", ["dm_sent", "dm_followup"]], ["got", "Ответы людей", ["got_reply"]],
+    ["etc", "Прочее", ["account_created", "other"]]];
+  var MK_WORK = ["post", "reel", "announcement", "article", "video_new", "comment", "reply", "dm_sent", "dm_followup"];
+  var MK_MET = { followers: "подписчики", members: "участники", views: "просмотры", views_30d: "просмотры за 30 дней", likes: "отметки",
+    videos: "ролики", online: "в сети", spend_czk: "расход, крон", installs: "установки", impressions: "показы", clicks: "нажатия" };
+  var mkName = function (a) { return MK_PROD[a.product] + " · " + (MK_NET[a.network] || a.network) + (a.lang ? " · " + a.lang.toUpperCase() : ""); };
+  var prodOk = function (a, p) { return !p || p === "all" || a.product === p; };
+  function mkPrep() {
+    var m = ST.mkt;
+    if (!m) { ST.mk = null; return; }
+    var mk = { acc: {}, met: {}, vids: m.videos || [], acts: m.actions || [], actFirst: null, actLast: null, autoLast: null, manualLast: null, ytaLast: null };
+    (m.accounts || []).forEach(function (a) { mk.acc[a.id] = a; });
+    (m.series || []).forEach(function (x) {
+      var o = mk.met[x[0]] = mk.met[x[0]] || {}, q = o[x[1]] = o[x[1]] || {};
+      q[x[2]] = +x[3];
+      /^day_/.test(x[1]) && (!mk.ytaLast || x[2] > mk.ytaLast) && (mk.ytaLast = x[2]);
     });
-    seg.length && (d += pathOf(seg), area += areaOf(seg));
-    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("class", "sp"); svg.setAttribute("viewBox", "0 0 100 28"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
-    var a = document.createElementNS(ns, "path"); a.setAttribute("d", area); a.setAttribute("fill", "var(--c1)"); a.setAttribute("opacity", ".12"); svg.appendChild(a);
-    var p = document.createElementNS(ns, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "var(--c1)");
-    p.setAttribute("stroke-width", "1.75"); p.setAttribute("vector-effect", "non-scaling-stroke"); p.setAttribute("stroke-linejoin", "round"); p.setAttribute("stroke-linecap", "round");
-    svg.appendChild(p);
-    return svg;
+    mk.acts.forEach(function (x) { (!mk.actFirst || x[0] < mk.actFirst) && (mk.actFirst = x[0]); (!mk.actLast || x[0] > mk.actLast) && (mk.actLast = x[0]); });
+    (m.accounts || []).forEach(function (a) {
+      Object.keys(a.m || {}).forEach(function (k) {
+        var x = a.m[k];
+        if (/^day_/.test(k) || !x || !x.day) return;
+        x.src === "manual" ? (!mk.manualLast || x.day > mk.manualLast) && (mk.manualLast = x.day) : (!mk.autoLast || x.day > mk.autoLast) && (mk.autoLast = x.day);
+      });
+    });
+    ST.mk = mk;
   }
-  function pathOf(s) { return s.length === 1 ? "M" + (s[0][0] - 0.8) + "," + s[0][1] + "H" + (s[0][0] + 0.8) : "M" + s.map(function (q) { return q[0].toFixed(2) + "," + q[1].toFixed(2); }).join("L"); }
-  function areaOf(s) { return s.length < 2 ? "" : "M" + s[0][0].toFixed(2) + ",28L" + s.map(function (q) { return q[0].toFixed(2) + "," + q[1].toFixed(2); }).join("L") + "L" + s[s.length - 1][0].toFixed(2) + ",28Z"; }
-  var KID = 0;
-  function kpi(c, R) {
-    var id = "kd" + ++KID, box = h("div", "kpi"), hd = h("div", "kpi-h", [h("span", null, c.l)]), ib = h("button", "kpi-i", "i"), dd = h("div", "kpi-d", c.def);
-    ib.type = "button"; ib.setAttribute("aria-label", "Что это: " + c.l); ib.setAttribute("aria-expanded", "false"); ib.setAttribute("aria-describedby", id);
-    dd.id = id; dd.setAttribute("role", "tooltip");
-    ib.onclick = function (e) { e.stopPropagation(); var o = !box.classList.contains("open"); closeKpis(); box.classList.toggle("open", o); ib.setAttribute("aria-expanded", o ? "true" : "false"); };
-    hd.appendChild(ib); hd.appendChild(dd);
-    box.appendChild(hd);
-    box.appendChild(h("div", "kpi-v", c.v));
-    var sub = h("div", "kpi-s");
-    c.st && sub.appendChild(h("span", "st " + c.st[0], c.st[1]));
-    c.st && c.s && sub.appendChild(document.createTextNode(" · "));
-    c.s && sub.appendChild(document.createTextNode(c.s));
-    box.appendChild(sub);
-    var sp = c.k || c.vals ? spark(c.k, R, c.vals) : null;
-    sp && box.appendChild(sp);
-    return box;
+
+  // ===== Показатели обзора =====
+  // Каждый показатель — ряд по дням общей шкалы времени (сутки stat_series) и правило итога за период: sum — сумма,
+  // last — последнее значение (накопительные числа), avg — среднее за полные сутки, функция — своё правило (доли).
+  // lag — источник отдаёт сутки с задержкой: плитка называет последние сутки данных.
+  var ARR = {}, PARAM = {};
+  function blank() { return ((ST.ser && ST.ser.days) || []).map(function () { return null; }); }
+  function IX() { if (!ST.idx) { ST.idx = {}; ((ST.ser && ST.ser.days) || []).forEach(function (d, i) { ST.idx[d] = i; }); } return ST.idx; }
+  function arr(k) { if (!(k in ARR)) { var p = PARAM[k]; ARR[k] = p ? p.fn() : []; } return ARR[k]; }
+  function sumA(v, a, b) { var s = 0, any = false; for (var i = a; i <= b; i++) if (v[i] != null) { s += +v[i]; any = true; } return any ? s : null; }
+  function lastI(v, a, b) { for (var i = b; i >= a; i--) if (v[i] != null) return i; return null; }
+  function avgA(v, a, b) { var s = 0, n = 0; for (var i = a; i <= b; i++) if (v[i] != null) { s += +v[i]; n++; } return n ? s / n : null; }
+  function ratio(nk, dk) { return function (R) { var n = sumA(arr(nk), R.a, R.b), d = sumA(arr(dk), R.a, R.b); return d ? (n || 0) / d : null; }; }
+  function P(k, n, u, agg, hintText, fn, lag) { PARAM[k] = { k: k, n: n, u: u, agg: agg, hint: hintText, fn: fn, lag: !!lag }; }
+  var ser = function (k) { return function () { return V(k).map(function (x) { return x == null ? null : +x; }); }; };
+  function div(nk, dk) { return function () { var n = arr(nk), d = arr(dk); return n.map(function (x, i) { return d[i] ? (x || 0) / d[i] : null; }); }; }
+  function plus(k1, k2) { return function () { var x = arr(k1), y = arr(k2); return x.map(function (v, i) { return v == null && y[i] == null ? null : (v || 0) + (y[i] || 0); }); }; }
+  function mkFill(row) { var f = -1; row.forEach(function (x, i) { x != null && f < 0 && (f = i); }); if (f >= 0) for (var i = f + 1; i < row.length; i++) row[i] == null && (row[i] = row[i - 1]); return row; }
+  // Суточные числа каналов YouTube продукта (YouTube Analytics): сумма по каналам; сутки без данных ни одного канала — пусто.
+  function ytAccs(p) { var mk = ST.mk || { acc: {} }; return Object.keys(mk.acc).filter(function (id) { return mk.acc[id].network === "youtube" && prodOk(mk.acc[id], p); }); }
+  function ytDay(p, metric) {
+    return function () {
+      var out = blank(), ix = IX();
+      ST.mk && ytAccs(p).forEach(function (id) { var m = (ST.mk.met[id] || {})[metric] || {}; Object.keys(m).forEach(function (d) { var i = ix[d]; i != null && (out[i] = (out[i] || 0) + m[d]); }); });
+      return out;
+    };
   }
-  function closeKpis() { [].forEach.call(document.querySelectorAll(".kpi.open"), function (k) { k.classList.remove("open"); k.querySelector(".kpi-i").setAttribute("aria-expanded", "false"); }); }
-  document.addEventListener("click", function (e) { e.target.closest && !e.target.closest(".kpi") && closeKpis(); });
-  document.addEventListener("keydown", function (e) { e.key === "Escape" && closeKpis(); });
-  var NO218 = "Данные появятся со сборки 218.";
-  // Воронка до входа: суммы за период по дням (разные установки за сутки), доля каждого шага от предыдущего.
-  // С 27.11.2026 (сборка 224) проверка медиафайлов идёт до учётной записи — безымянно; её шаги — в воронке.
-  // Третье поле — шаг, от которого считается доля: проверка медиафайлов — ветвь после открытия, а экран входа идёт
-  // и после неё, и после пропуска, поэтому доля экрана входа считается от открытия, а не от строки над ним. Шаг
-  // берётся по имени, а не по месту в списке: 27.11.2026 новые строки сдвинули «Вошли», и карточка «Вход после
-  // установки» читала «Проверка нашла места».
-  var FUN = [["fn_first_open", "Установки", null], ["fn_open", "Открыли", "fn_first_open"], ["fn_photos", "Экран медиафайлов", "fn_open"],
-    ["fn_scan_done", "Проверили медиафайлы", "fn_photos"], ["fn_scan_found", "Проверка нашла места", "fn_scan_done"],
-    ["fn_account", "Экран входа", "fn_open"], ["fn_auth_tap", "Нажали вход", "fn_account"], ["fn_signed", "Вошли", "fn_auth_tap"]];
-  function funnel(R) {
-    var ever = FUN.some(function (f) { return anyOf(f[0]); }) || anyOf("fn_auth_error");
-    var steps = FUN.map(function (f) { return { k: f[0], l: f[1], of: f[2], v: sum(f[0], R.a, R.b) }; }), by = {};
-    steps.forEach(function (x) { by[x.k] = x; });
-    return { ever: ever, steps: steps, by: by, err: sum("fn_auth_error", R.a, R.b) };
+  // Доля досмотра за сутки — средняя по каналам, взвешенная просмотрами; за период — так же по всем суткам периода.
+  function ytAvgParts(p) {
+    var key = "~avg:" + p;
+    if (!ARR[key]) {
+      var num_ = blank(), w = blank(), ix = IX();
+      ST.mk && ytAccs(p).forEach(function (id) {
+        var M = ST.mk.met[id] || {}, pc = M.day_avg_pct || {}, vw = M.day_views || {};
+        Object.keys(pc).forEach(function (d) { var i = ix[d], v = +vw[d] || 0; if (i == null || !v) return; num_[i] = (num_[i] || 0) + pc[d] * v; w[i] = (w[i] || 0) + v; });
+      });
+      ARR[key] = { n: num_, w: w };
+    }
+    return ARR[key];
   }
-  // Доля новых людей со страной: список людей сервера (stat_people, только настоящие люди), пришедшие за период.
-  function activation(R) {
-    var P = good(ST.people);
-    if (!P || !Array.isArray(P) || !R.days.length) return { fail: ST.people };
-    var from = R.days[R.a], fresh = P.filter(function (p) { return String(p.created || "").slice(0, 10) >= from; }), w = fresh.filter(function (p) { return +p.countries > 0; }).length;
-    return { n: fresh.length, w: w, share: fresh.length ? w / fresh.length : null, capped: P.length >= 300 };
+  // Подписчики и участники: последнее число каждой учётной записи, которую программа снимает сама, держится до следующего
+  // замера; ручные замеры (Instagram, Threads, TikTok) сюда не входят — одна точка в несколько дней не ряд.
+  function audRow(p, only) {
+    return function () {
+      var out = blank(), ix = IX();
+      ST.mk && Object.keys(ST.mk.acc).forEach(function (id) {
+        var a = ST.mk.acc[id];
+        if (!a.auto || !prodOk(a, p) || (only && id !== only)) return;
+        var M = ST.mk.met[id] || {}, m = M.followers || M.members;
+        if (!m) return;
+        var row = blank();
+        Object.keys(m).forEach(function (d) { var i = ix[d]; i != null && (row[i] = m[d]); });
+        mkFill(row).forEach(function (x, i) { x != null && (out[i] = (out[i] || 0) + x); });
+      });
+      return out;
+    };
   }
-  function dbNow() {
-    var s = good(ST.srv);
-    if (s && ok_(s.db_mb)) return +s.db_mb;
-    var l = lastOf("db_mb", 0, V("db_mb").length - 1);
-    return l ? l.v : null;
+  // Ролики, выложенные за сутки (открытые ролики каналов YouTube по дню выхода).
+  function vidsRow(p) {
+    return function () {
+      var out = blank(), ix = IX(), f = null;
+      ST.mk && ST.mk.vids.forEach(function (v) {
+        var a = ST.mk.acc[v.account], i = v.published ? ix[v.published] : null;
+        if (!a || !prodOk(a, p) || i == null) return;
+        out[i] = (out[i] || 0) + 1; f = f == null ? i : Math.min(f, i);
+      });
+      if (f != null) for (var i = f; i < out.length; i++) out[i] == null && (out[i] = 0);
+      return out;
+    };
   }
-  function dbState(db) { var sh = db / DB_QUOTA; return !ok_(db) ? ["", "нет данных"] : sh < TARGETS.dbShareMax ? ["good", "в норме"] : db < DB_WORK ? ["warn", "выше цели"] : ["crit", "у предела"]; }
+  // Наша работа и ответы людей по журналу маркетинга: сутки от первой до последней записи журнала; после последней записи —
+  // пусто, а не ноль: остановившийся журнал не выдаётся за дни без работы.
+  function actRow(p, kinds) {
+    return function () {
+      var out = blank(), D = (ST.ser && ST.ser.days) || [], ix = IX(), mk = ST.mk;
+      if (!mk || !mk.actFirst) return out;
+      D.forEach(function (d, i) { d >= mk.actFirst && d <= mk.actLast && (out[i] = 0); });
+      mk.acts.forEach(function (x) {
+        var prod = x[1] === "claylings" ? "claylings" : "tabi", i = ix[x[0]];
+        if ((p !== "all" && prod !== p) || kinds.indexOf(x[4]) < 0 || i == null || out[i] == null) return;
+        out[i] += +x[5] || 0;
+      });
+      return out;
+    };
+  }
   // Люди без ключа карты за период — разные люди: сервер отдаёт пары [день, обезличенная метка человека].
   function nokeyPeople(R, a) {
     var from = R.days[a == null ? R.a : a], to = R.days[R.b], seen = {};
     ((ST.ser && ST.ser.nokey) || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) seen[x[1]] = 1; });
     return Object.keys(seen).length;
   }
-  // Установки по Google Play: сумма ежедневных отчётов Google за период и три страны с наибольшим числом установок.
-  // Сутки Google — тихоокеанские, отчёт приходит с задержкой около двух суток.
-  function gpCard(R) {
-    var has = V("gp_installs").some(function (x) { return x != null; }), from = R.days[R.a], to = R.days[R.b], cc = {};
-    ((ST.ser && ST.ser.gp_cc) || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) cc[x[1]] = (cc[x[1]] || 0) + (+x[2] || 0); });
-    var top = Object.keys(cc).sort(function (x, y) { return cc[y] - cc[x]; }).slice(0, 3).map(function (k) { return ccName(k).replace(/^[A-Z]{2} · /, "") + " — " + num(cc[k]); });
-    var l = has ? lastOf("gp_installs", R.a, R.b) : null,
-      // Отчёты Google отстают на несколько суток (29.11.2026: число до последнего дня отчёта читалось как все установки —
-      // 27 при 175 установках рекламы за 23–28.11): день отчёта — первым, и знак, если отчёт старше двух суток.
-      lag = l ? R.b - l.i : 0;
-    return { l: "Установки по Google Play", v: has ? num(sum("gp_installs", R.a, R.b)) : "—", k: has ? "gp_installs" : null,
-      st: l && lag > 2 ? ["warn", "отчёт Google только по " + dShort(R.days[l.i])] : null,
-      s: !has ? "Отчёты Google ещё не пришли." : (l ? "по отчёту Google до " + dShort(R.days[l.i]) + " включительно; " : "") + (top.length ? top.join(", ") : "по странам — нет данных"),
-      def: "Установки Tabi за период по ежедневным отчётам Google Play: столбец «Daily User Installs», то есть новые установки учётными записями Google. Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой около двух суток, поэтому последние дни периода могут быть пусты. Сюда входят и проверочные устройства Google." };
+
+  var GP_LAG = " Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой 3–4 суток.",
+    YTA_LAG = " Числа — по YouTube Analytics за сутки Google (тихоокеанское время); Google отдаёт их с задержкой 2–3 суток.";
+  // Приложение Tabi
+  P("gp_installs", "Установки по Google Play", "n", "sum", "Новые установки Tabi за сутки по ежедневному отчёту Google Play; сюда входят и устройства проверки Google." + GP_LAG, ser("gp_installs"), 1);
+  P("gp_uninstalls", "Удаления по Google Play", "n", "sum", "Удаления Tabi за сутки по ежедневному отчёту Google Play." + GP_LAG, ser("gp_uninstalls"), 1);
+  P("gp_visitors", "Посетители страницы в Google Play", "n", "sum", "Люди, открывшие страницу Tabi в Google Play за сутки." + GP_LAG, ser("gp_visitors"), 1);
+  P("gp_conv", "Конверсия страницы в Google Play", "pct", ratio("gp_acquisitions", "gp_visitors"), "Доля посетителей страницы Tabi в Google Play, которые установили приложение со страницы." + GP_LAG, div("gp_acquisitions", "gp_visitors"), 1);
+  P("gp_active", "Устройства с Tabi", "n", "last", "Сколько устройств держат Tabi установленным, по отчёту Google Play на последние сутки отчёта." + GP_LAG, ser("gp_active"), 1);
+  P("fn_first_open", "Первые открытия", "n", "sum", "Первые открытия приложения после установки за сутки; приложение отмечает их без учётной записи со сборки 218.", ser("fn_first_open"));
+  P("new_people", "Новые люди", "n", "sum", "Люди, которые впервые открыли приложение за сутки; считаются только настоящие люди.", ser("new_people"));
+  P("active_people", "Активные люди", "n", "avg", "Люди, у которых был хотя бы один сеанс за сутки; итог за период — среднее по полным суткам.", ser("active_people"));
+  P("minutes_per_person", "Минут на человека", "n", function (R) { var a = sumA(arr("active_people"), R.a, R.fb); return a ? (sumA(V("minutes").map(Number), R.a, R.fb) || 0) / a : null; },
+    "Сколько минут в среднем проводит в приложении человек в те сутки, когда он его открывал.", ser("minutes_per_person"));
+  P("d1", "Удержание D1", "pct", "avg", "Доля людей, впервые открывших приложение за сутки до этого дня, которые открыли его снова; итог — среднее по посчитанным суткам.", ser("d1"));
+  P("d7", "Удержание D7", "pct", "avg", "Доля людей, впервые открывших приложение за 7 суток до этого дня, которые открыли его в этот день; итог — среднее по посчитанным суткам.", ser("d7"));
+  P("places", "Засчитанные места", "n", "sum", "Особые места, засчитанные настоящим людям за сутки.", ser("places"));
+  P("buys", "Покупки", "n", "sum", "Покупки пакетов монет и подписки Tabi Plus настоящими людьми за сутки.", plus("~coin", "~plus"));
+  PARAM["~coin"] = { fn: ser("coin_buys") }; PARAM["~plus"] = { fn: ser("plus_buys") };
+  P("plus_active", "Подписчики Tabi Plus", "n", "last", "Люди с действующей подпиской Tabi Plus на конец суток.", ser("plus_active"));
+  P("ads", "Ролики с наградой", "n", "sum", "Ролики с наградой, досмотренные настоящими людьми за сутки.", ser("ads"));
+  P("errors", "Ошибки приложения", "n", "sum", "Ошибки приложения у настоящих людей и до входа в учётную запись за сутки.", ser("errors"));
+  P("map_key_refusals", "Люди без ключа карты", "n", function (R) { return nokeyPeople(R); },
+    "Люди, у которых телефон к концу сеанса и ещё через 10 минут не получил ключа карты; без ключа пусты карта и коллекция. Итог — разные люди за период.", ser("map_key_refusals"));
+  // Сайт Tabi
+  P("site_visitors", "Посетители страницы проверки медиафайлов", "n", "sum", "Разные посетители страницы «Медиафайлы с компьютера» за сутки по отпечатку адреса; человек, пришедший в разные дни, учтён в каждом из них.", ser("site_visitors"));
+  P("site_opens", "Открытия страницы", "n", "sum", "Сколько раз страницу «Медиафайлы с компьютера» открыли на компьютере за сутки.", ser("site_opens"));
+  P("site_phones", "Заходы с телефона", "n", "sum", "Сколько раз страницу «Медиафайлы с компьютера» открыли с телефона за сутки.", ser("site_phones"));
+  P("site_picks", "Выбор папки", "n", "sum", "Сколько раз посетитель выбрал папку с медиафайлами за сутки.", ser("site_picks"));
+  P("site_scans", "Проверки медиафайлов", "n", "sum", "Сколько раз страница проверила выбранную папку с медиафайлами за сутки.", ser("site_scans"));
+  P("site_saves", "Сохранения итога", "n", "sum", "Сколько раз посетитель сохранил итог проверки в учётную запись Tabi за сутки.", ser("site_saves"));
+  P("site_save_rate", "Доля сохранений", "pct", ratio("site_saves", "site_scans"), "Доля проверок медиафайлов на сайте, после которых итог сохранили в учётную запись.", div("site_saves", "site_scans"));
+  // Маркетинг: продукт tabi, claylings или all (оба).
+  ["all", "tabi", "claylings"].forEach(function (p) {
+    var of = p === "all" ? "всех каналов YouTube Tabi и Claylings" : "каналов YouTube " + MK_PROD[p];
+    P("yt:" + p + ":views", "Просмотры роликов", "n", "sum", "Просмотры роликов " + of + " за сутки, включая удалённые и скрытые ролики." + YTA_LAG, ytDay(p, "day_views"), 1);
+    P("yt:" + p + ":likes", "Отметки «нравится»", "n", "sum", "Отметки «нравится» роликов " + of + " за сутки." + YTA_LAG, ytDay(p, "day_likes"), 1);
+    P("yt:" + p + ":comments", "Комментарии", "n", "sum", "Комментарии к роликам " + of + " за сутки." + YTA_LAG, ytDay(p, "day_comments"), 1);
+    P("yt:" + p + ":shares", "«Поделиться»", "n", "sum", "Сколько раз зрители поделились роликами " + of + " за сутки." + YTA_LAG, ytDay(p, "day_shares"), 1);
+    P("yt:" + p + ":minutes", "Минуты просмотра", "n", "sum", "Минуты, которые зрители провели за роликами " + of + " за сутки." + YTA_LAG, ytDay(p, "day_minutes"), 1);
+    P("yt:" + p + ":avg", "Доля досмотра", "pct", function (R) { var q = ytAvgParts(p), w = sumA(q.w, R.a, R.b); return w ? (sumA(q.n, R.a, R.b) || 0) / w : null; },
+      "Средняя доля длительности ролика, которую посмотрел зритель, по всем просмотрам роликов " + of + "; 50 % у ролика в 60 секунд означает 30 секунд просмотра." + YTA_LAG,
+      function () { var q = ytAvgParts(p); return q.n.map(function (x, i) { return q.w[i] ? x / q.w[i] : null; }); }, 1);
+    P("yt:" + p + ":subs", "Прирост подписчиков YouTube", "n", "sum", "Новые подписчики " + of + " за сутки за вычетом отписавшихся." + YTA_LAG,
+      function () { var a = ytDay(p, "day_subs_in")(), b = ytDay(p, "day_subs_out")(); return a.map(function (x, i) { return x == null && b[i] == null ? null : (x || 0) - (b[i] || 0); }); }, 1);
+    P("vids:" + p, "Выложено роликов", "n", "sum", "Открытые ролики " + of + ", вышедшие за сутки, по дню выхода на YouTube.", vidsRow(p));
+    P("aud:" + p, p === "all" ? "Подписчики и участники, всего" : "Подписчики и участники " + MK_PROD[p], "n", "last",
+      "Подписчики каналов YouTube и Telegram и участники чатов Telegram и серверов Discord " + (p === "all" ? "Tabi и Claylings" : MK_PROD[p]) +
+      " на конец суток; программа снимает их каждый час. Instagram, Threads и TikTok не входят: их числа снимаются только вручную.", audRow(p));
+    P("work:" + p, p === "all" ? "Наши действия" : "Наши действия · " + MK_PROD[p], "n", "sum",
+      "Публикации, комментарии, ответы и личные сообщения маркетинга " + (p === "all" ? "Tabi и Claylings" : MK_PROD[p]) + " за сутки по журналу действий маркетинга.", actRow(p, MK_WORK));
+    P("got:" + p, "Ответы людей", "n", "sum", "Ответы людей на наши комментарии и сообщения за сутки по журналу действий маркетинга.", actRow(p, ["got_reply"]));
+  });
+  P("acc:claylings-discord", "Участники Discord", "n", "last", "Участники сервера Claylings в Discord на конец суток; программа снимает число каждый час.", audRow("claylings", "claylings-discord"));
+  P("acc:claylings-telegram-ru", "Подписчики Telegram", "n", "last", "Подписчики канала @claylingsgame в Telegram на конец суток; программа снимает число каждый час.", audRow("claylings", "claylings-telegram-ru"));
+
+  // Разделы обзора: группы показателей и показатели, выбранные по умолчанию.
+  var CTXS = [
+    { id: "app", t: "Приложение Tabi", def: ["gp_installs", "new_people", "active_people"], g: [
+      ["Google Play", ["gp_installs", "gp_uninstalls", "gp_visitors", "gp_conv", "gp_active"]],
+      ["Люди в приложении", ["fn_first_open", "new_people", "active_people", "minutes_per_person", "d1", "d7", "places"]],
+      ["Деньги", ["buys", "plus_active", "ads"]],
+      ["Надёжность", ["errors", "map_key_refusals"]],
+      ["Маркетинг Tabi", ["yt:tabi:views", "yt:tabi:subs", "aud:tabi", "work:tabi"]]] },
+    { id: "clay", t: "Игра Claylings", def: ["yt:claylings:views", "aud:claylings", "work:claylings"], g: [
+      ["Ролики YouTube", ["yt:claylings:views", "yt:claylings:likes", "yt:claylings:comments", "yt:claylings:shares", "yt:claylings:minutes", "yt:claylings:avg", "vids:claylings"]],
+      ["Сообщество", ["yt:claylings:subs", "aud:claylings", "acc:claylings-discord", "acc:claylings-telegram-ru"]],
+      ["Наша работа", ["work:claylings", "got:claylings"]]] },
+    { id: "site", t: "Сайт Tabi", def: ["site_visitors", "site_scans", "site_saves"], g: [
+      ["Страница «Медиафайлы с компьютера»", ["site_visitors", "site_opens", "site_phones", "site_picks", "site_scans", "site_saves", "site_save_rate"]]] },
+    { id: "mkt", t: "Маркетинг в целом", def: ["yt:all:views", "aud:all", "work:all"], g: [
+      ["Ролики YouTube", ["yt:all:views", "yt:all:likes", "yt:all:comments", "yt:all:shares", "yt:all:minutes", "yt:all:avg", "vids:all"]],
+      ["Аудитория", ["yt:all:subs", "aud:all", "aud:tabi", "aud:claylings"]],
+      ["Наша работа", ["work:all", "got:all", "work:tabi", "work:claylings"]]] }
+  ];
+  // Выбор: раздел, включённые показатели каждого раздела и место цвета каждого показателя (не меняется, пока он включён).
+  var SEL = jget("tabiHqSel", null);
+  if (!SEL || typeof SEL !== "object" || !SEL.on || !SEL.slot) SEL = { ctx: "app", on: {}, slot: {}, scale: "common" };
+  CTXS.forEach(function (c) {
+    Array.isArray(SEL.on[c.id]) || (SEL.on[c.id] = c.def.slice());
+    SEL.on[c.id] = SEL.on[c.id].filter(function (k) { return PARAM[k]; });
+    SEL.slot[c.id] && typeof SEL.slot[c.id] === "object" || (SEL.slot[c.id] = {});
+  });
+  CTXS.some(function (c) { return c.id === SEL.ctx; }) || (SEL.ctx = "app");
+  SEL.scale === "own" || (SEL.scale = "common");
+  var curCtx = function () { return CTXS.filter(function (c) { return c.id === SEL.ctx; })[0]; };
+  var curOn = function () { return SEL.on[SEL.ctx]; };
+  function slotOf(k) {
+    var s = SEL.slot[SEL.ctx];
+    if (s[k] == null) {
+      var used = curOn().filter(function (x) { return x !== k; }).map(function (x) { return s[x]; });
+      for (var i = 0; used.indexOf(i) >= 0; i++);
+      s[k] = i;
+    }
+    return s[k];
   }
-  function renderKpis(R) {
-    KID = 0;
-    if (!ST.ser) return put("kpis", []);
-    var a = R.a, b = R.b, fb = R.fb, full = fb - a + 1;
-    var cur = ST.cur || {}, eng = good(cur.eng) || {}, ret = eng.ret || {}, money = good(cur.money), F = funnel(R), act = activation(R), db = dbNow();
-    var fo = F.by.fn_first_open.v, sg = F.by.fn_signed.v;
-    var retC = function (k, days) {
-      var l = lastOf(k, a, b), c = ret[k];
-      return { l: "Удержание " + k.toUpperCase(), v: l ? pct(l.v) : "—", k: k,
-        s: (l ? "за " + dShort(R.days[l.i]) : "за период нет посчитанных дней") + (c && c.of ? "; по периоду — " + pct(c.back / c.of) + " из " + num(c.of) : ""),
-        def: "Доля людей, впервые открывших приложение за " + days + " до дня, которые открыли его в этот день. Карточка показывает последний посчитанный день периода, строка ниже — итог по всем, кто пришёл за период." };
-    };
-    var act7 = sum("active_people", a, fb), errY = b >= 1 ? +V("errors")[b - 1] || 0 : 0, errT = +V("errors")[b] || 0, refP = nokeyPeople(R);
-    // Сервер не ответил или ответил сбоем — ошибка; отказ проверки версии или устаревший вход — ответ, но не данные.
-    var calls = Object.keys(TIMES).map(function (k) { return TIMES[k]; }), bad = calls.filter(function (x) { return x.kind === "net" || x.kind === "srv"; }),
-      refused = calls.filter(function (x) { return x.kind === "ver" || x.kind === "auth"; }),
-      ms = calls.filter(function (x) { return x.kind === "ok"; }).map(function (x) { return x.ms; }).sort(function (x, y) { return x - y; });
-    var G = [
-      ["Привлечение", [
-        { l: "Посетители сайта", v: num(sum("site_visitors", a, b)), k: "site_visitors", s: "открытий страницы — " + num(sum("site_opens", a, b)),
-          def: "Сумма за период: сколько разных посетителей было на странице «Медиафайлы с компьютера» в каждые сутки (по отпечатку адреса). Человек, пришедший в разные дни, учтён в каждом из них." },
-        { l: "Проверки на сайте", v: num(sum("site_scans", a, b)), k: "site_scans", s: "сохранили итог — " + num(sum("site_saves", a, b)),
-          def: "Сколько раз страница «Медиафайлы с компьютера» проверила выбранную папку с медиафайлами за период." },
-        gpCard(R),
-        { l: "Установки", v: F.ever ? num(fo) : "—", k: F.ever ? "fn_first_open" : null, s: F.ever ? "вошли — " + num(sg) : NO218,
-          def: "Первые открытия приложения после установки за период. Приложение отмечает их без учётной записи, начиная со сборки 218." },
-        { l: "Новые люди в приложении", v: num(sum("new_people", a, b)), k: "new_people", s: "в среднем в неделю — " + num1(sum("new_people", a, b) / R.n * 7),
-          def: "Люди, которые впервые открыли приложение со своей учётной записью за период. Считаются только настоящие люди." }
-      ]],
-      ["Активация", [
-        { l: "Новые люди со страной", v: act.fail ? "—" : pct(act.share), s: act.fail ? "Сервер не отдал список людей; причина — в разделе «Сервер»." : act.n ? num(act.w) + " из " + num(act.n) + (act.capped ? "; список сервера — 300 человек" : "") : "за период новых людей нет",
-          def: "Доля людей, пришедших за период, у которых засчитана хотя бы одна страна — по приезду или по медиафайлам. Считается по списку людей сервера: до 300 человек, заходивших последними." },
-        { l: "Вход после установки", v: F.ever && fo ? pct(sg / fo) : "—", k: F.ever ? "fn_signed" : null, s: F.ever ? num(sg) + " из " + num(fo) + " установок" : NO218,
-          def: "Доля установок, после которых человек вошёл в учётную запись. Обе величины — суммы за период по дням; подробные шаги — в разделе «Приложение», блок «Воронка до входа»." }
-      ]],
-      ["Удержание", [retC("d1", "сутки"), retC("d7", "7 суток"), retC("d30", "30 суток")]],
-      ["Активность", [
-        { l: "Активные люди в день", v: num1(act7 / full), k: "active_people", s: "сегодня — " + num(V("active_people")[b]) + ", наибольшее — " + num(maxOf("active_people", a, b)),
-          def: "Среднее за полные сутки периода число людей, у которых был хотя бы один сеанс. Сегодняшние сутки в среднее не входят, потому что они ещё не закончились." },
-        { l: "Минут на человека в день", v: act7 ? num1(sum("minutes", a, fb) / act7) : "—", k: "minutes_per_person", s: "всего минут — " + num(Math.round(sum("minutes", a, b))),
-          def: "Сколько минут в среднем проводит в приложении человек в те сутки, когда он его открывал: все минуты полных суток периода, делённые на сумму активных людей по этим суткам." },
-        { l: "Сеансы", v: num(sum("sessions", a, b)), k: "sessions", s: "в среднем в сутки — " + num1(sum("sessions", a, fb) / full),
-          def: "Сеансы настоящих людей за период. Перерыв дольше получаса начинает новый сеанс." }
-      ]],
-      ["Деньги", [
-        { l: "Подписчики Tabi Plus", v: num(money ? money.plus_active : (lastOf("plus_active", 0, b) || {}).v), k: "plus_active", s: "сейчас",
-          def: "Люди с действующей подпиской Tabi Plus сейчас; малый график — число подписчиков по дням." },
-        { l: "Покупки", v: num(sum("coin_buys", a, b) + sum("plus_buys", a, b)), vals: V("coin_buys").slice(a, b + 1).map(function (x, i) { return (+x || 0) + (+V("plus_buys")[a + i] || 0); }),
-          s: "монеты — " + num(sum("coin_buys", a, b)) + ", Tabi Plus — " + num(sum("plus_buys", a, b)),
-          def: "Покупки пакетов монет и подписки Tabi Plus настоящими людьми за период." },
-        { l: "Ролики", v: num(sum("ads", a, b)), k: "ads", s: money && money.ads ? "монет за ролики — " + num(money.ads.coins) : "",
-          def: "Ролики с наградой, досмотренные настоящими людьми за период." }
-      ]],
-      ["Соцсети и ролики", (function () { try { return mkKpis(R); } catch (e) { return []; } })()],
-      ["Здоровье", [
-        { l: "Ошибки за сутки", v: num(errY), k: "errors", st: errY <= TARGETS.errorsPerDay && errT <= TARGETS.errorsPerDay ? ["good", "в норме"] : ["crit", "есть ошибки"],
-          s: "сегодня — " + num(errT) + ", за период — " + num(sum("errors", a, b)),
-          def: "Ошибки приложения у настоящих людей и до входа в учётную запись за прошедшие полные сутки по пражскому времени." },
-        // Знак — по последним двум суткам периода (29.11.2026: прежде число за весь период сравнивалось с пределом на сутки, и
-        // люди дней давно исправленной ошибки держали знак красным).
-        { l: "Люди без ключа карты", v: num(refP), k: "map_key_refusals", st: nokeyPeople(R, Math.max(R.a, b - 1)) <= TARGETS.mapKeyRefusalsPerDay ? ["good", "в норме за двое суток"] : ["crit", "есть люди без ключа за двое суток"],
-          s: "за двое суток — " + num(nokeyPeople(R, Math.max(R.a, b - 1))) + " · выдано ключей — " + num(sum("map_keys", a, b)),
-          def: "Сколько разных настоящих людей за период открывали приложение на телефоне, который к концу сеанса и ещё через 10 минут не получил ключа карты. Без ключа у человека пусты карта, коллекция и карточки мест. Дни до начала хранения сеансов (21 сутки) считаются по журналу ключа: отказ, за которым ключ не выдан в следующие 10 минут." },
-        { l: "Размер базы", v: ok_(db) ? num1(db) + " МБ" : "—", k: "db_mb", st: dbState(db), s: ok_(db) ? pct(db / DB_QUOTA) + " из " + num(DB_QUOTA) + " МБ" : "",
-          def: "Размер базы по счёту Supabase. Квота — " + num(DB_QUOTA) + " МБ, рабочий предел записи — " + num(DB_WORK) + " МБ; цель — меньше " + pct(TARGETS.dbShareMax) + " квоты." },
-        { l: "Сервер отвечает", v: !calls.length ? "—" : bad.length ? "С ошибками" : "Да",
-          st: !calls.length ? null : bad.length ? ["crit", "не ответили: " + num(bad.length)] : refused.length ? ["warn", "отказов: " + num(refused.length)] : ["good", "в норме"],
-          s: ms.length ? "медиана ответа — " + num(ms[Math.floor((ms.length - 1) / 2)]) + " мс" : "",
-          def: "Ответили ли все запросы штаба при последней загрузке и за какое время; подробности — в разделе «Сервер»." }
-      ]]
-    ];
-    G = G.filter(function (g) { return g[1].length; });
-    put("kpis", G.map(function (g) {
-      var e = h("div", "kgrp", [h("h2", null, g[0]), h("div", "kc", g[1].map(function (c) { return kpi(c, R); }))]);
-      e.style.setProperty("--n", g[1].length);
-      return e;
-    }));
+  var colVar = function (k) { return "var(--c" + (slotOf(k) % 12 + 1) + ")"; };
+  function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var saveSel = function () { ls.set("tabiHqSel", JSON.stringify(SEL)); };
+  function fmtP(k, v) { return v == null || !isFinite(v) ? "—" : PARAM[k].u === "pct" ? pct(v) : num1(v); }
+
+  function tileVal(k, R) {
+    var p = PARAM[k], v = arr(k);
+    if (typeof p.agg === "function") return p.agg(R);
+    if (p.agg === "sum") return sumA(v, R.a, R.b);
+    if (p.agg === "avg") return avgA(v, R.a, R.fb);
+    var i = lastI(v, R.a, R.b);
+    return i == null ? null : v[i];
+  }
+  // Строка под числом: последние сутки данных у источников с задержкой и сравнение с прошлым таким же периодом.
+  function tileSub(k, R) {
+    var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b), out = [];
+    if (li == null) return "нет данных за период";
+    var lagging = p.lag && li < R.b;
+    lagging && out.push("данные по " + dShort(R.days[li]));
+    if (p.agg === "last") {
+      var base = null;
+      for (var i = R.a - 1; i >= 0; i--) if (v[i] != null) { base = v[i]; break; }
+      if (base == null) for (var j = R.a; j <= li; j++) if (v[j] != null) { base = v[j]; break; }
+      var d = base == null ? 0 : v[li] - base;
+      out.push(d ? (d > 0 ? "+" : "−") + num1(Math.abs(d)) + " за период" : "без изменений за период");
+    } else if (p.agg === "avg") out.push("в среднем в сутки");
+    else if (p.agg === "sum" && PER[ST.period].n && !lagging) {
+      var n = R.b - R.a + 1, pa = R.a - n, prev = pa >= 0 ? sumA(v, pa, R.a - 1) : null, cur = sumA(v, R.a, R.b) || 0;
+      prev != null && out.push(prev ? (cur >= prev ? "+" : "−") + PF.format(Math.abs(cur / prev - 1)) + " к прошлым " + PER[ST.period].t : "в прошлые " + PER[ST.period].t + " — 0");
+    } else if (!lagging) out.push(ST.period === "all" ? "с начала" : "за " + PER[ST.period].t);
+    return out.join(" · ");
   }
 
-  // ===== Общий график (Apache ECharts) =====
-  // Один график по дням с переключаемыми рядами. Числа, доли удержания и размер базы — на трёх полосах одной шкалы
-  // времени с общим перекрестием и общим ползунком: у каждой полосы своя ось, а у одной полосы — одна ось. Цвет ряда —
-  // место палитры, которое ряд занял при включении: включение и выключение других рядов его не перекрашивает.
-  var ECP = null, CH = null, ZOOM = null, CHT = jget("tabiHqOn", null),
-    RO = window.ResizeObserver ? new ResizeObserver(function () { CH && !CH.isDisposed() && CH.resize(); }) : null;
-  if (!CHT || !Array.isArray(CHT.on)) CHT = { on: ["new_people", "active_people", "site_scans"], slot: { new_people: 0, active_people: 1, site_scans: 2 } };
+  // ===== Обзор: разделы, шкала, показатели =====
+  function overviewDraw() {
+    if (!ST.ser) return;
+    put("ctx", CTXS.map(function (c) {
+      var b = h("button", null, c.t);
+      b.type = "button"; b.setAttribute("aria-pressed", c.id === SEL.ctx ? "true" : "false");
+      b.onclick = function () { if (SEL.ctx === c.id) return; SEL.ctx = c.id; saveSel(); overviewDraw(); };
+      return b;
+    }));
+    put("scale", [["common", "Общая шкала", "Все выбранные показатели — на одной шкале чисел справа; доли — на шкале процентов слева."],
+      ["own", "Своя шкала", "Каждый показатель растянут на всю высоту графика: видно, как меняются малые числа рядом с большими. Точные значения — при наведении на график."]].map(function (x) {
+      var b = h("button", null, x[1]);
+      b.type = "button"; b.setAttribute("aria-pressed", SEL.scale === x[0] ? "true" : "false"); b.setAttribute("data-tip", x[2]);
+      b.onclick = function () { if (SEL.scale === x[0]) return; SEL.scale = x[0]; saveSel(); overviewDraw(); };
+      return b;
+    }));
+    paramsDraw();
+    chartDraw();
+  }
+  function paramsDraw() {
+    var c = curCtx(), R = range(), on = curOn();
+    put("params", c.g.map(function (g) {
+      return h("div", "pg", [h("div", "pg-h", g[0]), h("div", "pms", g[1].filter(function (k) { return PARAM[k]; }).map(function (k) {
+        var p = PARAM[k], b = h("button", "pm", [h("span", "pm-n", [h("i"), p.n]), h("span", "pm-v", fmtP(k, tileVal(k, R))), h("span", "pm-s", tileSub(k, R))]);
+        b.type = "button"; b.setAttribute("data-k", k); b.setAttribute("data-tip", p.hint);
+        b.onclick = function () { toggle(k); };
+        return b;
+      }))]);
+    }));
+    tilesMark();
+  }
+  // Включение и выключение меняет только отметки плиток: плитки остаются на месте.
+  function tilesMark() {
+    var on = curOn();
+    [].forEach.call($("params").querySelectorAll(".pm"), function (b) {
+      var k = b.getAttribute("data-k"), o = on.indexOf(k) >= 0;
+      b.setAttribute("aria-pressed", o ? "true" : "false");
+      o ? b.style.setProperty("--k", colVar(k)) : b.style.removeProperty("--k");
+    });
+  }
+  function toggle(k) {
+    var on = curOn(), i = on.indexOf(k);
+    if (i >= 0) { on.splice(i, 1); delete SEL.slot[SEL.ctx][k]; } else { on.push(k); slotOf(k); }
+    saveSel(); tilesMark(); chartDraw();
+  }
+
+  // ===== График (Apache ECharts) =====
+  // Одна область постоянной высоты: время снизу, числа справа, доли — слева, если они выбраны. В режиме «Своя шкала» у
+  // каждого ряда своя невидимая ось. Без выбранных показателей остаются оси и надпись — высота та же.
+  var ECP = null, CH = null, RO = window.ResizeObserver ? new ResizeObserver(function () { CH && !CH.isDisposed() && CH.resize(); }) : null;
   function ecLoad() {
     if (ECP) return ECP;
     ECP = new Promise(function (ok, bad) {
@@ -738,60 +967,17 @@ var TARGETS = {
     ECP.catch(function () { ECP = null; });
     return ECP;
   }
-  function chipsDraw() {
-    var box = $("chips"); box.textContent = "";
-    seriesGroups().forEach(function (g) {
-      var ks = g[2].map(function (s) { return s[0]; }).filter(function (k) { return ST.ser && ST.ser.series && k in ST.ser.series; });
-      if (!ks.length) return;
-      var row = h("div", "cgr", h("span", "cg", g[1]));
-      box.appendChild(row);
-      ks.forEach(function (k) {
-        var on = CHT.on.indexOf(k) >= 0, b = h("button", "chip", [h("i"), SM[k].n]);
-        b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
-        on && b.style.setProperty("--k", "var(--c" + (CHT.slot[k] + 1) + ")");
-        b.onclick = function () { chipToggle(k); };
-        row.appendChild(b);
-      });
-    });
-  }
-  function chipToggle(k) {
-    var i = CHT.on.indexOf(k);
-    $("chipMsg").hidden = true;
-    if (i >= 0) { CHT.on.splice(i, 1); delete CHT.slot[k]; }
-    else {
-      var used = CHT.on.map(function (x) { return CHT.slot[x]; }), free = [0, 1, 2, 3, 4, 5, 6, 7].filter(function (s) { return used.indexOf(s) < 0; });
-      if (!free.length) { $("chipMsg").hidden = false; return; }
-      CHT.on.push(k); CHT.slot[k] = free[0];
-    }
-    ls.set("tabiHqOn", JSON.stringify(CHT));
-    chartDraw();
-  }
-  function chartOpen() { var d = document.querySelector('details.sec[data-k="chart"]'); return d && d.open && !d._closing; }
-  function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function chartDraw() {
-    if (!ST.ser) return;
-    chipsDraw();
-    tabDraw();
-    if (!chartOpen()) return;
-    ecLoad().then(function (ec) { $("chartErr").hidden = true; drawWith(ec); }, function () {
+    if (!ST.ser || TAB !== "overview") return;
+    ecLoad().then(function (ec) { $("chartErr").hidden = true; $("chart").hidden = false; drawWith(ec); }, function () {
       $("chartErr").hidden = false;
-      $("chartErr").textContent = "Библиотека графиков не загрузилась, поэтому значения показаны таблицей. Обновите страницу, когда связь восстановится.";
-      $("chart").hidden = true;
-      tabShow(true);
+      $("chartErr").textContent = "Библиотека графиков не загрузилась. Обновите страницу, когда связь восстановится; значения показателей видны на плитках.";
     });
   }
   function drawWith(ec) {
-    var el = $("chart"), days = ST.ser.days || [], R = range();
-    el.hidden = false;
-    var on = CHT.on.filter(function (k) { return SM[k] && ST.ser.series[k]; });
-    var units = ["n", "pct", "mb"].filter(function (u) { return on.some(function (k) { return SM[k].u === u; }); });
-    var Hh = { n: 230, pct: 110, mb: 90 }, top = 22, gap = 46, total = top;
-    units.forEach(function (u, i) { total += Hh[u] + (i ? gap : 0); });
-    total += 76;
-    el.style.height = (units.length ? total : 120) + "px";
+    var el = $("chart"), R = range(), D = R.days.slice(R.a, R.b + 1), on = curOn().filter(function (k) { return PARAM[k]; });
     if (!CH || CH.isDisposed()) {
       CH = ec.init(el, null, { renderer: "canvas" });
-      CH.on("datazoom", function () { var o = CH.getOption().dataZoom; o && o[0] && (ZOOM = [o[0].startValue, o[0].endValue]); tabDraw(); });
       RO ? RO.observe(el) : window.addEventListener("resize", function () { CH && !CH.isDisposed() && CH.resize(); });
     }
     // Подсказка, открытая мышью, закрывается до новой разметки графика: иначе библиотека показывает её снова уже на
@@ -799,74 +985,74 @@ var TARGETS = {
     CH.dispatchAction({ type: "hideTip" });
     CH.resize();
     var ink = cssv("--ink"), sub = cssv("--sub"), lineC = cssv("--line"), panel = cssv("--panel"), font = "Onest, system-ui, sans-serif";
-    if (!units.length) {
-      CH.setOption({ title: { text: "Выберите показатели под графиком.", left: "center", top: "middle", textStyle: { color: sub, fontSize: 14, fontWeight: 500, fontFamily: font } } }, { notMerge: true });
-      return;
-    }
-    var z = ZOOM || [R.a, R.b];
-    var grid = [], xA = [], yA = [], ser = [], y = top;
-    var NAME = { n: "Число", pct: "Доля", mb: "МБ" };
-    units.forEach(function (u, i) {
-      i && (y += gap);
-      grid.push({ left: 56, right: 18, top: y, height: Hh[u] });
-      y += Hh[u];
-      xA.push({ type: "category", gridIndex: i, data: days, boundaryGap: false, axisLine: { lineStyle: { color: lineC } }, axisTick: { show: false },
-        axisLabel: { show: i === units.length - 1, color: sub, fontFamily: font, hideOverlap: true, formatter: function (v) { return dShort(v); } },
-        axisPointer: { lineStyle: { color: sub, width: 1 } } });
-      // Размер базы — от ближайших круглых ниже наименьшего значения до квоты: видно, сколько осталось до предела.
-      yA.push({ type: "value", gridIndex: i, splitNumber: u === "n" ? 4 : 2, name: NAME[u], nameGap: 10,
-        min: u === "mb" ? function (v) { return Math.max(0, Math.floor((v.min - 40) / 50) * 50); } : 0,
-        max: u === "mb" ? function (v) { return Math.max(DB_QUOTA, Math.ceil(v.max / 50) * 50); } : null,
-        nameTextStyle: { color: sub, fontFamily: font, fontSize: 11, align: "right" },
-        axisLabel: { color: sub, fontFamily: font, formatter: function (v) { return u === "pct" ? Math.round(v * 100) + " %" : Math.abs(v) >= 10000 ? CF.format(v) : NF1.format(v); } },
-        splitLine: { lineStyle: { color: lineC, width: 1 } } });
-      on.filter(function (k) { return SM[k].u === u; }).forEach(function (k) {
-        var data = ST.ser.series[k].map(function (v) { return v == null ? null : +v; }), col = cssv("--c" + (CHT.slot[k] + 1)), sparse = data.some(function (v) { return v == null; });
-        ser.push({ id: k, name: SM[k].n, type: "line", xAxisIndex: i, yAxisIndex: i, data: data, connectNulls: false, showSymbol: sparse, symbol: "circle", symbolSize: 7,
-          lineStyle: { width: 2, color: col, cap: "round", join: "round" }, itemStyle: { color: col, borderColor: panel, borderWidth: 2 }, emphasis: { disabled: true }, animationDuration: REDUCE ? 0 : 300,
-          markLine: k === "db_mb" ? { silent: true, symbol: "none", animation: false, lineStyle: { color: sub, width: 1, type: "solid", opacity: 0.7 },
-            label: { position: "insideStartTop", color: sub, fontFamily: font, fontSize: 11, formatter: function (p) { return p.name; } },
-            data: [{ yAxis: DB_WORK, name: "Рабочий предел — " + num(DB_WORK) + " МБ" }, { yAxis: Math.round(DB_QUOTA * TARGETS.dbShareMax), name: "Цель — меньше " + num(Math.round(DB_QUOTA * TARGETS.dbShareMax)) + " МБ" }] } : undefined });
-      });
+    var own = SEL.scale === "own", hasPct = on.some(function (k) { return PARAM[k].u === "pct"; }), hasN = on.some(function (k) { return PARAM[k].u !== "pct"; });
+    var lab = { color: sub, fontFamily: font, fontSize: 11.5 };
+    var fmtN = function (v) { return Math.abs(v) >= 10000 ? CF.format(v) : NF1.format(v); };
+    var yA = [
+      { type: "value", position: "right", min: 0, max: on.length && !own && hasN ? null : 4, splitNumber: 4, axisLine: { show: false }, axisTick: { show: false },
+        axisLabel: Object.assign({ show: !own && hasN, formatter: fmtN }, lab), splitLine: { lineStyle: { color: lineC } } },
+      { type: "value", position: "left", min: 0, splitNumber: 4, show: !own && hasPct, axisLine: { show: false }, axisTick: { show: false },
+        max: function (v) { return isFinite(v.max) && v.max > 0 ? Math.min(1, Math.ceil(v.max * 10 + 0.0001) / 10) : 1; },
+        axisLabel: Object.assign({ formatter: function (v) { return Math.round(v * 100) + " %"; } }, lab), splitLine: { show: !hasN && !own, lineStyle: { color: lineC } } }
+    ];
+    var series = on.map(function (k) {
+      var p = PARAM[k], sl = slotOf(k), col = cssv("--c" + (sl % 12 + 1)), data = arr(k).slice(R.a, R.b + 1), yi;
+      if (own) {
+        yA.push({ type: "value", show: false, min: 0, max: function (v) { return isFinite(v.max) && v.max > 0 ? v.max * 1.08 : 1; } });
+        yi = yA.length - 1;
+      } else yi = p.u === "pct" ? 1 : 0;
+      var sparse = D.length <= 14 || data.some(function (x, i) { return x == null && data.slice(i).some(function (y) { return y != null; }) && data.slice(0, i).some(function (y) { return y != null; }); });
+      return { id: k, name: p.n, type: "line", yAxisIndex: yi, data: data, connectNulls: false, showSymbol: sparse, symbol: "circle", symbolSize: 6,
+        lineStyle: { width: 2, color: col, type: sl >= 12 ? "dashed" : "solid", cap: "round", join: "round" },
+        itemStyle: { color: col, borderColor: panel, borderWidth: 1.5 }, emphasis: { disabled: true }, animationDuration: REDUCE ? 0 : 250 };
     });
-    var ax = units.map(function (_, i) { return i; });
     CH.setOption({
-      animation: !REDUCE, textStyle: { fontFamily: font, color: ink }, grid: grid, xAxis: xA, yAxis: yA, series: ser,
-      axisPointer: { link: [{ xAxisIndex: "all" }] },
-      tooltip: { trigger: "axis", confine: true, backgroundColor: panel, borderColor: lineC, borderWidth: 1, padding: [8, 10], extraCssText: "border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.25)",
-        axisPointer: { type: "line" },
+      animation: !REDUCE, textStyle: { fontFamily: font, color: ink }, grid: { left: 52, right: 60, top: 14, bottom: 28 },
+      xAxis: { type: "category", data: D, boundaryGap: false, axisLine: { lineStyle: { color: lineC } }, axisTick: { show: false },
+        axisLabel: Object.assign({ hideOverlap: true, formatter: function (v) { return dShort(v); } }, lab), axisPointer: { lineStyle: { color: sub, width: 1 } } },
+      yAxis: yA, series: series,
+      graphic: on.length ? [] : [{ type: "text", left: "center", top: "middle", silent: true, style: { text: "Выберите показатели под графиком", fill: sub, font: "500 14px " + font } }],
+      tooltip: on.length ? { trigger: "axis", confine: true, backgroundColor: panel, borderColor: lineC, borderWidth: 1, padding: [8, 10],
+        extraCssText: "border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.25)", axisPointer: { type: "line" },
         formatter: function (ps) {
           var i = ps && ps.length ? ps[0].dataIndex : -1;
           if (i < 0) return "";
-          return '<div class="tt"><div class="tt-d">' + esc(dFull(days[i])) + "</div>" + on.map(function (k) {
-            return '<div class="tt-r"><i style="background:' + esc(cssv("--c" + (CHT.slot[k] + 1))) + '"></i><b>' + esc(fmtV(k, ST.ser.series[k][i])) + "</b><span>" + esc(SM[k].n) + "</span></div>";
+          return '<div class="tt"><div class="tt-d">' + esc(dFull(D[i])) + "</div>" + on.map(function (k) {
+            var v = arr(k)[R.a + i];
+            return '<div class="tt-r"><i style="background:' + esc(cssv("--c" + (slotOf(k) % 12 + 1))) + '"></i><b>' + esc(v == null ? "нет данных" : fmtP(k, v)) + "</b><span>" + esc(PARAM[k].n) + "</span></div>";
           }).join("") + "</div>";
-        } },
-      dataZoom: [{ type: "slider", xAxisIndex: ax, startValue: z[0], endValue: z[1], left: 56, right: 18, bottom: 8, height: 24, filterMode: "filter",
-        borderColor: lineC, backgroundColor: "transparent", fillerColor: "rgba(128,128,128,.14)", brushSelect: false,
-        dataBackground: { lineStyle: { color: sub, opacity: 0.5 }, areaStyle: { color: sub, opacity: 0.08 } },
-        selectedDataBackground: { lineStyle: { color: cssv("--c1") }, areaStyle: { color: cssv("--c1"), opacity: 0.12 } },
-        handleStyle: { color: panel, borderColor: sub }, moveHandleStyle: { color: lineC }, textStyle: { color: sub, fontFamily: font },
-        labelFormatter: function (v) { return dShort(days[v]); } }]
+        } } : { show: false }
     }, { notMerge: true });
-    ZOOM = [z[0], z[1]];
   }
-  // Значения графика таблицей (для чтения без наведения и без библиотеки графиков): дни выбранного отрезка, новые сверху.
-  function tabShow(on) { $("chartTab").hidden = !on; $("bTab").setAttribute("aria-expanded", on ? "true" : "false"); $("bTab").textContent = on ? "Скрыть таблицу" : "Показать значения таблицей"; on && tabDraw(); }
-  $("bTab").onclick = function () { tabShow($("chartTab").hidden); };
-  function tabDraw() {
-    if ($("chartTab").hidden || !ST.ser) return;
-    var R = range(), z = ZOOM || [R.a, R.b], on = CHT.on.filter(function (k) { return SM[k] && ST.ser.series[k]; }), rows = [];
-    for (var i = z[1]; i >= z[0]; i--) rows.push([dFull(ST.ser.days[i])].concat(on.map(function (k) { return fmtV(k, ST.ser.series[k][i]); })));
-    put("chartTab", table(["День"].concat(on.map(function (k) { return "#" + SM[k].n; })), rows, { limit: 14, none: "Выберите показатели под графиком." }));
+  // Тема сайта сменилась — график заново в цветах новой темы.
+  new MutationObserver(function () { chartDraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ===== Знаки на вкладках: что требует внимания =====
+  function dotsCompute(R) {
+    DOTS = {};
+    if (ST.ser) {
+      var b = R.b, err2 = (+V("errors")[b] || 0) + (b >= 1 ? +V("errors")[b - 1] || 0 : 0), nk2 = nokeyPeople(R, Math.max(R.a, b - 1));
+      if (err2 || nk2) DOTS.app = ["crit", (err2 ? "Ошибки приложения за двое суток: " + num(err2) + ". " : "") + (nk2 ? "Люди без ключа карты за двое суток: " + num(nk2) + "." : "")];
+    }
+    var F = freshRows(), bad = F.filter(function (x) { return x[2][0] === "crit"; }), warn = F.filter(function (x) { return x[2][0] === "warn"; });
+    var calls = Object.keys(TIMES).map(function (k) { return TIMES[k]; }), failed = calls.filter(function (x) { return x.kind === "net" || x.kind === "srv"; }), db = dbNow();
+    var notes = [];
+    failed.length && notes.push("Не ответили запросы штаба: " + num(failed.length) + ".");
+    bad.length && notes.push("Не обновляются: " + bad.map(function (x) { return x[0]; }).join("; ") + ".");
+    warn.length && notes.push("Запаздывают: " + warn.map(function (x) { return x[0]; }).join("; ") + ".");
+    ok_(db) && db / DB_QUOTA >= TARGETS.dbShareMax && notes.push("База — " + num1(db) + " МБ, выше цели.");
+    notes.length && (DOTS.srv = [failed.length || bad.length ? "crit" : "warn", notes.join(" ")]);
   }
-  // Тема сайта сменилась — график заново в цветах новой темы (тем же экземпляром: при уничтожении графика его подсказка,
-  // которую ещё показывала мышь, обращалась к удалённому элементу).
-  new MutationObserver(function () { chartDraw(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   // ===== Цели (OKR) =====
   var STATUS = function (p) { return p == null ? ["", "нет данных"] : p >= 1 ? ["good", "достигнуто"] : p >= 0.7 ? ["warn", "близко к цели"] : ["crit", "далеко от цели"]; };
+  function dbNow() {
+    var s = good(ST.srv);
+    if (s && ok_(s.db_mb)) return +s.db_mb;
+    var l = lastOf("db_mb", 0, V("db_mb").length - 1);
+    return l ? l.v : null;
+  }
+  function dbState(db) { var sh = db / DB_QUOTA; return !ok_(db) ? ["", "нет данных"] : sh < TARGETS.dbShareMax ? ["good", "в норме"] : db < DB_WORK ? ["warn", "выше цели"] : ["crit", "у предела"]; }
   function krDays(name, k, tgt, R) {
     var v = V(k), okN = 0;
     for (var i = R.a; i <= R.b; i++) (+v[i] || 0) <= tgt && okN++;
@@ -905,8 +1091,8 @@ var TARGETS = {
         return box;
       })));
     });
-    $("sumOkr").textContent = tot.length ? "Цели выполнены в среднем на " + pct(Math.floor(tot.reduce(function (s, p) { return s + p; }, 0) / tot.length * 100) / 100) + "." : "";
-    put("secOkr", [h("div", "okr", objs), h("p", "note", "Цели и их числа задаёт объект TARGETS в начале сценария этой страницы. Прогресс считается за выбранный период; цель «не больше» выполнена в тот день, когда число не выше цели.")]);
+    $("sumOkr").textContent = tot.length ? "Цели выполнены в среднем на " + pct(Math.floor(tot.reduce(function (s, p) { return s + p; }, 0) / tot.length * 100) / 100) + " " + perNote() + "." : "";
+    put("secOkr", h("div", "okr", objs));
   }
 
   // ===== Сбалансированная система показателей =====
@@ -917,7 +1103,7 @@ var TARGETS = {
     var newest = apps[0], since = newest && ov.app_since && ov.app_since[newest] ? ov.app_since[newest].first : null;
     var paid = (money.purchases || []).filter(function (p) { return p.state === "ok"; }).reduce(function (s, p) { return s + (+p.n || 0); }, 0);
     var upd = (ov.updates || []).reduce(function (s, u) { return s + (+u.n || 0); }, 0);
-    var P = [
+    var Pp = [
       ["Финансы", "Сколько Tabi зарабатывает.", [["Подписчиков Tabi Plus", num(money.plus_active)], ["Платили когда-либо", num(ov.payers)], ["Оплаченных покупок за период", num(paid)],
         ["Роликов за период", num(money.ads && money.ads.n)], ["Монет у людей", num(money.coins_total)]]],
       ["Люди", "Сколько людей пользуются Tabi и возвращаются.", [["Людей всего", num(ov.users)], ["Из них гостей", ov.guests == null ? "—" : num(ov.guests)], ["Заходили за 7 дней", num(ov.active7)], ["Заходили за 30 дней", num(ov.active30)],
@@ -929,9 +1115,9 @@ var TARGETS = {
         ["Телефонов на нём", newest && phones ? num(ov.app[newest]) + " из " + num(phones) + " · " + pct(ov.app[newest] / phones) : "—"], ["Обновлений за период", num(upd)]]]
     ];
     var fail = !cur.ov || cur.ov.kind !== "ok" ? cur.ov : null;
-    put("secBsc", [fail ? line("Часть чисел не загрузилась: " + failText(fail), true) : null, h("div", "bsc", P.map(function (p) {
-      return h("div", null, [h("h3", null, p[0]), h("p", "s", p[1])].concat(p[2].map(function (r) { return h("div", "kv", [h("span", null, r[0]), h("b", null, r[1])]); })));
-    })), h("p", "note", "Телефоны и выпуски — за последние 30 дней; подписчики, люди всего и монеты — на сейчас; остальное — за выбранный период.")]);
+    put("secBsc", [fail ? line("Часть чисел не загрузилась: " + failText(fail), true) : null, h("div", "bsc", Pp.map(function (p) {
+      return h("div", null, [h("h3", null, [p[0], hint(p[1] + " Телефоны и выпуски — за последние 30 дней; подписчики, люди всего и монеты — на сейчас; остальное — за выбранный период.")])].concat(p[2].map(function (r) { return h("div", "kv", [h("span", null, r[0]), h("b", null, r[1])]); })));
+    }))]);
   }
 
   // ===== Сайт =====
@@ -940,19 +1126,18 @@ var TARGETS = {
     edit: "Только время, без камеры", video: "Видео без места", fmt: "Форматы без места", tiny: "Картинки меньше 320 точек — не учтены" };
   var FROM = { side: "Место из описаний Google Фото", tl: "Точки истории местоположений Google", trk: "Точки из файлов маршрута (GPX, KML, TCX, GeoJSON)",
     sys: "Файлы системных папок и папок программ", sysPlace: "Из них с местом съёмки", held: "Точки только из папок программ — отложены" };
-  var perNote = function () { return ST.period === "all" ? "с начала статистики" : "за " + PER[ST.period].t; };
   function renderSite(R) {
     var r = (ST.cur || {}).site, s = good(r);
-    if (!s) { $("sumSite").textContent = ""; return put("secSite", line(failText(r), true)); }
-    $("sumSite").textContent = cnt(s.scans, ["проверка", "проверки", "проверок"]) + ", " + cnt(s.saved, ["сохранение", "сохранения", "сохранений"]) + " " + perNote() + ".";
+    if (!s) return put("secSite", line(failText(r), true));
     var why = s.why || {}, wRows = [], fRows = [];
     Object.keys(why).forEach(function (k) { +why[k] > 0 && (FROM[k] ? fRows : wRows).push([WHY[k] || FROM[k] || k, num(why[k]), +why[k]]); });
     var byN = function (x, y) { return y[2] - x[2]; };
     put("secSite", [
-      tiles([["Проверок", num(s.scans)], ["Сохранений итога", num(s.saved)], ["Вошли до проверки", num(s.signed)], ["Заходов с телефона", num(s.phones)],
+      block("Страница «Медиафайлы с компьютера» " + perNote(), [tiles([["Проверок", num(s.scans)], ["Сохранений итога", num(s.saved)], ["Вошли до проверки", num(s.signed)], ["Заходов с телефона", num(s.phones)],
         ["Файлов прочитано", num(s.files)], ["С местом съёмки", num(s.place)], ["Точек", num(s.points)], ["Секунд на проверку, медиана", num1(s.secs)], ["Ошибок чтения", num(s.errors)],
-        ST.ser ? ["Посетителей (сумма по дням)", num(sum("site_visitors", R.a, R.b))] : null, ST.ser ? ["Открытий страницы", num(sum("site_opens", R.a, R.b))] : null,
-        ST.ser ? ["Выборов папки", num(sum("site_picks", R.a, R.b))] : null]),
+        ST.ser ? ["Посетителей (сумма по суткам)", num(sum("site_visitors", R.a, R.b))] : null, ST.ser ? ["Открытий страницы", num(sum("site_opens", R.a, R.b))] : null,
+        ST.ser ? ["Выборов папки", num(sum("site_picks", R.a, R.b))] : null])],
+        "Числа страницы tabimobile.com/pc за выбранный период; другие страницы сайта посетителей не считают."),
       h("div", "g2", [
         block("Почему у файлов нет места", [table(["Причина", "#Файлов"], wRows.sort(byN).map(function (x) { return [x[0], x[1]]; }))]),
         block("Откуда ещё пришло место", [table(["Источник", "#Число"], fRows.sort(byN).map(function (x) { return [x[0], x[1]]; }))]),
@@ -961,8 +1146,8 @@ var TARGETS = {
         block("Языки страницы", [table(["Язык", "#Событий"], topKV(s.langs, 0, function (k) { return k === "?" ? "не известен" : k; }))]),
         block("Системы и браузеры", [table(["Система", "#Событий"], topKV(s.os, 0, function (k) { return k === "?" ? "не известна" : k; }))])
       ]),
-      block("По дням", [table(["День", "#Проверок", "#Сохранений", "#С телефона"], (s.days || []).slice().reverse().map(function (d) { return [dFull(d.d), num(d.scans), num(d.saved), num(d.phones)]; }))],
-        "Дни здесь и на общем графике — по пражскому времени.")
+      block("По суткам", [table(["Сутки", "#Проверок", "#Сохранений", "#С телефона"], (s.days || []).slice().reverse().map(function (d) { return [dFull(d.d), num(d.scans), num(d.saved), num(d.phones)]; }))],
+        "Сутки — по пражскому времени.")
     ]);
   }
 
@@ -980,25 +1165,37 @@ var TARGETS = {
     motion: ["Распознавание движения", { "true": "Разрешено", "false": "Запрещено" }],
     maker: ["Производитель", {}]
   };
-  function funnelBlock(R) {
-    if (!ST.ser) return null;
-    var F = funnel(R);
-    if (!F.ever) return block("Воронка до входа", [line(NO218)]);
+  var NO218 = "Данные появятся со сборки 218.";
+  // Воронка до входа: суммы за период по суткам, доля каждого шага от шага, из которого человек на него приходит.
+  // Проверка медиафайлов — ветвь после открытия, а экран входа идёт и после неё, и после пропуска, поэтому доля экрана
+  // входа считается от открытия. Шаг берётся по имени, а не по месту в списке.
+  var FUN = [["fn_first_open", "Установки", null], ["fn_open", "Открыли", "fn_first_open"], ["fn_photos", "Экран медиафайлов", "fn_open"],
+    ["fn_scan_done", "Проверили медиафайлы", "fn_photos"], ["fn_scan_found", "Проверка нашла места", "fn_scan_done"],
+    ["fn_account", "Экран входа", "fn_open"], ["fn_auth_tap", "Нажали вход", "fn_account"], ["fn_signed", "Вошли", "fn_auth_tap"]];
+  function funnel(R) {
+    var ever = FUN.some(function (f) { return anyOf(f[0]); }) || anyOf("fn_auth_error");
+    var steps = FUN.map(function (f) { return { k: f[0], l: f[1], of: f[2], v: sum(f[0], R.a, R.b) }; }), by = {};
+    steps.forEach(function (x) { by[x.k] = x; });
+    return { ever: ever, steps: steps, by: by, err: sum("fn_auth_error", R.a, R.b) };
+  }
+  function renderFunnel(R) {
+    if (!ST.ser) { $("sumFun").textContent = ""; return put("secFun", line(failText(ST.serR), true)); }
+    var F = funnel(R), fo = F.by.fn_first_open.v, sg = F.by.fn_signed.v;
+    $("sumFun").textContent = F.ever ? "От установки до входа — " + (fo ? pct(sg / fo) : "—") + " " + perNote() + "." : "";
+    if (!F.ever) return put("secFun", line(NO218));
+    if (!F.steps.some(function (s) { return s.v; }) && !F.err) return put("secFun", line("За выбранный период отметок воронки нет."));
     var mx = Math.max.apply(null, F.steps.map(function (s) { return s.v; }).concat(1));
-    if (!F.steps.some(function (s) { return s.v; }) && !F.err) return block("Воронка до входа", [line("За выбранный период отметок воронки нет.")]);
     var rows = F.steps.map(function (s) {
       var prev = s.of ? F.by[s.of].v : 0, fb = h("span", "fb", h("i"));
       fb.firstChild.style.width = (s.v / mx * 100) + "%";
       return h("div", "fun-r", [h("span", null, s.l), fb, h("b", null, num(s.v)), h("span", "s", s.of ? (prev ? pct(s.v / prev) : "—") : "")]);
     });
-    var fo = F.by.fn_first_open.v, sg = F.by.fn_signed.v;
-    return block("Воронка до входа", [h("div", "fun", rows), h("p", "s", "От установки до входа — " + (fo ? pct(sg / fo) : "—") + ". Ошибок входа — " + num(F.err) + ".")],
-      "Шаги: установка (первое открытие), открытие до входа, экран медиафайлов и проверка медиафайлов до входа (со сборки 224), экран входа, нажатие на способ входа, вход. Числа — суммы за период по дням, в каждые сутки считаются разные установки без учётной записи. Справа — доля от шага, из которого человек приходит на этот: экран медиафайлов и экран входа — от открытия, проверка — от экрана медиафайлов, «Нашла места» — от проверки, нажатие — от экрана входа, вход — от нажатия. Установка, открывшая приложение в двое суток, учтена в каждых из них, поэтому доля шага бывает выше 100 %. Установки считают только сборки с 218; люди из открытого теста на прежних сборках здесь не видны.");
+    put("secFun", block("Шаги " + perNote(), [h("div", "fun", rows), h("p", "s", "Ошибок входа — " + num(F.err) + ".")],
+      "Числа — суммы за период по суткам; справа — доля от шага, из которого человек приходит на этот: экран медиафайлов и экран входа — от открытия, проверка — от экрана медиафайлов, нажатие — от экрана входа, вход — от нажатия. Установка, открывшая приложение в двое суток, учтена в каждых из них, поэтому доля бывает выше 100 %."));
   }
-  function renderApp(R) {
-    var cur = ST.cur || {}, ov = good(cur.ov), e = good(cur.eng);
-    var kids = [funnelBlock(R)];
-    $("sumApp").textContent = ov ? cnt(ov.users, ["человек", "человека", "человек"]) + " всего" + (e ? ", " + cnt(e.sessions, ["сеанс", "сеанса", "сеансов"]) + " " + perNote() : "") + "." : "";
+  function renderUse() {
+    var cur = ST.cur || {}, ov = good(cur.ov), e = good(cur.eng), kids = [];
+    $("sumUse").textContent = ov ? cnt(ov.users, ["человек", "человека", "человек"]) + " всего" + (e ? ", " + cnt(e.sessions, ["сеанс", "сеанса", "сеансов"]) + " " + perNote() : "") + "." : "";
     if (ov) {
       kids.push(block("Учётные записи", [tiles([["Людей всего", num(ov.users)], ["Из них гостей", ov.guests == null ? "—" : num(ov.guests)], ["Открывали приложение", num(ov.seen)], ["Заходили за 7 дней", num(ov.active7)], ["Заходили за 30 дней", num(ov.active30)],
         ["Платили когда-либо", num(ov.payers)], ["С подпиской сейчас", num(ov.plus)], ["Удалили учётную запись", num(ov.gone)], ["Выключили статистику", num(ov.opt_out)]])]));
@@ -1009,7 +1206,7 @@ var TARGETS = {
         ["Новых за период", num(r.new)], ["Вернулись через сутки", rp(r.d1)], ["Через неделю", rp(r.d7)], ["Через месяц", rp(r.d30)],
         ["Запуск, медиана", ok_(e.ready_ms) ? num(e.ready_ms) + " мс" : "—"], ["Долгие задачи за сеанс, медиана", ok_(e.lag_ms) ? num(e.lag_ms) + " мс" : "—"],
         ["Трафик за сеанс, медиана", ok_(e.kb) ? num(e.kb) + (ok_(e.kbn) ? " + " + num(e.kbn) : "") + " КБ" : "—"]])],
-        "Удержание здесь — по людям, чей первый сеанс пришёлся на период; учитываются только те, у кого срок уже прошёл. Трафик — страницы и, через «+», нативной части."));
+        "Удержание — по людям, чей первый сеанс пришёлся на период; учитываются только те, у кого срок уже прошёл. Трафик — страницы и, через «+», нативной части."));
       kids.push(h("div", "g2", [
         block("Длина сеанса", [table(["Длина", "#Сеансов"], ["a", "b", "c", "d", "e"].filter(function (k) { return e.len && e.len[k]; }).map(function (k) { return [LEN[k], num(e.len[k])]; }))]),
         block("Где заканчивается сеанс", [table(["Последнее действие", "#Сеансов"], (e.exits || []).map(function (x) { return [x.code, num(x.n)]; }))])
@@ -1021,22 +1218,40 @@ var TARGETS = {
         return block(SET[k][0], [table(["Значение", "#Телефонов"], topKV(e[k], 0, function (v) { return m[v] || (v === "?" ? "нет сведений" : v); }))]);
       }).concat([block("Версии Android", [table(["Версия", "#Телефонов"], topKV(ov && ov.android, 0, function (v) { return v === "?" ? "не известна" : v; }))])])));
     } else kids.push(line("Сведения о сеансах не загрузились: " + failText(cur.eng), true));
-    if (ov) {
-      var since = ov.app_since || {};
-      kids.push(h("div", "g2", [
-        block("Выпуски на телефонах", [table(["Выпуск", "#Телефонов", "Первая установка", "Последняя"], Object.keys(ov.app || {}).sort(function (x, y) { return (+y || 0) - (+x || 0); }).map(function (k) {
-          var s0 = since[k] || {};
-          return [k === "?" ? "не известен" : k, num(ov.app[k]), s0.first ? dFull(s0.first) : "—", s0.last ? dFull(s0.last) : "—"];
-        }))], "Телефоны людей, заходившие за последние 30 дней."),
-        block("Обновления", [table(["День", "Переход", "#Телефонов"], (ov.updates || []).map(function (u) { return [dFull(u.day), u.from + " → " + u.to, num(u.n)]; }))])
-      ]));
-      kids.push(block("Итоги по суткам", [table(["Сутки", "#Людей", "#Новых", "#Сеансов", "#Минут на человека", "#D1", "#D7", "#D30", "#Покупок", "#Роликов", "#Ошибок"],
-        (ov.days || []).map(function (d) {
-          return [dFull(d.day), num(d.users), num(d.new_users), num(d.sessions), d.users ? num1(d.seconds / 60 / d.users) : "—", pct(d.d1), pct(d.d7), pct(d.d30),
-            num((+d.coin_buys || 0) + (+d.plus_buys || 0)), num(d.ads), num(d.errors)];
-        }), { limit: 10 })], "D1, D7 и D30 суток — доля людей, впервые открывших приложение за сутки, за 7 и за 30 суток до этого дня, которые открыли его в этот день."));
-    }
-    put("secApp", kids);
+    put("secUse", kids);
+  }
+  function renderRel() {
+    var ov = good((ST.cur || {}).ov);
+    if (!ov) { $("sumRel").textContent = ""; return put("secRel", line(failText((ST.cur || {}).ov), true)); }
+    var since = ov.app_since || {}, apps = Object.keys(ov.app || {}).sort(function (x, y) { return (+y || 0) - (+x || 0); });
+    $("sumRel").textContent = apps.length && apps[0] !== "?" ? "Самый новый выпуск у людей — " + apps[0] + "." : "";
+    put("secRel", h("div", "g2", [
+      block("Выпуски на телефонах", [table(["Выпуск", "#Телефонов", "Первая установка", "Последняя"], apps.map(function (k) {
+        var s0 = since[k] || {};
+        return [k === "?" ? "не известен" : k, num(ov.app[k]), s0.first ? dFull(s0.first) : "—", s0.last ? dFull(s0.last) : "—"];
+      }))], "Телефоны людей, заходившие за последние 30 дней."),
+      block("Обновления " + perNote(), [table(["Сутки", "Переход", "#Телефонов"], (ov.updates || []).map(function (u) { return [dFull(u.day), u.from + " → " + u.to, num(u.n)]; }))])
+    ]));
+  }
+  function renderDays() {
+    var ov = good((ST.cur || {}).ov);
+    if (!ov) { $("sumDays").textContent = ""; return put("secDays", line(failText((ST.cur || {}).ov), true)); }
+    $("sumDays").textContent = "";
+    put("secDays", block("Сутки " + perNote(), [table(["Сутки", "#Людей", "#Новых", "#Сеансов", "#Минут на человека", "#D1", "#D7", "#D30", "#Покупок", "#Роликов", "#Ошибок"],
+      (ov.days || []).map(function (d) {
+        return [dFull(d.day), num(d.users), num(d.new_users), num(d.sessions), d.users ? num1(d.seconds / 60 / d.users) : "—", pct(d.d1), pct(d.d7), pct(d.d30),
+          num((+d.coin_buys || 0) + (+d.plus_buys || 0)), num(d.ads), num(d.errors)];
+      }), { limit: 14 })], "D1, D7 и D30 суток — доля людей, впервые открывших приложение за сутки, за 7 и за 30 суток до этого дня, которые открыли его в этот день."));
+  }
+  // Установки по странам: сумма ежедневных отчётов Google Play за период.
+  function renderGp(R) {
+    if (!ST.ser) { $("sumGp").textContent = ""; return put("secGp", line(failText(ST.serR), true)); }
+    var from = R.days[R.a], to = R.days[R.b], cc = {}, tot = 0, l = lastOf("gp_installs", 0, R.b);
+    (ST.ser.gp_cc || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) { cc[x[1]] = (cc[x[1]] || 0) + (+x[2] || 0); tot += +x[2] || 0; } });
+    $("sumGp").textContent = "Установок " + perNote() + " — " + num(tot) + (l ? "; отчёт Google — по " + dFull(R.days[l.i]) : "") + ".";
+    put("secGp", block("Установки по странам " + perNote(), [table(["Страна", "#Установок"], Object.keys(cc).sort(function (x, y) { return cc[y] - cc[x]; }).map(function (k) { return [ccName(k), num(cc[k])]; }),
+      { limit: 15, none: "За период отчётов Google с установками нет." })],
+      "Новые установки по ежедневным отчётам Google Play, сюда входят и устройства проверки Google. Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой 3–4 суток."));
   }
 
   // ===== Ошибки =====
@@ -1055,34 +1270,9 @@ var TARGETS = {
     ]);
   }
 
-  // ===== Сервер =====
-  var FN = { stat_series: "Ряды по дням", stat_site: "Сайт", stat_overview: "Приложение", stat_engage: "Действия в приложении", stat_money: "Деньги",
-    stat_errors: "Ошибки", stat_server: "Сервер", stat_people: "Список людей", stat_user: "Карточка человека" };
-  function renderSrv(R) {
-    var r = ST.srv, s = good(r), db = dbNow(), dst = dbState(db);
-    var calls = Object.keys(TIMES).map(function (k) { return TIMES[k]; });
-    $("sumSrv").textContent = ok_(db) ? "База — " + num1(db) + " МБ, " + pct(db / DB_QUOTA) + " квоты." : "";
-    var kids = [];
-    if (s) {
-      var m = s.mail || {};
-      kids.push(tiles([["База, МБ из " + num(DB_QUOTA), num1(s.db_mb) + " · " + pct(s.db_mb / DB_QUOTA)], ["Рабочий предел записи, МБ", num(DB_WORK)], ["Писем сегодня из 100", num(m.day)],
-        ["Писем за месяц из 3000", num(m.month)], ["Точек сайта ждут телефона", num(s.site_pending)], ["Учётных записей с итогом сайта", num(s.site_accounts)],
-        ["Устройств медиафайлов", num(s.devices)], ["Письмо с итогом", s.letter_on ? "включено" : "выключено"], ["Последняя проверка на сайте", dTime(s.last_scan)]]));
-      kids.push(h("p", null, h("span", "st " + dst[0], "База: " + dst[1])));
-    } else kids.push(line("Сводка сервера не загрузилась: " + failText(r), true));
-    if (ST.ser) {
-      var dbs = [];
-      V("db_mb").forEach(function (v, i) { v != null && dbs.push([dFull(ST.ser.days[i]), num1(v)]); });
-      kids.push(block("Размер базы по дням", [table(["Сутки", "#МБ"], dbs.reverse(), { none: "Записей пока нет: ночное задание записывает размер базы раз в сутки." })]));
-    }
-    kids.push(block("Ответы на запросы штаба", [table(["Запрос", "Ответ", "#Время"], calls.map(function (c) {
-      return [FN[c.fn] || c.fn, c.kind === "ok" ? "в порядке" : failText(c), c.ms ? num(c.ms) + " мс" : "—"];
-    }))], "Время — от отправки запроса до ответа, вместе с ожиданием очереди этой страницы."));
-    put("secSrv", kids);
-  }
-
   // ===== Деньги =====
   var PSTATE = { ok: "оплачена", revoked: "деньги возвращены", pending: "ждёт оплаты", canceled: "отменена" };
+  var noFmt = function (n) { return "#" + String(n || "").replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
   function renderMoney() {
     var r = (ST.cur || {}).money, m = good(r);
     if (!m) { $("sumMoney").textContent = ""; return put("secMoney", line(failText(r), true)); }
@@ -1104,210 +1294,130 @@ var TARGETS = {
       }), { none: "Долгов и возвратов нет." })], "Долги и возвраты — за всё время; остальное — " + perNote() + ".")
     ]);
   }
-  var noFmt = function (n) { return "#" + String(n || "").replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
 
-  // ===== Маркетинг (30.11.2026, слово Андрея) =====
-  // Наша работа в соцсетях по Tabi и Claylings и числа рабочих учётных записей. Сервер (stat_marketing) отдаёт учётные записи
-  // с последним числом каждого показателя и числом на начало периода, действия по дням и переходы на страницу компьютера по
-  // меткам ссылок. Числа присылает tools/mkt_stats.py с компьютера Андрея раз в час: журнал действий маркетинга, открытые
-  // интерфейсы Telegram, Discord и YouTube, ручные замеры маркетинга (Instagram, Threads, TikTok, Google Ads).
-  var MK_PROD = { tabi: "Tabi", claylings: "Claylings" };
-  var MK_NET = { instagram: "Instagram", threads: "Threads", tiktok: "TikTok", youtube: "YouTube", telegram: "Telegram", discord: "Discord",
-    "google-play": "Google Play", "google-ads": "Google Ads", reddit: "Reddit", other: "Без сети" };
-  var MK_KIND = [["pub", "Публикации", ["post", "reel", "announcement", "article", "video_new"]], ["com", "Комментарии", ["comment"]],
-    ["rep", "Ответы", ["reply"]], ["dm", "Личные сообщения", ["dm_sent", "dm_followup"]], ["got", "Ответы людей", ["got_reply"]],
-    ["etc", "Прочее", ["account_created", "other"]]];
-  var MK_MET = { followers: "подписчики", members: "участники", views: "просмотры", views_30d: "просмотры за 30 дней", likes: "отметки",
-    videos: "ролики", online: "в сети", spend_czk: "расход, крон", installs: "установки", impressions: "показы", clicks: "нажатия" };
-  var mkName = function (a) { return MK_PROD[a.product] + " · " + (MK_NET[a.network] || a.network) + (a.lang ? " · " + a.lang.toUpperCase() : ""); };
-  // Ряды соцсетей в общем графике (04.12.2026, план Андрея): каждое число каждой учётной записи (mk:<учётная запись>:<показатель>),
-  // итоги продукта (mx:<продукт>:views — просмотры всех его каналов YouTube, mx:<продукт>:aud — подписчики и участники всех
-  // учётных записей), наша работа по дням (mx:<продукт>:work) и каждый ролик YouTube (vd:<ролик>:<показатель>). Накопительные
-  // числа после замера держатся прежним значением до следующего замера и до сегодняшних суток: пропущенный или ручной замер не
-  // рисуется провалом до нуля.
-  var MK_VID = [["views", "просмотры", "n"], ["likes", "отметки «нравится»", "n"], ["comments", "комментарии", "n"], ["avg_pct", "доля досмотра", "pct"],
-    ["avg_s", "секунд просмотра в среднем", "n"], ["minutes", "минуты просмотра", "n"], ["subs", "подписки с ролика", "n"], ["shares", "«поделиться»", "n"]];
-  var MK_VCOL = { views: 1, likes: 2, comments: 3, avg_pct: 4, avg_s: 5, minutes: 6, subs: 7, shares: 8 };
-  var mkShort = function (a) { return (MK_NET[a.network] || a.network) + (a.lang ? " " + a.lang.toUpperCase() : ""); };
-  var vName = function (v, acc) { var a = acc[v.account] || {}, t0 = String(v.title || v.id), t = t0.replace(/[\s:|—–,-]*(Claylings|Tabi)[^?!.]*$/i, ""); t.length < 12 && (t = t0); return (t.length > 34 ? t.slice(0, 33) + "…" : t) + " (" + (a.lang || "").toUpperCase() + ")"; };
-  function mkFill(arr) {
-    var first = -1, last = -1;
-    arr.forEach(function (x, i) { if (x != null) { first < 0 && (first = i); last = i; } });
-    for (var i = first + 1; i < arr.length; i++) arr[i] == null && (arr[i] = arr[i - 1]);
-    return arr;
+  // ===== Маркетинг: таблицы вкладок «Игра Claylings», «Маркетинг» и раздела «Маркетинг Tabi» =====
+  // Все числа считаются здесь же из ответа stat_marketing за всё время: прирост — от последнего числа до начала периода.
+  var MKF = ["all", "tabi", "claylings"].indexOf(ls.get("tabiHqMkF")) >= 0 ? ls.get("tabiHqMkF") : "all";
+  function mkFilter() {
+    put("mkF", [["all", "Tabi и Claylings"], ["tabi", "Tabi"], ["claylings", "Claylings"]].map(function (x) {
+      var b = h("button", null, x[1]);
+      b.type = "button"; b.setAttribute("aria-pressed", MKF === x[0] ? "true" : "false");
+      b.onclick = function () { if (MKF === x[0]) return; MKF = x[0]; ls.set("tabiHqMkF", MKF); mkFilter(); safe("secMkt", function () { renderMkt(MKF, "secMkt"); }); };
+      return b;
+    }));
   }
-  // Сбой сборки рядов соцсетей не должен останавливать штаб: остальные ряды и разделы строятся как прежде.
-  function mkMerge(m) { try { mkMerge1(m); } catch (e) { MKG = []; window.console && console.error("mkMerge", e); } }
-  function mkMerge1(m) {
-    if (!ST.ser || !m) return;
-    var days = ST.ser.days || [], at = {}, S = ST.ser.series, acc = {}, made = {};
-    days.forEach(function (d, i) { at[d] = i; });
-    var row = function (k) { return made[k] || (made[k] = days.map(function () { return null; })); };
-    var set = function (k, d, v) { var i = at[d]; i != null && v != null && (row(k)[i] = +v); };
-    (m.accounts || []).forEach(function (a) { acc[a.id] = a; });
-    (m.series || []).forEach(function (x) { acc[x[0]] && set("mk:" + x[0] + ":" + x[1], x[2], x[3]); });
-    Object.keys(made).forEach(function (k) { mkFill(made[k]); });
-    // Итоги продукта — суммы рядов его учётных записей после заполнения пропусков.
-    ["tabi", "claylings"].forEach(function (p) {
-      var views = null, aud = null;
-      Object.keys(made).forEach(function (k) {
-        var q = k.split(":"), a = acc[q[1]];
-        if (!a || a.product !== p) return;
-        var add = function (t) { t = t || days.map(function () { return null; }); made[k].forEach(function (x, i) { x != null && (t[i] = (t[i] || 0) + x); }); return t; };
-        q[2] === "views" && a.network === "youtube" && (views = add(views));
-        (q[2] === "followers" || q[2] === "members") && (aud = add(aud));
-      });
-      views && (made["mx:" + p + ":views"] = views);
-      aud && (made["mx:" + p + ":aud"] = aud);
-    });
-    // Наша работа по дням — публикации, комментарии, ответы и личные сообщения журнала маркетинга за загруженный период.
-    var W = ["post", "reel", "announcement", "article", "video_new", "comment", "reply", "dm_sent", "dm_followup"];
-    var work = { tabi: {}, claylings: {} }, got = { tabi: {}, claylings: {} };
-    (m.actions || []).forEach(function (x) {
-      var p = x[1] === "claylings" ? "claylings" : "tabi";
-      W.indexOf(x[4]) >= 0 && (work[p][x[0]] = (work[p][x[0]] || 0) + (+x[5] || 0));
-      x[4] === "got_reply" && (got[p][x[0]] = (got[p][x[0]] || 0) + (+x[5] || 0));
-    });
-    var from = m.from || "";
-    ["tabi", "claylings"].forEach(function (p) {
-      [["work", work[p]], ["got", got[p]]].forEach(function (w) {
-        var k = "mx:" + p + ":" + w[0], old = S[k] || [];
-        made[k] = days.map(function (d, i) { return d >= from ? w[1][d] || 0 : old[i] != null ? old[i] : null; });
-      });
-    });
-    (m.videos || []).forEach(function (v) {
-      (v.d || []).forEach(function (x) { MK_VID.forEach(function (f) { set("vd:" + v.id + ":" + f[0], x[0], x[MK_VCOL[f[0]]]); }); });
-      MK_VID.forEach(function (f) { made["vd:" + v.id + ":" + f[0]] && mkFill(made["vd:" + v.id + ":" + f[0]]); });
-    });
-    // Ряды прежней загрузки уступают новым; группы рядов собираются заново.
-    Object.keys(S).forEach(function (k) { /^(mk|mx|vd):/.test(k) && !made[k] && delete S[k]; });
-    Object.keys(made).forEach(function (k) { S[k] = made[k]; });
-    MKG = [];
-    ["tabi", "claylings"].forEach(function (p) {
-      var P = MK_PROD[p], tot = [["mx:" + p + ":views", P + ": просмотры YouTube, всего"], ["mx:" + p + ":aud", P + ": подписчики и участники, всего"],
-        ["mx:" + p + ":work", P + ": наши действия за сутки"], ["mx:" + p + ":got", P + ": ответы людей за сутки"]];
-      var accs = (m.accounts || []).filter(function (a) { return a.product === p; }), one = [];
-      accs.forEach(function (a) {
-        Object.keys(made).filter(function (k) { return k.indexOf("mk:" + a.id + ":") === 0; }).sort().forEach(function (k) {
-          one.push([k, mkShort(a) + " · " + (MK_MET[k.split(":")[2]] || k.split(":")[2])]);
-        });
-      });
-      MKG.push(["mx-" + p, P + " — соцсети", tot.filter(function (t) { return made[t[0]]; }).concat(one)]);
-      var vids = (m.videos || []).filter(function (v) { return (acc[v.account] || {}).product === p; });
-      MK_VID.forEach(function (f) {
-        var list = vids.filter(function (v) { return made["vd:" + v.id + ":" + f[0]]; }).map(function (v) { return ["vd:" + v.id + ":" + f[0], vName(v, acc), f[2]]; });
-        list.length && MKG.push(["vd-" + p + "-" + f[0], P + " — ролики YouTube: " + f[1], list]);
-      });
-    });
-    MKG.forEach(function (g) { g[2].forEach(function (x) { SM[x[0]] = { k: x[0], n: x[1], u: x[2] || "n", g: g[0] }; }); });
-  }
-
-  // Последнее число ряда и число на первый день периода: «2546, +2287 за период».
-  function mkLast(k, R) { var l = lastOf(k, R.a, R.b), v = V(k), b0 = null; for (var i = R.a; i <= R.b; i++) if (v[i] != null) { b0 = +v[i]; break; } return { v: l ? l.v : null, d: l && b0 != null ? l.v - b0 : null, i: l ? l.i : null }; }
   var plusMinus = function (d) { return d == null || !d ? "" : (d > 0 ? "+" : "−") + num(Math.abs(d)); };
-  function mkKpis(R) {
-    var m = good((ST.cur || {}).mkt);
-    if (!m) return [];
-    var vids = m.videos || [], acc = {};
-    (m.accounts || []).forEach(function (a) { acc[a.id] = a; });
-    var out = [];
-    ["tabi", "claylings"].forEach(function (p) {
-      var P = MK_PROD[p], vw = mkLast("mx:" + p + ":views", R), au = mkLast("mx:" + p + ":aud", R);
-      var pv = vids.filter(function (v) { return (acc[v.account] || {}).product === p; }), wsum = 0, wn = 0, best = null;
-      pv.forEach(function (v) {
-        var x = (v.d || []).filter(function (r) { return r[4] != null; }).pop(), y = (v.d || []).filter(function (r) { return r[1] != null; }).pop();
-        x && y && (wsum += x[4] * y[1], wn += y[1]);
-        y && (!best || y[1] > best.n) && (best = { n: y[1], v: v });
-      });
-      out.push({ l: P + ": просмотры YouTube", v: num(vw.v), k: "mx:" + p + ":views",
-        s: (vw.d ? plusMinus(vw.d) + " за период; " : "") + (best ? "больше всех — «" + vName(best.v, acc) + "», " + num(best.n) : "роликов нет"),
-        def: "Просмотры всех роликов на всех каналах YouTube продукта " + P + " на последний замер периода. Числа снимает программа на компьютере каждый час через YouTube Data API." });
-      out.push({ l: P + ": подписчики", v: num(au.v), k: "mx:" + p + ":aud", s: au.d ? plusMinus(au.d) + " за период" : "без изменений за период",
-        def: "Подписчики каналов YouTube и Telegram, участники Discord и чатов, а также ручные замеры Instagram, Threads и TikTok продукта " + P + " на последний замер." });
-      out.push({ l: P + ": досмотр роликов", v: wn ? pct(wsum / wn) : "—",
-        s: wn ? "средняя доля ролика, которую смотрят, по всем просмотрам" : "появится после разрешения YouTube Analytics",
-        def: "Средняя доля длительности ролика, которую посмотрел зритель (YouTube Analytics, за всё время каждого ролика), взвешенная по числу просмотров роликов продукта " + P + ". Например, 80 % у ролика в 60 секунд означает 48 секунд просмотра в среднем." });
-    });
-    return out;
+  function mkTitle(v) { var t0 = String(v.title || v.id), t = t0.replace(/[\s:|—–,-]*(Claylings|Tabi)[^?!.]*$/i, ""); t.length < 12 && (t = t0); return t.length > 60 ? t.slice(0, 59) + "…" : t; }
+  // Число учётной записи на конец периода и прирост от последнего числа до начала периода.
+  function accAt(m, from, to) {
+    var ds = Object.keys(m || {}).sort(), last = null, base = null;
+    ds.forEach(function (d) { d <= to && (last = d); d < from && (base = d); });
+    base == null && (base = ds.filter(function (d) { return d >= from && d <= to; })[0] || null);
+    return last == null ? null : { n: m[last], day: last, d: base != null ? m[last] - m[base] : null };
   }
-
-  function renderMkt(p) {
-    var sumId = p === "tabi" ? "sumMkt" : "sumClay", secId = p === "tabi" ? "secMkt" : "secClay";
-    var r = (ST.cur || {}).mkt, m0 = good(r), R = range();
-    if (!m0) { $(sumId).textContent = ""; return put(secId, line(failText(r), true)); }
-    var m = { at: m0.at, refs: m0.refs, accounts: (m0.accounts || []).filter(function (a) { return a.product === p; }),
-      actions: (m0.actions || []).filter(function (a) { return (a[1] === "claylings" ? "claylings" : "tabi") === p; }) };
-    var acc = {};
-    (m0.accounts || []).forEach(function (a) { acc[a.id] = a; });
-    var vids = (m0.videos || []).filter(function (v) { return (acc[v.account] || {}).product === p; });
-
-    var kindOf = {}, ord = {};
-    MK_KIND.forEach(function (k, i) { ord[k[0]] = i; k[2].forEach(function (a) { kindOf[a] = k[0]; }); });
-    var zero = function () { var o = {}; MK_KIND.forEach(function (k) { o[k[0]] = 0; }); return o; };
-    var tot = { tabi: zero(), claylings: zero() }, byCh = {}, byDay = {};
-    (m.actions || []).forEach(function (a) {
-      var p = a[1] === "claylings" ? "claylings" : "tabi", k = kindOf[a[4]] || "etc", n = +a[5] || 0, ch = p + "|" + a[2] + "|" + (a[3] || "");
-      tot[p][k] += n;
-      (byCh[ch] = byCh[ch] || { p: p, net: a[2], lang: a[3] || "", v: zero() }).v[k] += n;
-      var d = byDay[a[0]] = byDay[a[0]] || { tabi: 0, claylings: 0, got: 0 };
-      k !== "etc" && k !== "got" && (d[p] += n);
-      k === "got" && (d.got += n);
-    });
-    var work = function (o) { return o.pub + o.com + o.rep + o.dm; };
-    // Аудитория — подписчики, а где их нет (Discord, чат Telegram) — участники; прирост — от числа на начало периода.
-    var aud = 0, audBase = 0;
-    var accRows = (m.accounts || []).map(function (a) {
-      var mm = a.m || {}, f = mm.followers || mm.members, v = mm.views || mm.views_30d;
-      f && (aud += +f.n || 0, audBase += +f.base || 0);
-      var grow = f && f.base != null && +f.n !== +f.base ? (+f.n > +f.base ? "+" : "") + num(+f.n - +f.base) + " за период" : null;
-      var rest = Object.keys(mm).filter(function (k) { return mm[k] !== f && mm[k] !== v; })
-        .map(function (k) { return (MK_MET[k] || k) + " " + num1(mm[k].n); }).join(", ");
-      var last = Object.keys(mm).map(function (k) { return mm[k]; }).sort(function (x, y) { return x.day < y.day ? 1 : -1; })[0];
-      return [[mkName(a), a.handle], f ? [num(f.n), grow] : "—", v ? [num(v.n), mm.views ? null : "за 30 дней"] : "—", rest || "—",
-        last ? [dShort(last.day), last.src === "manual" ? "замер маркетинга" : "автоматически"] : [a.network === "google-play" ? "в рядах Google Play" : "нет замера", null]];
-    });
-    var chRows = Object.keys(byCh).map(function (k) { return byCh[k]; }).sort(function (x, y) { return work(y.v) - work(x.v); }).map(function (c) {
-      return [MK_PROD[c.p] + " · " + (MK_NET[c.net] || c.net) + (c.lang ? " · " + c.lang.toUpperCase() : "")].concat(MK_KIND.map(function (k) { return num(c.v[k[0]]); }));
-    });
-    var totRow = function (p) { return [MK_PROD[p] + " — всего"].concat(MK_KIND.map(function (k) { return num(tot[p][k[0]]); })); };
-    var dayRows = Object.keys(byDay).sort().reverse().map(function (d) { var x = byDay[d]; return [dShort(d), num(x[p]), num(x.got)]; });
-    var refRows = (m.refs || []).map(function (x) { return [x[0] || "без метки", num(x[1]), num(x[2]), num(x[3]), num(x[4])]; });
-    var pw = work(tot[p]), vw = mkLast("mx:" + p + ":views", R);
+  function renderMkt(p, id, sumId) {
+    var mk = ST.mk, m = ST.mkt;
+    if (!mk || !m) { sumId && ($(sumId).textContent = ""); return put(id, line(failText(ST.mktR), true)); }
+    var R = range(), from = R.days[R.a], to = R.days[R.b];
+    var accs = (m.accounts || []).filter(function (a) { return prodOk(a, p); }), all = p === "all";
     // Ролики: последний снимок, прирост просмотров за последние сутки и числа YouTube Analytics за всё время ролика.
+    var vids = mk.vids.filter(function (v) { var a = mk.acc[v.account]; return a && prodOk(a, p); });
     var vidRows = vids.map(function (v) {
-      var d = v.d || [], y = d.filter(function (x) { return x[1] != null; }), L = y[y.length - 1], Pv = y[y.length - 2],
+      var a = mk.acc[v.account] || {}, d = v.d || [], y = d.filter(function (x) { return x[1] != null; }), L = y[y.length - 1], Pv = y[y.length - 2],
         A = d.filter(function (x) { return x[4] != null; }).pop();
-      return { n: L ? +L[1] : 0, r: [[vName(v, acc), (v.published ? "вышел " + dShort(v.published) : "") + (v.duration_s ? ", " + num(v.duration_s) + " с" : "")],
+      return { n: L ? +L[1] : 0, r: [[mkTitle(v), (all ? MK_PROD[a.product] + ", " : "") + "YouTube " + String(a.lang || "").toUpperCase() + (v.published ? " · вышел " + dShort(v.published) : "") + (v.duration_s ? ", " + num(v.duration_s) + " с" : "")],
         // Просмотры не убывают: вчерашнее число из YouTube Analytics может на единицы обгонять сегодняшний общий счётчик.
         L ? [num(L[1]), Pv && L[1] - Pv[1] > 0 ? plusMinus(L[1] - Pv[1]) + " за сутки" : null] : "—", L ? num(L[2]) : "—", L ? num(L[3]) : "—",
         A ? [pct(A[4]), A[5] != null ? num(A[5]) + " с в среднем" : null] : "—", A && A[6] != null ? num(A[6]) : "—",
-        A && A[7] != null ? num(A[7]) : "—", A && A[8] != null ? num(A[8]) : "—", L ? dShort(L[0]) : "—"] };
+        A && A[7] != null ? num(A[7]) : "—", A && A[8] != null ? num(A[8]) : "—"] };
     }).sort(function (x, y) { return y.n - x.n; }).map(function (x) { return x.r; });
-    var hasA = vids.some(function (v) { return (v.d || []).some(function (x) { return x[4] != null; }); });
-    $(sumId).textContent = "Просмотры YouTube — " + num(vw.v) + (vw.d ? " (" + plusMinus(vw.d) + ")" : "") + ", подписчиков и участников — " + num(aud) +
-      ", наших действий — " + num(pw) + " " + perNote() + ".";
-    put(secId, [
-      tiles([["Просмотры YouTube", num(vw.v) + (vw.d ? " (" + plusMinus(vw.d) + ")" : "")], ["Роликов на YouTube", num(vids.length)],
-        ["Подписчиков и участников", num(aud) + (aud !== audBase ? " (" + (aud > audBase ? "+" : "") + num(aud - audBase) + ")" : "")],
-        ["Наших действий", num(pw)], ["Ответов людей", num(tot[p].got)], ["Публикаций", num(tot[p].pub)], ["Комментариев", num(tot[p].com)],
-        ["Учётных записей", num((m.accounts || []).length)]]),
-      block("Ролики YouTube", [vidRows.length ? table(["Ролик", "#Просмотры", "#Отметки", "#Комментарии", "#Досмотр", "#Минуты", "#Подписки", "#Поделились", "Замер"], vidRows, { limit: 20 })
+    // Учётные записи: подписчики (или участники) и просмотры на конец периода, прирост за период, последний замер.
+    var accRows = accs.map(function (a) {
+      var M = mk.met[a.id] || {}, f = accAt(M.followers || M.members, from, to), v = accAt(M.views || M.views_30d, from, to), lastDay = null, src = null;
+      Object.keys(a.m || {}).forEach(function (k) { var x = a.m[k]; if (/^day_/.test(k) || !x || !x.day) return; (!lastDay || x.day > lastDay) && (lastDay = x.day, src = x.src); });
+      var rest = Object.keys(a.m || {}).filter(function (k) { return !/^day_/.test(k) && ["followers", "members", "views", "views_30d"].indexOf(k) < 0; })
+        .map(function (k) { return (MK_MET[k] || k) + " " + num1(a.m[k].n); }).join(", ");
+      return [[mkName(a), a.handle], f ? [num(f.n), f.d ? plusMinus(f.d) + " за период" : null] : "—", v ? [num(v.n), M.views ? null : "за 30 дней"] : "—", rest || "—",
+        lastDay ? { st: [dayDiff(lastDay, to) > 1 ? "warn" : "good", dShort(lastDay) + (src === "manual" ? " · вручную" : " · сам")] } : (a.network === "google-play" ? "во вкладке приложения" : "нет замера")];
+    });
+    // Наша работа за период по сетям и видам действий.
+    var kindMap = {}, zero = function () { var o = {}; MK_KIND.forEach(function (k) { o[k[0]] = 0; }); return o; }, byCh = {}, tot = zero();
+    MK_KIND.forEach(function (k) { k[2].forEach(function (x) { kindMap[x] = k[0]; }); });
+    mk.acts.forEach(function (a) {
+      var pr = a[1] === "claylings" ? "claylings" : "tabi";
+      if ((!all && pr !== p) || a[0] < from || a[0] > to) return;
+      var k = kindMap[a[4]] || "etc", n = +a[5] || 0, ch = pr + "|" + a[2] + "|" + (a[3] || "");
+      tot[k] += n;
+      (byCh[ch] = byCh[ch] || { p: pr, net: a[2], lang: a[3] || "", v: zero() }).v[k] += n;
+    });
+    var work = function (o) { return o.pub + o.com + o.rep + o.dm; };
+    var chRows = Object.keys(byCh).map(function (k) { return byCh[k]; }).sort(function (x, y) { return work(y.v) - work(x.v); }).map(function (c) {
+      return [MK_PROD[c.p] + " · " + (MK_NET[c.net] || c.net) + (c.lang ? " · " + c.lang.toUpperCase() : "")].concat(MK_KIND.map(function (k) { return num(c.v[k[0]]); }));
+    });
+    var refRows = (m.refs || []).map(function (x) { return [x[0] || "без метки", num(x[1]), num(x[2]), num(x[3]), num(x[4])]; });
+    sumId && ($(sumId).textContent = "Роликов — " + num(vids.length) + ", наших действий " + perNote() + " — " + num(work(tot)) + ".");
+    var stale = mk.actLast && dayDiff(mk.actLast, to) > 1;
+    put(id, [
+      block("Ролики YouTube", [vidRows.length ? table(["Ролик", "#Просмотры", "#Отметки", "#Комментарии", "#Досмотр", "#Минуты", "#Подписки", "#Поделились"], vidRows, { limit: 15 })
         : line("Открытых роликов на каналах нет.")],
-        "Просмотры, отметки «нравится» и комментарии — каждый час по YouTube Data API. Досмотр — средняя доля длительности ролика, которую смотрит зритель, " +
-        "с минутами, подписками и «поделиться» — по YouTube Analytics за всё время ролика; Google отдаёт их с задержкой около двух суток" +
-        (hasA ? "." : ". Пока каналы не разрешили чтение статистики, эти столбцы пусты.") + " Каждое число ролика есть рядом в общем графике."),
+        "Открытые ролики, от самых просматриваемых. Просмотры, отметки и комментарии — по YouTube Data API каждый час; досмотр, минуты, подписки и «поделиться» — по YouTube Analytics за всё время ролика."),
       block("Учётные записи", [table(["Учётная запись", "#Подписчики", "#Просмотры", "Другие числа", "Последний замер"], accRows, { limit: 30 })],
-        "Telegram, Discord и YouTube программа снимает сама раз в час, и каждое число — рядом в общем графике; Instagram, Threads, TikTok и Google Ads — ручной замер маркетинга " +
-        "раз в сутки (у этих сетей нет открытого бесплатного интерфейса). Числа Google Play — в общем графике."),
-      block("Наша работа " + perNote(), [table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [totRow(p)].concat(chRows), { limit: 20 })],
+        "Подписчики и просмотры — на конец периода, прирост — за период. YouTube, Telegram и Discord программа снимает сама каждый час; Instagram, Threads, TikTok и Google Ads — ручной замер маркетинга."),
+      block("Наша работа " + perNote(), [stale ? line("Журнал действий маркетинга не пополняется с " + dFull(mk.actLast) + ".", true) : null,
+        table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [[(all ? "Tabi и Claylings" : MK_PROD[p]) + " — всего"].concat(MK_KIND.map(function (k) { return num(tot[k[0]]); }))].concat(chRows), { limit: 20 })],
         "Действия — по журналу маркетинга: каждое записывается в момент выполнения. Действием считаются публикации, комментарии, ответы и личные сообщения."),
-      h("div", "g2", [
-        block("По дням", [table(["День", "#Наши действия", "#Ответы людей"], dayRows, { limit: 14 })]),
-        p === "tabi" ? block("Метки ссылок на странице компьютера", [table(["Метка", "#Открытия", "#С телефона", "#Проверки", "#Сохранения"], refRows)],
-          "Метка — приписка ?src= в ссылке, которую маркетинг ставит в каждой соцсети.") : null
-      ]),
-      line("Числа пришли " + (m.at ? dTime(m.at) : "ещё ни разу") + ".")
+      p !== "claylings" ? block("Метки ссылок на странице компьютера " + perNote(), [table(["Метка", "#Открытия", "#С телефона", "#Проверки", "#Сохранения"], refRows)],
+        "Метка — приписка ?src= в ссылке, которую маркетинг ставит в каждой соцсети.") : null
     ]);
+  }
+
+  // ===== Свежесть данных =====
+  // Последние сутки каждого источника и обычная задержка источника: в норме, запаздывает, не обновляется.
+  function freshRows() {
+    var D = (ST.ser && ST.ser.days) || [], today = D[D.length - 1], mk = ST.mk || {}, rows = [];
+    var lastDay = function (k) { var l = lastOf(k, 0, D.length - 1); return l ? D[l.i] : null; };
+    function add(name, last, okLag, warnLag, tip) {
+      var l = last && today ? dayDiff(last, today) : null;
+      rows.push([name, last, l == null ? ["crit", "нет данных"] : l <= okLag ? ["good", "в норме"] : l <= warnLag ? ["warn", "запаздывает"] : ["crit", "не обновляется"], tip]);
+    }
+    add("Приложение: сеансы, люди, ошибки", ST.ser ? today : null, 0, 1, "Телефоны присылают сеансы сами; сутки — по пражскому времени.");
+    add("Google Play: установки и страница", lastDay("gp_installs"), 4, 6, "Google выкладывает ежедневные отчёты в хранилище с задержкой 3–4 суток; программа на компьютере забирает их дважды в сутки.");
+    add("YouTube Analytics: суточные числа каналов", mk.ytaLast || null, 3, 5, "Google отдаёт суточные числа каналов с задержкой 2–3 суток; программа на компьютере забирает их каждый час.");
+    add("YouTube, Telegram, Discord: подписчики и участники", mk.autoLast || null, 0, 1, "Программа на компьютере снимает числа каждый час.");
+    add("Журнал наших действий", mk.actLast || null, 1, 2, "Сессия маркетинга записывает каждое действие в момент выполнения; программа на компьютере забирает журнал каждый час.");
+    add("Ручные замеры: Instagram, Threads, TikTok, Google Ads", mk.manualLast || null, 1, 3, "Маркетинг замеряет эти сети вручную раз в сутки: у них нет открытого бесплатного интерфейса.");
+    add("Размер базы", lastDay("db_mb"), 1, 2, "Ночное задание базы записывает размер раз в сутки.");
+    return rows;
+  }
+  function renderFresh() {
+    put("secFresh", table(["Источник", "Последние сутки", "Состояние"], freshRows().map(function (x) {
+      return [{ v: x[0], tip: x[3] }, x[1] ? dFull(x[1]) : "—", { st: x[2] }];
+    }), { limit: 20 }));
+  }
+
+  // ===== Сервер =====
+  var FN = { stat_series: "Ряды по дням", stat_site: "Сайт", stat_overview: "Приложение", stat_engage: "Действия в приложении", stat_money: "Деньги",
+    stat_errors: "Ошибки", stat_server: "Сервер", stat_people: "Список людей", stat_user: "Карточка человека", stat_marketing: "Маркетинг" };
+  function renderSrv() {
+    var r = ST.srv, s = good(r), db = dbNow(), dst = dbState(db);
+    var calls = Object.keys(TIMES).map(function (k) { return TIMES[k]; }), kids = [];
+    if (s) {
+      var m = s.mail || {};
+      kids.push(tiles([["База, МБ из " + num(DB_QUOTA), num1(s.db_mb) + " · " + pct(s.db_mb / DB_QUOTA)], ["Рабочий предел записи, МБ", num(DB_WORK)], ["Писем сегодня из 100", num(m.day)],
+        ["Писем за месяц из 3000", num(m.month)], ["Точек сайта ждут телефона", num(s.site_pending)], ["Учётных записей с итогом сайта", num(s.site_accounts)],
+        ["Устройств медиафайлов", num(s.devices)], ["Письмо с итогом", s.letter_on ? "включено" : "выключено"], ["Последняя проверка на сайте", dTime(s.last_scan)]]));
+      kids.push(h("p", null, h("span", "st " + dst[0], "База: " + dst[1])));
+    } else kids.push(line("Сводка сервера не загрузилась: " + failText(r), true));
+    var dbs = [];
+    ST.ser && V("db_mb").forEach(function (v, i) { v != null && dbs.push([dFull(ST.ser.days[i]), num1(v)]); });
+    kids.push(h("div", "g2", [
+      block("Размер базы по суткам", [table(["Сутки", "#МБ"], dbs.reverse(), { none: "Записей пока нет: ночное задание записывает размер базы раз в сутки." })],
+        "Квота — " + num(DB_QUOTA) + " МБ, рабочий предел записи — " + num(DB_WORK) + " МБ; цель — меньше " + pct(TARGETS.dbShareMax) + " квоты."),
+      block("Ответы на запросы штаба", [table(["Запрос", "Ответ", "#Время"], calls.map(function (c) {
+        return [FN[c.fn] || c.fn, c.kind === "ok" ? "в порядке" : failText(c), c.ms ? num(c.ms) + " мс" : "—"];
+      }))], "Время — от отправки запроса до ответа, вместе с ожиданием очереди этой страницы.")
+    ]));
+    put("secSrv", kids);
   }
 
   // ===== Люди =====
@@ -1315,7 +1425,6 @@ var TARGETS = {
   function renderPeople() {
     var cur = ST.cur || {}, ov = good(cur.ov), e = good(cur.eng), kids = [];
     var P0 = good(ST.people);
-    $("sumPeople").textContent = ov ? cnt(ov.users, ["человек", "человека", "человек"]) + "." : "";
     kids.push(h("div", "g2", [
       block("Учётные записи по видам", [ov ? table(["Вид", "#Учётных записей"], kinds(ov.accounts, function (n, v) { return [n, num(v)]; })) : line(failText(cur.ov), true)]),
       block("Кто открывал приложение " + perNote(), [e ? table(["Кто", "#Учётных записей", "#Сеансов"], kinds(e.kinds, function (n, v) { return [n, num(v.people), num(v.sessions)]; })) : line(failText(cur.eng), true)])
@@ -1384,7 +1493,7 @@ var TARGETS = {
     });
   }
 
-  // ===== Разделы: плавно открываются и закрываются, открытые запоминаются =====
+  // ===== Разделы вкладки приложения: плавно открываются и закрываются, открытые запоминаются =====
   var OPEN = jget("tabiHqOpen", {});
   [].forEach.call(document.querySelectorAll("details.sec"), function (d) {
     var k = d.getAttribute("data-k"), sm = d.querySelector("summary"), body = d.querySelector(".sec-b");
@@ -1396,7 +1505,6 @@ var TARGETS = {
       d._a && d._a.cancel(); d._a = null; d._closing = false; clearTimeout(d._t);
       if (opening) {
         d.open = true;
-        k === "chart" && chartDraw();
         if (!REDUCE && body.animate) d._a = body.animate([{ height: "0px", opacity: 0 }, { height: body.scrollHeight + "px", opacity: 1 }], { duration: 220, easing: "ease-out" });
       } else if (!REDUCE && body.animate) {
         d._closing = true;
@@ -1425,6 +1533,7 @@ var TARGETS = {
   // Вход или выход в другой вкладке сайта — штаб загружается заново под новый вход.
   var lastU = ACC.uid();
   ACC.on(function () { var u = ACC.uid(); if (u === lastU) return; lastU = u; ST.per = {}; ST.data = false; PQ.res = null; load(); });
+  tabsDraw();
   load();
 })();
 </script>
