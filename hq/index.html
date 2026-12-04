@@ -1278,7 +1278,8 @@ var TARGETS = {
       var d = v.d || [], y = d.filter(function (x) { return x[1] != null; }), L = y[y.length - 1], Pv = y[y.length - 2],
         A = d.filter(function (x) { return x[4] != null; }).pop();
       return { n: L ? +L[1] : 0, r: [[vName(v, acc), (v.published ? "вышел " + dShort(v.published) : "") + (v.duration_s ? ", " + num(v.duration_s) + " с" : "")],
-        L ? [num(L[1]), Pv && L[1] - Pv[1] ? plusMinus(L[1] - Pv[1]) + " за сутки" : null] : "—", L ? num(L[2]) : "—", L ? num(L[3]) : "—",
+        // Просмотры не убывают: вчерашнее число из YouTube Analytics может на единицы обгонять сегодняшний общий счётчик.
+        L ? [num(L[1]), Pv && L[1] - Pv[1] > 0 ? plusMinus(L[1] - Pv[1]) + " за сутки" : null] : "—", L ? num(L[2]) : "—", L ? num(L[3]) : "—",
         A ? [pct(A[4]), A[5] != null ? num(A[5]) + " с в среднем" : null] : "—", A && A[6] != null ? num(A[6]) : "—",
         A && A[7] != null ? num(A[7]) : "—", A && A[8] != null ? num(A[8]) : "—", L ? dShort(L[0]) : "—"] };
     }).sort(function (x, y) { return y.n - x.n; }).map(function (x) { return x.r; });
