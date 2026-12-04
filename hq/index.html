@@ -207,17 +207,21 @@ dialog.win .pc-b{display:grid;gap:16px}
       <summary><h2>Сбалансированная система показателей (BSC)</h2><span class="sum">Финансы, люди, процессы, развитие.</span><span class="tg"></span></summary>
       <div class="sec-b"><div class="sec-in" id="secBsc"></div></div>
     </details>
+    <details class="sec" data-k="app">
+      <summary><h2>Приложение Tabi</h2><span class="sum" id="sumApp"></span><span class="tg"></span></summary>
+      <div class="sec-b"><div class="sec-in" id="secApp"></div></div>
+    </details>
     <details class="sec" data-k="site">
       <summary><h2>Сайт</h2><span class="sum" id="sumSite"></span><span class="tg"></span></summary>
       <div class="sec-b"><div class="sec-in" id="secSite"></div></div>
     </details>
     <details class="sec" data-k="mkt">
-      <summary><h2>Маркетинг</h2><span class="sum" id="sumMkt"></span><span class="tg"></span></summary>
+      <summary><h2>Соцсети Tabi</h2><span class="sum" id="sumMkt"></span><span class="tg"></span></summary>
       <div class="sec-b"><div class="sec-in" id="secMkt"></div></div>
     </details>
-    <details class="sec" data-k="app">
-      <summary><h2>Приложение</h2><span class="sum" id="sumApp"></span><span class="tg"></span></summary>
-      <div class="sec-b"><div class="sec-in" id="secApp"></div></div>
+    <details class="sec" data-k="clay">
+      <summary><h2>Игра Claylings</h2><span class="sum" id="sumClay"></span><span class="tg"></span></summary>
+      <div class="sec-b"><div class="sec-in" id="secClay"></div></div>
     </details>
     <details class="sec" data-k="err">
       <summary><h2>Ошибки</h2><span class="sum" id="sumErr"></span><span class="tg"></span></summary>
@@ -428,10 +432,12 @@ var TARGETS = {
   ];
   var SM = {};
   SERIES.forEach(function (g) { g[2].forEach(function (s) { SM[s[0]] = { k: s[0], n: s[1], u: s[2] || "n", g: g[0] }; }); });
+  var MKG = [];   // группы рядов соцсетей и роликов (mkMerge)
   function seriesGroups() {
+    var base = SERIES.concat(MKG);
     var extra = Object.keys((ST.ser && ST.ser.series) || {}).filter(function (k) { return !SM[k]; });
     extra.forEach(function (k) { SM[k] = { k: k, n: k, u: "n", g: "other" }; });
-    return extra.length ? SERIES.concat([["other", "Прочее", extra.map(function (k) { return [k, k]; })]]) : SERIES;
+    return extra.length ? base.concat([["other", "Прочее", extra.map(function (k) { return [k, k]; })]]) : base;
   }
   var fmtV = function (k, v) { var u = (SM[k] || {}).u; return v == null ? "—" : u === "pct" ? pct(v) : u === "mb" ? num1(v) + " МБ" : num1(v); };
 
@@ -474,6 +480,7 @@ var TARGETS = {
           return view("vNet");
         }
         ST.serR = r[0]; ST.ser = good(r[0]); ST.srv = r[2]; ST.people = r[3]; ST.cur = r[1]; ST.at = new Date(); ST.data = true;
+        mkMerge(good(r[1].mkt));
         render();
         view("vData");
         $("vData").classList.remove("busy");
@@ -494,12 +501,12 @@ var TARGETS = {
     // приглушённым, страница не прыгает).
     ZOOM = null;
     var gen = ST.gen;
-    if (ST.per[p]) { ST.cur = ST.per[p]; renderTop(); return renderSections(); }
+    if (ST.per[p]) { ST.cur = ST.per[p]; mkMerge(good(ST.cur.mkt)); renderTop(); return renderSections(); }
     renderTop();
     $("vData").classList.add("busy");
     perLoad(p).then(function (o) {
       if (gen !== ST.gen || p !== ST.period) return;
-      ST.cur = o; renderSections(); renderTop();
+      ST.cur = o; mkMerge(good(o.mkt)); renderSections(); renderTop();
       $("vData").classList.remove("busy");
     });
   }
@@ -529,7 +536,8 @@ var TARGETS = {
     var R = range();
     renderOkr(R); renderBsc(R); renderSite(R);
     // Сбой раздела маркетинга не должен останавливать остальные разделы штаба.
-    try { renderMkt(); } catch (e) { $("sumMkt").textContent = ""; put("secMkt", line("Раздел не построился: " + e.message, true)); }
+    try { renderMkt("tabi"); } catch (e) { $("sumMkt").textContent = ""; put("secMkt", line("Раздел не построился: " + e.message, true)); }
+    try { renderMkt("claylings"); } catch (e) { $("sumClay").textContent = ""; put("secClay", line("Раздел не построился: " + e.message, true)); }
     renderApp(R); renderErr(); renderSrv(R); renderMoney(); renderPeople();
   }
 
@@ -683,6 +691,7 @@ var TARGETS = {
         { l: "Ролики", v: num(sum("ads", a, b)), k: "ads", s: money && money.ads ? "монет за ролики — " + num(money.ads.coins) : "",
           def: "Ролики с наградой, досмотренные настоящими людьми за период." }
       ]],
+      ["Соцсети и ролики", (function () { try { return mkKpis(R); } catch (e) { return []; } })()],
       ["Здоровье", [
         { l: "Ошибки за сутки", v: num(errY), k: "errors", st: errY <= TARGETS.errorsPerDay && errT <= TARGETS.errorsPerDay ? ["good", "в норме"] : ["crit", "есть ошибки"],
           s: "сегодня — " + num(errT) + ", за период — " + num(sum("errors", a, b)),
@@ -700,6 +709,7 @@ var TARGETS = {
           def: "Ответили ли все запросы штаба при последней загрузке и за какое время; подробности — в разделе «Сервер»." }
       ]]
     ];
+    G = G.filter(function (g) { return g[1].length; });
     put("kpis", G.map(function (g) {
       var e = h("div", "kgrp", [h("h2", null, g[0]), h("div", "kc", g[1].map(function (c) { return kpi(c, R); }))]);
       e.style.setProperty("--n", g[1].length);
@@ -1110,9 +1120,126 @@ var TARGETS = {
   var MK_MET = { followers: "подписчики", members: "участники", views: "просмотры", views_30d: "просмотры за 30 дней", likes: "отметки",
     videos: "ролики", online: "в сети", spend_czk: "расход, крон", installs: "установки", impressions: "показы", clicks: "нажатия" };
   var mkName = function (a) { return MK_PROD[a.product] + " · " + (MK_NET[a.network] || a.network) + (a.lang ? " · " + a.lang.toUpperCase() : ""); };
-  function renderMkt() {
-    var r = (ST.cur || {}).mkt, m = good(r);
-    if (!m) { $("sumMkt").textContent = ""; return put("secMkt", line(failText(r), true)); }
+  // Ряды соцсетей в общем графике (04.12.2026, план Андрея): каждое число каждой учётной записи (mk:<учётная запись>:<показатель>),
+  // итоги продукта (mx:<продукт>:views — просмотры всех его каналов YouTube, mx:<продукт>:aud — подписчики и участники всех
+  // учётных записей), наша работа по дням (mx:<продукт>:work) и каждый ролик YouTube (vd:<ролик>:<показатель>). Накопительные
+  // числа между двумя замерами держатся прежним значением: пропущенный замер не рисуется провалом до нуля.
+  var MK_VID = [["views", "просмотры", "n"], ["likes", "отметки «нравится»", "n"], ["comments", "комментарии", "n"], ["avg_pct", "доля досмотра", "pct"],
+    ["avg_s", "секунд просмотра в среднем", "n"], ["minutes", "минуты просмотра", "n"], ["subs", "подписки с ролика", "n"], ["shares", "«поделиться»", "n"]];
+  var MK_VCOL = { views: 1, likes: 2, comments: 3, avg_pct: 4, avg_s: 5, minutes: 6, subs: 7, shares: 8 };
+  var mkShort = function (a) { return (MK_NET[a.network] || a.network) + (a.lang ? " " + a.lang.toUpperCase() : ""); };
+  var vName = function (v, acc) { var a = acc[v.account] || {}, t = String(v.title || v.id).replace(/\s*[:|—–-]\s*(Claylings|Tabi).*$/i, ""); return (t.length > 34 ? t.slice(0, 33) + "…" : t) + " (" + (a.lang || "").toUpperCase() + ")"; };
+  function mkFill(arr) {
+    var first = -1, last = -1;
+    arr.forEach(function (x, i) { if (x != null) { first < 0 && (first = i); last = i; } });
+    for (var i = first + 1; i < last; i++) arr[i] == null && (arr[i] = arr[i - 1]);
+    return arr;
+  }
+  // Сбой сборки рядов соцсетей не должен останавливать штаб: остальные ряды и разделы строятся как прежде.
+  function mkMerge(m) { try { mkMerge1(m); } catch (e) { MKG = []; window.console && console.error("mkMerge", e); } }
+  function mkMerge1(m) {
+    if (!ST.ser || !m) return;
+    var days = ST.ser.days || [], at = {}, S = ST.ser.series, acc = {}, made = {};
+    days.forEach(function (d, i) { at[d] = i; });
+    var row = function (k) { return made[k] || (made[k] = days.map(function () { return null; })); };
+    var set = function (k, d, v) { var i = at[d]; i != null && v != null && (row(k)[i] = +v); };
+    (m.accounts || []).forEach(function (a) { acc[a.id] = a; });
+    (m.series || []).forEach(function (x) { acc[x[0]] && set("mk:" + x[0] + ":" + x[1], x[2], x[3]); });
+    Object.keys(made).forEach(function (k) { mkFill(made[k]); });
+    // Итоги продукта — суммы рядов его учётных записей после заполнения пропусков.
+    ["tabi", "claylings"].forEach(function (p) {
+      var views = null, aud = null;
+      Object.keys(made).forEach(function (k) {
+        var q = k.split(":"), a = acc[q[1]];
+        if (!a || a.product !== p) return;
+        var add = function (t) { t = t || days.map(function () { return null; }); made[k].forEach(function (x, i) { x != null && (t[i] = (t[i] || 0) + x); }); return t; };
+        q[2] === "views" && a.network === "youtube" && (views = add(views));
+        (q[2] === "followers" || q[2] === "members") && (aud = add(aud));
+      });
+      views && (made["mx:" + p + ":views"] = views);
+      aud && (made["mx:" + p + ":aud"] = aud);
+    });
+    // Наша работа по дням — публикации, комментарии, ответы и личные сообщения журнала маркетинга за загруженный период.
+    var W = ["post", "reel", "announcement", "article", "video_new", "comment", "reply", "dm_sent", "dm_followup"];
+    var work = { tabi: {}, claylings: {} }, got = { tabi: {}, claylings: {} };
+    (m.actions || []).forEach(function (x) {
+      var p = x[1] === "claylings" ? "claylings" : "tabi";
+      W.indexOf(x[4]) >= 0 && (work[p][x[0]] = (work[p][x[0]] || 0) + (+x[5] || 0));
+      x[4] === "got_reply" && (got[p][x[0]] = (got[p][x[0]] || 0) + (+x[5] || 0));
+    });
+    var from = m.from || "";
+    ["tabi", "claylings"].forEach(function (p) {
+      [["work", work[p]], ["got", got[p]]].forEach(function (w) {
+        var k = "mx:" + p + ":" + w[0], old = S[k] || [];
+        made[k] = days.map(function (d, i) { return d >= from ? w[1][d] || 0 : old[i] != null ? old[i] : null; });
+      });
+    });
+    (m.videos || []).forEach(function (v) {
+      (v.d || []).forEach(function (x) { MK_VID.forEach(function (f) { set("vd:" + v.id + ":" + f[0], x[0], x[MK_VCOL[f[0]]]); }); });
+      MK_VID.forEach(function (f) { made["vd:" + v.id + ":" + f[0]] && mkFill(made["vd:" + v.id + ":" + f[0]]); });
+    });
+    // Ряды прежней загрузки уступают новым; группы рядов собираются заново.
+    Object.keys(S).forEach(function (k) { /^(mk|mx|vd):/.test(k) && !made[k] && delete S[k]; });
+    Object.keys(made).forEach(function (k) { S[k] = made[k]; });
+    MKG = [];
+    ["tabi", "claylings"].forEach(function (p) {
+      var P = MK_PROD[p], tot = [["mx:" + p + ":views", P + ": просмотры YouTube, всего"], ["mx:" + p + ":aud", P + ": подписчики и участники, всего"],
+        ["mx:" + p + ":work", P + ": наши действия за сутки"], ["mx:" + p + ":got", P + ": ответы людей за сутки"]];
+      var accs = (m.accounts || []).filter(function (a) { return a.product === p; }), one = [];
+      accs.forEach(function (a) {
+        Object.keys(made).filter(function (k) { return k.indexOf("mk:" + a.id + ":") === 0; }).sort().forEach(function (k) {
+          one.push([k, mkShort(a) + " · " + (MK_MET[k.split(":")[2]] || k.split(":")[2])]);
+        });
+      });
+      MKG.push(["mx-" + p, P + " — соцсети", tot.filter(function (t) { return made[t[0]]; }).concat(one)]);
+      var vids = (m.videos || []).filter(function (v) { return (acc[v.account] || {}).product === p; });
+      MK_VID.forEach(function (f) {
+        var list = vids.filter(function (v) { return made["vd:" + v.id + ":" + f[0]]; }).map(function (v) { return ["vd:" + v.id + ":" + f[0], vName(v, acc), f[2]]; });
+        list.length && MKG.push(["vd-" + p + "-" + f[0], P + " — ролики YouTube: " + f[1], list]);
+      });
+    });
+    MKG.forEach(function (g) { g[2].forEach(function (x) { SM[x[0]] = { k: x[0], n: x[1], u: x[2] || "n", g: g[0] }; }); });
+  }
+
+  // Последнее число ряда и число на первый день периода: «2546, +2287 за период».
+  function mkLast(k, R) { var l = lastOf(k, R.a, R.b), v = V(k), b0 = null; for (var i = R.a; i <= R.b; i++) if (v[i] != null) { b0 = +v[i]; break; } return { v: l ? l.v : null, d: l && b0 != null ? l.v - b0 : null, i: l ? l.i : null }; }
+  var plusMinus = function (d) { return d == null || !d ? "" : (d > 0 ? "+" : "−") + num(Math.abs(d)); };
+  function mkKpis(R) {
+    var m = good((ST.cur || {}).mkt);
+    if (!m) return [];
+    var vids = m.videos || [], acc = {};
+    (m.accounts || []).forEach(function (a) { acc[a.id] = a; });
+    var out = [];
+    ["tabi", "claylings"].forEach(function (p) {
+      var P = MK_PROD[p], vw = mkLast("mx:" + p + ":views", R), au = mkLast("mx:" + p + ":aud", R);
+      var pv = vids.filter(function (v) { return (acc[v.account] || {}).product === p; }), wsum = 0, wn = 0, best = null;
+      pv.forEach(function (v) {
+        var x = (v.d || []).filter(function (r) { return r[4] != null; }).pop(), y = (v.d || []).filter(function (r) { return r[1] != null; }).pop();
+        x && y && (wsum += x[4] * y[1], wn += y[1]);
+        y && (!best || y[1] > best.n) && (best = { n: y[1], v: v });
+      });
+      out.push({ l: P + ": просмотры YouTube", v: num(vw.v), k: "mx:" + p + ":views",
+        s: (vw.d ? plusMinus(vw.d) + " за период; " : "") + (best ? "больше всех — «" + vName(best.v, acc) + "», " + num(best.n) : "роликов нет"),
+        def: "Просмотры всех роликов на всех каналах YouTube продукта " + P + " на последний замер периода. Числа снимает программа на компьютере каждый час через YouTube Data API." });
+      out.push({ l: P + ": подписчики", v: num(au.v), k: "mx:" + p + ":aud", s: au.d ? plusMinus(au.d) + " за период" : "без изменений за период",
+        def: "Подписчики каналов YouTube и Telegram, участники Discord и чатов, а также ручные замеры Instagram, Threads и TikTok продукта " + P + " на последний замер." });
+      out.push({ l: P + ": досмотр роликов", v: wn ? pct(wsum / wn) : "—",
+        s: wn ? "средняя доля ролика, которую смотрят, по всем просмотрам" : "появится после разрешения YouTube Analytics",
+        def: "Средняя доля длительности ролика, которую посмотрел зритель (YouTube Analytics, за всё время каждого ролика), взвешенная по числу просмотров роликов продукта " + P + ". Например, 80 % у ролика в 60 секунд означает 48 секунд просмотра в среднем." });
+    });
+    return out;
+  }
+
+  function renderMkt(p) {
+    var sumId = p === "tabi" ? "sumMkt" : "sumClay", secId = p === "tabi" ? "secMkt" : "secClay";
+    var r = (ST.cur || {}).mkt, m0 = good(r), R = range();
+    if (!m0) { $(sumId).textContent = ""; return put(secId, line(failText(r), true)); }
+    var m = { at: m0.at, refs: m0.refs, accounts: (m0.accounts || []).filter(function (a) { return a.product === p; }),
+      actions: (m0.actions || []).filter(function (a) { return (a[1] === "claylings" ? "claylings" : "tabi") === p; }) };
+    var acc = {};
+    (m0.accounts || []).forEach(function (a) { acc[a.id] = a; });
+    var vids = (m0.videos || []).filter(function (v) { return (acc[v.account] || {}).product === p; });
+
     var kindOf = {}, ord = {};
     MK_KIND.forEach(function (k, i) { ord[k[0]] = i; k[2].forEach(function (a) { kindOf[a] = k[0]; }); });
     var zero = function () { var o = {}; MK_KIND.forEach(function (k) { o[k[0]] = 0; }); return o; };
@@ -1142,25 +1269,40 @@ var TARGETS = {
       return [MK_PROD[c.p] + " · " + (MK_NET[c.net] || c.net) + (c.lang ? " · " + c.lang.toUpperCase() : "")].concat(MK_KIND.map(function (k) { return num(c.v[k[0]]); }));
     });
     var totRow = function (p) { return [MK_PROD[p] + " — всего"].concat(MK_KIND.map(function (k) { return num(tot[p][k[0]]); })); };
-    var dayRows = Object.keys(byDay).sort().reverse().map(function (d) { var x = byDay[d]; return [dShort(d), num(x.tabi), num(x.claylings), num(x.got)]; });
+    var dayRows = Object.keys(byDay).sort().reverse().map(function (d) { var x = byDay[d]; return [dShort(d), num(x[p]), num(x.got)]; });
     var refRows = (m.refs || []).map(function (x) { return [x[0] || "без метки", num(x[1]), num(x[2]), num(x[3]), num(x[4])]; });
-    var tw = work(tot.tabi), cw = work(tot.claylings);
-    $("sumMkt").textContent = "Tabi — " + cnt(tw, ["действие", "действия", "действий"]) + ", Claylings — " + num(cw) + "; ответов людей — " +
-      num(tot.tabi.got + tot.claylings.got) + " " + perNote() + ".";
-    put("secMkt", [
-      tiles([["Действий по Tabi", num(tw)], ["Действий по Claylings", num(cw)], ["Ответов людей", num(tot.tabi.got + tot.claylings.got)],
-        ["Публикаций", num(tot.tabi.pub + tot.claylings.pub)], ["Комментариев", num(tot.tabi.com + tot.claylings.com)],
+    var pw = work(tot[p]), vw = mkLast("mx:" + p + ":views", R);
+    // Ролики: последний снимок, прирост просмотров за последние сутки и числа YouTube Analytics за всё время ролика.
+    var vidRows = vids.map(function (v) {
+      var d = v.d || [], y = d.filter(function (x) { return x[1] != null; }), L = y[y.length - 1], Pv = y[y.length - 2],
+        A = d.filter(function (x) { return x[4] != null; }).pop();
+      return { n: L ? +L[1] : 0, r: [[vName(v, acc), (v.published ? "вышел " + dShort(v.published) : "") + (v.duration_s ? ", " + num(v.duration_s) + " с" : "")],
+        L ? [num(L[1]), Pv && L[1] - Pv[1] ? plusMinus(L[1] - Pv[1]) + " за сутки" : null] : "—", L ? num(L[2]) : "—", L ? num(L[3]) : "—",
+        A ? [pct(A[4]), A[5] != null ? num(A[5]) + " с в среднем" : null] : "—", A && A[6] != null ? num(A[6]) : "—",
+        A && A[7] != null ? num(A[7]) : "—", A && A[8] != null ? num(A[8]) : "—", L ? dShort(L[0]) : "—"] };
+    }).sort(function (x, y) { return y.n - x.n; }).map(function (x) { return x.r; });
+    var hasA = vids.some(function (v) { return (v.d || []).some(function (x) { return x[4] != null; }); });
+    $(sumId).textContent = "Просмотры YouTube — " + num(vw.v) + (vw.d ? " (" + plusMinus(vw.d) + ")" : "") + ", подписчиков и участников — " + num(aud) +
+      ", наших действий — " + num(pw) + " " + perNote() + ".";
+    put(secId, [
+      tiles([["Просмотры YouTube", num(vw.v) + (vw.d ? " (" + plusMinus(vw.d) + ")" : "")], ["Роликов на YouTube", num(vids.length)],
         ["Подписчиков и участников", num(aud) + (aud !== audBase ? " (" + (aud > audBase ? "+" : "") + num(aud - audBase) + ")" : "")],
+        ["Наших действий", num(pw)], ["Ответов людей", num(tot[p].got)], ["Публикаций", num(tot[p].pub)], ["Комментариев", num(tot[p].com)],
         ["Учётных записей", num((m.accounts || []).length)]]),
+      block("Ролики YouTube", [vidRows.length ? table(["Ролик", "#Просмотры", "#Отметки", "#Комментарии", "#Досмотр", "#Минуты", "#Подписки", "#Поделились", "Замер"], vidRows, { limit: 20 })
+        : line("Открытых роликов на каналах нет.")],
+        "Просмотры, отметки «нравится» и комментарии — каждый час по YouTube Data API. Досмотр — средняя доля длительности ролика, которую смотрит зритель, " +
+        "с минутами, подписками и «поделиться» — по YouTube Analytics за всё время ролика; Google отдаёт их с задержкой около двух суток" +
+        (hasA ? "." : ". Пока каналы не разрешили чтение статистики, эти столбцы пусты.") + " Каждое число ролика есть рядом в общем графике."),
       block("Учётные записи", [table(["Учётная запись", "#Подписчики", "#Просмотры", "Другие числа", "Последний замер"], accRows, { limit: 30 })],
-        "Telegram, Discord и YouTube программа снимает сама раз в час; Instagram, Threads, TikTok и Google Ads — ручной замер маркетинга " +
+        "Telegram, Discord и YouTube программа снимает сама раз в час, и каждое число — рядом в общем графике; Instagram, Threads, TikTok и Google Ads — ручной замер маркетинга " +
         "раз в сутки (у этих сетей нет открытого бесплатного интерфейса). Числа Google Play — в общем графике."),
-      block("Наша работа " + perNote(), [table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [totRow("tabi"), totRow("claylings")].concat(chRows), { limit: 20 })],
+      block("Наша работа " + perNote(), [table(["Сеть"].concat(MK_KIND.map(function (k) { return "#" + k[1]; })), [totRow(p)].concat(chRows), { limit: 20 })],
         "Действия — по журналу маркетинга: каждое записывается в момент выполнения. Действием считаются публикации, комментарии, ответы и личные сообщения."),
       h("div", "g2", [
-        block("По дням", [table(["День", "#Tabi", "#Claylings", "#Ответы людей"], dayRows, { limit: 14 })]),
-        block("Метки ссылок на странице компьютера", [table(["Метка", "#Открытия", "#С телефона", "#Проверки", "#Сохранения"], refRows)],
-          "Метка — приписка ?src= в ссылке, которую маркетинг ставит в каждой соцсети.")
+        block("По дням", [table(["День", "#Наши действия", "#Ответы людей"], dayRows, { limit: 14 })]),
+        p === "tabi" ? block("Метки ссылок на странице компьютера", [table(["Метка", "#Открытия", "#С телефона", "#Проверки", "#Сохранения"], refRows)],
+          "Метка — приписка ?src= в ссылке, которую маркетинг ставит в каждой соцсети.") : null
       ]),
       line("Числа пришли " + (m.at ? dTime(m.at) : "ещё ни разу") + ".")
     ]);
