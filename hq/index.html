@@ -1123,16 +1123,17 @@ var TARGETS = {
   // Ряды соцсетей в общем графике (04.12.2026, план Андрея): каждое число каждой учётной записи (mk:<учётная запись>:<показатель>),
   // итоги продукта (mx:<продукт>:views — просмотры всех его каналов YouTube, mx:<продукт>:aud — подписчики и участники всех
   // учётных записей), наша работа по дням (mx:<продукт>:work) и каждый ролик YouTube (vd:<ролик>:<показатель>). Накопительные
-  // числа между двумя замерами держатся прежним значением: пропущенный замер не рисуется провалом до нуля.
+  // числа после замера держатся прежним значением до следующего замера и до сегодняшних суток: пропущенный или ручной замер не
+  // рисуется провалом до нуля.
   var MK_VID = [["views", "просмотры", "n"], ["likes", "отметки «нравится»", "n"], ["comments", "комментарии", "n"], ["avg_pct", "доля досмотра", "pct"],
     ["avg_s", "секунд просмотра в среднем", "n"], ["minutes", "минуты просмотра", "n"], ["subs", "подписки с ролика", "n"], ["shares", "«поделиться»", "n"]];
   var MK_VCOL = { views: 1, likes: 2, comments: 3, avg_pct: 4, avg_s: 5, minutes: 6, subs: 7, shares: 8 };
   var mkShort = function (a) { return (MK_NET[a.network] || a.network) + (a.lang ? " " + a.lang.toUpperCase() : ""); };
-  var vName = function (v, acc) { var a = acc[v.account] || {}, t = String(v.title || v.id).replace(/\s*[:|—–-]\s*(Claylings|Tabi).*$/i, ""); return (t.length > 34 ? t.slice(0, 33) + "…" : t) + " (" + (a.lang || "").toUpperCase() + ")"; };
+  var vName = function (v, acc) { var a = acc[v.account] || {}, t0 = String(v.title || v.id), t = t0.replace(/[\s:|—–,-]*(Claylings|Tabi)[^?!.]*$/i, ""); t.length < 12 && (t = t0); return (t.length > 34 ? t.slice(0, 33) + "…" : t) + " (" + (a.lang || "").toUpperCase() + ")"; };
   function mkFill(arr) {
     var first = -1, last = -1;
     arr.forEach(function (x, i) { if (x != null) { first < 0 && (first = i); last = i; } });
-    for (var i = first + 1; i < last; i++) arr[i] == null && (arr[i] = arr[i - 1]);
+    for (var i = first + 1; i < arr.length; i++) arr[i] == null && (arr[i] = arr[i - 1]);
     return arr;
   }
   // Сбой сборки рядов соцсетей не должен останавливать штаб: остальные ряды и разделы строятся как прежде.
