@@ -912,21 +912,23 @@ var TARGETS = {
   // Сравнение с прошлым таким же по длине периодом: подпись ▲ или ▼ и цвет (up — зелёный, dn — красный, fl — серый).
   // У источников с задержкой сравниваются равные отрезки, оканчивающиеся последним днём с данными.
   function tileDelta(k, R) {
-    var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b);
-    if (ST.period === "all" || li == null) return null;
-    var Rc = p.lag && li < R.b ? { a: R.a, b: li, fb: Math.min(R.fb, li), days: R.days, n: li - R.a + 1 } : R;
+    var p = PARAM[k], v = arr(k), all = ST.period === "all", tail = all ? " · 7 дн." : "";
+    // «С начала»: изменение показывают последние 7 суток против прошлых 7 суток, число плитки остаётся за всё время.
+    var B = all ? { a: Math.max(R.a, R.b - 6), b: R.b, fb: R.fb, days: R.days, n: Math.min(7, R.b - R.a + 1) } : R, li = lastI(v, B.a, B.b);
+    if (li == null) return null;
+    var Rc = p.lag && li < B.b ? { a: B.a, b: li, fb: Math.min(B.fb, li), days: R.days, n: li - B.a + 1 } : B;
     var m = Rc.b - Rc.a + 1;
     if (m < 1 || Rc.a - m < 0) return null;
     var cur = tileVal(k, Rc), prev = tileVal(k, shiftR(Rc, m));
     if (cur == null) return null;
-    if (prev == null) return { t: "нет прошлого периода", c: "fl" };
+    if (prev == null) return { t: "нет прошлого периода" + tail, c: "fl" };
     var d = cur - prev, bad = !!BADUP[k], dir = d > 1e-9 ? 1 : d < -1e-9 ? -1 : 0, txt;
     if (p.u === "pct") txt = (d >= 0 ? "+" : "−") + NF1.format(Math.abs(d) * 100) + " п.п.";
     else if (p.agg === "last") txt = (d >= 0 ? "+" : "−") + NF1.format(Math.abs(d));
     else if (prev) txt = (d >= 0 ? "+" : "−") + PF.format(Math.abs(d / prev));
     else txt = d ? "+" + NF1.format(d) : "±0";
-    if (!dir) return { t: "± 0", c: "fl" };
-    return { t: (dir > 0 ? "▲ " : "▼ ") + txt, c: (dir > 0) !== bad ? "up" : "dn" };
+    if (!dir) return { t: "± 0" + tail, c: "fl" };
+    return { t: (dir > 0 ? "▲ " : "▼ ") + txt + tail, c: (dir > 0) !== bad ? "up" : "dn" };
   }
   var SVGNS = "http://www.w3.org/2000/svg";
   // Линия показателя по дням периода: видно ход, а не одно число. Пустые сутки разрывают линию.
@@ -935,6 +937,8 @@ var TARGETS = {
     svg.setAttribute("viewBox", "0 0 100 30"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "pm-sp"); svg.setAttribute("aria-hidden", "true");
     var vals = [], n = R.b - R.a + 1, i;
     for (i = R.a; i <= R.b; i++) vals.push(v[i] == null || !isFinite(v[i]) ? null : +v[i]);
+    var f0 = 0; while (f0 < vals.length && vals[f0] == null) f0++;
+    if (f0 > 0 && f0 < vals.length) { vals = vals.slice(f0); n = vals.length; }
     var real = vals.filter(function (x) { return x != null; });
     function path(cls, d) { var e = document.createElementNS(SVGNS, "path"); e.setAttribute("class", cls); e.setAttribute("d", d); svg.appendChild(e); }
     if (real.length < 2) { path("z", "M0 28 L100 28"); return svg; }
