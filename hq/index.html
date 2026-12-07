@@ -1174,17 +1174,17 @@ var TARGETS = {
       specs.push({ t: "Новые и активные люди", s: "Столбцы — новые люди за сутки, линия — активные люди.", ok: has(DS("new_people")) || has(DS("active_people")),
         o: function () { return cols([bar("Новые люди", DS("new_people"), 0), line("Активные люди", DS("active_people"), 1)]); } });
       specs.push({ t: "Установки и удаления", s: "Парные столбцы по дням: сколько установили и сколько удалили Tabi.", ok: has(DS("gp_installs")) || has(DS("gp_uninstalls")),
-        o: function () { return cols([bar("Установки", DS("gp_installs"), 2), bar("Удаления", DS("gp_uninstalls"), 5)]); } });
+        o: function () { return cols([bar("Установки", DS("gp_installs"), 2), bar("Удаления", DS("gp_uninstalls"), 1)]); } });
       specs.push({ t: "Удержание людей", s: "Какая доля новых людей вернулась через сутки (D1) и через неделю (D7).", ok: has(DS("d1")) || has(DS("d7")),
         o: function () { return base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axXd(trim([line("D1", DS("d1"), 3, true), line("D7", DS("d7"), 6, true)]).d), yAxis: axY(true), series: trim([line("D1", DS("d1"), 3, true), line("D7", DS("d7"), 6, true)]).l }); } });
       specs.push({ t: "Засчитанные места", s: "Особые места, засчитанные людям за сутки.", ok: has(DS("places")),
         o: function () { return cols([bar("Места", DS("places"), 4)]); } });
     } else if (c.id === "site") {
-      var fun = [["Посетители", "site_visitors"], ["Выбрали папку", "site_picks"], ["Проверки", "site_scans"], ["Сохранили итог", "site_saves"]].map(function (x) { return [x[0], sumA(arr(x[1]), R.a, R.b) || 0]; });
-      specs.push({ t: "Путь посетителя за период", s: "Сколько людей дошли до каждого шага страницы проверки снимков.", ok: fun.some(function (x) { return x[1] > 0; }),
+      var fun = [["Открытия страницы", "site_opens"], ["Выбор папки", "site_picks"], ["Проверки", "site_scans"], ["Сохранения итога", "site_saves"]].map(function (x) { return [x[0], sumA(arr(x[1]), R.a, R.b) || 0]; });
+      specs.push({ t: "Путь посетителя за период", s: "Сколько раз за период посетители дошли до каждого шага страницы проверки снимков.", ok: fun.some(function (x) { return x[1] > 0; }),
         o: function () { return hbar(fun.map(function (x) { return x[0]; }), fun.map(function (x) { return x[1]; }), 1); } });
-      specs.push({ t: "Посетители и заходы с телефона", s: "Столбцы по дням: все посетители и те, кто зашёл с телефона (проверка с телефона не запускается).", ok: has(DS("site_visitors")) || has(DS("site_phones")),
-        o: function () { return cols([bar("Посетители", DS("site_visitors"), 0), bar("С телефона", DS("site_phones"), 5)]); } });
+      specs.push({ t: "Открытия страницы и заходы с телефона", s: "Столбцы по дням: все открытия страницы и те, что с телефона (проверка с телефона не запускается).", ok: has(DS("site_opens")) || has(DS("site_phones")),
+        o: function () { return cols([bar("Открытия", DS("site_opens"), 0), bar("С телефона", DS("site_phones"), 3)]); } });
       specs.push({ t: "Проверки и сохранения", s: "Сколько проверок снимков запустили и сколько итогов сохранили за сутки.", ok: has(DS("site_scans")) || has(DS("site_saves")),
         o: function () { return cols([bar("Проверки", DS("site_scans"), 2), bar("Сохранения", DS("site_saves"), 4)]); } });
     } else {
