@@ -782,8 +782,15 @@ var TARGETS = {
   // Прирост общего счётчика за сутки: сколько новых просмотров набрали ролики за эти сутки.
   function vidGain(p) {
     return function () {
-      var t = arr("ytv:" + p + ":total"), out = blank();
-      for (var i = 1; i < t.length; i++) if (t[i] != null && t[i - 1] != null) out[i] = Math.max(0, t[i] - t[i - 1]);
+      var out = blank(), ix = IX();
+      if (!ST.mk) return out;
+      ST.mk.vids.forEach(function (v) {
+        var a = ST.mk.acc[v.account]; if (!a || !prodOk(a, p)) return;
+        var row = blank();
+        (v.d || []).forEach(function (x) { var i = ix[x[0]]; i != null && x[1] != null && (row[i] = +x[1]); });
+        row = mkFill(row);
+        for (var i = 1; i < row.length; i++) if (row[i] != null && row[i - 1] != null) out[i] = (out[i] || 0) + Math.max(0, row[i] - row[i - 1]);
+      });
       return out;
     };
   }
@@ -1139,7 +1146,7 @@ var TARGETS = {
     var fmt = function (v) { return Math.abs(v) >= 10000 ? CF.format(v) : NF1.format(v); };
     var DS = function (k) { return arr(k).slice(R.a, R.b + 1).map(function (v) { return v == null ? null : +v; }); };
     var has = function (v) { return v.some(function (x) { return x != null && x !== 0; }); };
-    var axX = { type: "category", data: D, axisLine: { lineStyle: { color: lineC } }, axisTick: { show: false }, axisLabel: Object.assign({ hideOverlap: true, formatter: function (v) { return dShort(v); } }, lab) };
+    var axXd = function (dd) { return { type: "category", data: dd, axisLine: { lineStyle: { color: lineC } }, axisTick: { show: false }, axisLabel: Object.assign({ hideOverlap: true, formatter: function (v) { return dShort(v); } }, lab) }; };
     var axY = function (pct) { return { type: "value", splitNumber: 3, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: lineC } },
       axisLabel: Object.assign({ formatter: pct ? function (v) { return Math.round(v * 100) + " %"; } : fmt }, lab) }; };
     var tip = { trigger: "axis", confine: true, backgroundColor: panel, borderColor: lineC, borderWidth: 1, padding: [7, 9], textStyle: { color: ink, fontFamily: font, fontSize: 12 },
@@ -1149,10 +1156,17 @@ var TARGETS = {
     var line = function (name, data, i, area, y) { return { type: "line", name: name, data: data, yAxisIndex: y || 0, showSymbol: D.length <= 14, symbolSize: 5, connectNulls: false,
       lineStyle: { width: 2, color: col(i) }, itemStyle: { color: col(i) }, areaStyle: area ? { color: col(i), opacity: .14 } : undefined }; };
     var legend = { top: 0, right: 0, icon: "roundRect", itemWidth: 10, itemHeight: 8, textStyle: Object.assign({}, lab), data: null };
-    var cols = function (list) { var o = base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axX, yAxis: axY(false), series: list }); return o; };
+    // Пустые дни слева (до начала наблюдений) отрезаются: график начинается за день до первого числа.
+    var trim = function (list) {
+      var t0 = D.length;
+      list.forEach(function (sr) { for (var i = 0; i < sr.data.length; i++) if (sr.data[i] != null && sr.data[i] !== 0) { t0 = Math.min(t0, i); break; } });
+      t0 = Math.max(0, t0 - 1);
+      return { d: D.slice(t0), l: list.map(function (sr) { return Object.assign({}, sr, { data: sr.data.slice(t0) }); }) };
+    };
+    var cols = function (list) { var t = trim(list); return base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axXd(t.d), yAxis: axY(false), series: t.l }); };
     var hbar = function (names, vals, i) {
-      return base({ grid: { left: 118, right: 28, top: 8, bottom: 8 }, tooltip: Object.assign({}, tip, { trigger: "item" }),
-        xAxis: { type: "value", show: false }, yAxis: { type: "category", inverse: true, data: names, axisLine: { show: false }, axisTick: { show: false }, axisLabel: Object.assign({ width: 108, overflow: "truncate" }, lab) },
+      return base({ grid: { left: 150, right: 34, top: 8, bottom: 8 }, tooltip: Object.assign({}, tip, { trigger: "item" }),
+        xAxis: { type: "value", show: false }, yAxis: { type: "category", inverse: true, data: names, axisLine: { show: false }, axisTick: { show: false }, axisLabel: Object.assign({ width: 142, overflow: "truncate" }, lab) },
         series: [{ type: "bar", data: vals.map(function (v, j) { return { value: v, itemStyle: { color: col(i + (j % 3 === 0 ? 0 : 0)), borderRadius: [0, 3, 3, 0] } }; }), barMaxWidth: 16, label: { show: true, position: "right", color: sub, fontFamily: font, fontSize: 11, formatter: function (x) { return fmt(x.value); } } }] });
     };
     var specs = [], p = c.id === "clay" ? "claylings" : c.id === "mkt" ? "all" : "";
@@ -1162,7 +1176,7 @@ var TARGETS = {
       specs.push({ t: "Установки и удаления", s: "Парные столбцы по дням: сколько установили и сколько удалили Tabi.", ok: has(DS("gp_installs")) || has(DS("gp_uninstalls")),
         o: function () { return cols([bar("Установки", DS("gp_installs"), 2), bar("Удаления", DS("gp_uninstalls"), 5)]); } });
       specs.push({ t: "Удержание людей", s: "Какая доля новых людей вернулась через сутки (D1) и через неделю (D7).", ok: has(DS("d1")) || has(DS("d7")),
-        o: function () { return base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axX, yAxis: axY(true), series: [line("D1", DS("d1"), 3, true), line("D7", DS("d7"), 6, true)] }); } });
+        o: function () { return base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axXd(trim([line("D1", DS("d1"), 3, true), line("D7", DS("d7"), 6, true)]).d), yAxis: axY(true), series: trim([line("D1", DS("d1"), 3, true), line("D7", DS("d7"), 6, true)]).l }); } });
       specs.push({ t: "Засчитанные места", s: "Особые места, засчитанные людям за сутки.", ok: has(DS("places")),
         o: function () { return cols([bar("Места", DS("places"), 4)]); } });
     } else if (c.id === "site") {
@@ -1582,7 +1596,8 @@ var TARGETS = {
     add("YouTube Analytics: суточные числа каналов", mk.ytaLast || null, 3, 5, "Google отдаёт суточные числа каналов с задержкой 2–3 суток; программа на компьютере забирает их каждый час.");
     add("YouTube, Telegram, Discord: подписчики и участники", mk.autoLast || null, 0, 1, "Программа на компьютере снимает числа каждый час.");
     add("Журнал наших действий", mk.actLast || null, 1, 2, "Сессия маркетинга записывает каждое действие в момент выполнения; программа на компьютере забирает журнал каждый час.");
-    add("Ручные замеры: Google Ads, Instagram без ключа", mk.manualLast || null, 1, 3, "Маркетинг замеряет эти числа вручную раз в сутки: у Google Ads нет открытого бесплатного интерфейса для штаба, а у части профилей Instagram ещё нет выданного ключа.");
+    // Все профили Instagram, Threads и TikTok снимаются программой сами; вручную остаётся только Google Ads, а его кампания остановлена 30.11.2026.
+    rows.push(["Google Ads: кампания остановлена", mk.manualLast || null, ["good", "остановлена, итог внесён"], "Кампания поставлена на паузу 30.11.2026 по вашему слову; итог за 23–29.11 внесён в штаб, новые числа не появляются, пока кампания не включена."]);
     add("Размер базы", lastDay("db_mb"), 1, 2, "Ночное задание базы записывает размер раз в сутки.");
     return rows;
   }
