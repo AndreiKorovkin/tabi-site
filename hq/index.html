@@ -74,8 +74,8 @@ td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
 .pgs{display:grid;gap:14px;margin-top:6px}
 .pg{display:grid;gap:8px}
 .pg-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
-.pms{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
-.pm{appearance:none;--k:var(--line);text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 11px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-width:0;height:96px;transition:border-color .15s,box-shadow .15s}
+.pms{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:8px}
+.pm{appearance:none;--k:var(--line);text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 11px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0;min-height:168px;transition:border-color .15s,box-shadow .15s}
 .pm:hover{border-color:var(--sub)}
 .pm[aria-pressed=true]{border-color:color-mix(in srgb,var(--k) 75%,transparent);box-shadow:inset 0 3px 0 var(--k)}
 .pm-n{font-size:12.5px;font-weight:600;color:var(--sub);line-height:1.3;height:2.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -84,6 +84,17 @@ td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
 .pm[aria-pressed=true] .pm-n i{background:var(--k)}
 .pm-v{font-size:21px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .pm-s{font-size:12px;line-height:1.3;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.pm-r{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;min-width:0}
+.pm-d{flex:none;font-size:12px;font-weight:700;line-height:1.35;border-radius:999px;padding:1px 8px;color:var(--sub);background:color-mix(in srgb,var(--sub) 14%,transparent);white-space:nowrap}
+.pm-d.up{color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.pm-d.dn{color:var(--crit);background:color-mix(in srgb,var(--crit) 16%,transparent)}
+.pm-sp{display:block;width:100%;height:30px;overflow:visible}
+.pm-sp path{fill:none;stroke:var(--sub);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pm-sp path.f{fill:var(--sub);stroke:none;opacity:.14}
+.pm-sp path.z{stroke-dasharray:3 4;opacity:.5}
+.pm[aria-pressed=true] .pm-sp path{stroke:var(--k)}.pm[aria-pressed=true] .pm-sp path.f{fill:var(--k)}
+.pm-t{font-size:11.5px;line-height:1.32;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pm-s.lag{color:var(--warn);font-weight:600}.pm-s.bad{color:var(--crit);font-weight:600}
 .tt{font:13px/1.45 Onest,system-ui,sans-serif;color:var(--ink);min-width:170px}
 .tt-d{color:var(--sub);margin-bottom:4px}
 .tt-r{display:flex;align-items:center;gap:8px}
@@ -886,27 +897,67 @@ var TARGETS = {
     var i = lastI(v, R.a, R.b);
     return i == null ? null : v[i];
   }
-  // Строка под числом: последние сутки данных у источников с задержкой и сравнение с прошлым таким же периодом.
+  // Строка под числом: у источников с задержкой — по какое число есть данные; иначе — за какой срок число.
   function tileSub(k, R) {
-    var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b), out = [];
-    if (li == null) return "нет данных за период";
-    // Строка короткая, чтобы помещаться в плитку: у накопительного числа с задержкой источника — «+216 · данные по 30 нояб.».
-    var lagging = p.lag && li < R.b, lagT = lagging ? "данные по " + dShort(R.days[li]) : null;
-    if (p.agg === "last") {
-      var base = null;
-      for (var i = R.a - 1; i >= 0; i--) if (v[i] != null) { base = v[i]; break; }
-      if (base == null) for (var j = R.a; j <= li; j++) if (v[j] != null) { base = v[j]; break; }
-      var d = base == null ? 0 : v[li] - base, ds = d ? (d > 0 ? "+" : "−") + num1(Math.abs(d)) : "";
-      return lagT ? (ds || "±0") + " · " + lagT : ds ? ds + " за период" : "без изменений за период";
-    }
-    lagT && out.push(lagT);
-    if (p.agg === "avg") out.push("в среднем в сутки");
-    else if (p.agg === "sum" && PER[ST.period].n && !lagging) {
-      var n = R.b - R.a + 1, pa = R.a - n, prev = pa >= 0 ? sumA(v, pa, R.a - 1) : null, cur = sumA(v, R.a, R.b) || 0;
-      prev != null && out.push(prev ? (cur >= prev ? "+" : "−") + PF.format(Math.abs(cur / prev - 1)) + " к прошлым " + PER[ST.period].dat : "в прошлые " + PER[ST.period].t + " — 0");
-    } else if (!lagging) out.push(ST.period === "all" ? "с начала" : "за " + PER[ST.period].t);
-    return out.join(" · ");
+    var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b);
+    if (li == null) return { t: "нет данных за период", c: "" };
+    if (p.lag && li < R.b) return { t: "данные по " + dShort(R.days[li]) + " — источник отдаёт с задержкой", c: "lag" };
+    if (p.agg === "last") return { t: "на конец периода", c: "" };
+    if (p.agg === "avg") return { t: "в среднем в сутки", c: "" };
+    return { t: ST.period === "all" ? "за всё время" : "за " + PER[ST.period].t, c: "" };
   }
+  // Показатели, у которых рост — плохо: рост красный, падение зелёное.
+  var BADUP = { gp_uninstalls: 1, errors: 1, map_key_refusals: 1 };
+  function shiftR(R, n) { return { a: R.a - n, b: R.b - n, fb: R.fb - n, days: R.days, n: R.n }; }
+  // Сравнение с прошлым таким же по длине периодом: подпись ▲ или ▼ и цвет (up — зелёный, dn — красный, fl — серый).
+  // У источников с задержкой сравниваются равные отрезки, оканчивающиеся последним днём с данными.
+  function tileDelta(k, R) {
+    var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b);
+    if (ST.period === "all" || li == null) return null;
+    var Rc = p.lag && li < R.b ? { a: R.a, b: li, fb: Math.min(R.fb, li), days: R.days, n: li - R.a + 1 } : R;
+    var m = Rc.b - Rc.a + 1;
+    if (m < 1 || Rc.a - m < 0) return null;
+    var cur = tileVal(k, Rc), prev = tileVal(k, shiftR(Rc, m));
+    if (cur == null) return null;
+    if (prev == null) return { t: "нет прошлого периода", c: "fl" };
+    var d = cur - prev, bad = !!BADUP[k], dir = d > 1e-9 ? 1 : d < -1e-9 ? -1 : 0, txt;
+    if (p.u === "pct") txt = (d >= 0 ? "+" : "−") + NF1.format(Math.abs(d) * 100) + " п.п.";
+    else if (p.agg === "last") txt = (d >= 0 ? "+" : "−") + NF1.format(Math.abs(d));
+    else if (prev) txt = (d >= 0 ? "+" : "−") + PF.format(Math.abs(d / prev));
+    else txt = d ? "+" + NF1.format(d) : "±0";
+    if (!dir) return { t: "± 0", c: "fl" };
+    return { t: (dir > 0 ? "▲ " : "▼ ") + txt, c: (dir > 0) !== bad ? "up" : "dn" };
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  // Линия показателя по дням периода: видно ход, а не одно число. Пустые сутки разрывают линию.
+  function spark(v, R) {
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 30"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "pm-sp"); svg.setAttribute("aria-hidden", "true");
+    var vals = [], n = R.b - R.a + 1, i;
+    for (i = R.a; i <= R.b; i++) vals.push(v[i] == null || !isFinite(v[i]) ? null : +v[i]);
+    var real = vals.filter(function (x) { return x != null; });
+    function path(cls, d) { var e = document.createElementNS(SVGNS, "path"); e.setAttribute("class", cls); e.setAttribute("d", d); svg.appendChild(e); }
+    if (real.length < 2) { path("z", "M0 28 L100 28"); return svg; }
+    var lo = Math.min.apply(null, real), hi = Math.max.apply(null, real);
+    if (hi === lo) { lo = Math.min(0, lo); hi = hi === lo ? lo + 1 : hi; }
+    var X = function (j) { return n > 1 ? j * 100 / (n - 1) : 50; }, Y = function (x) { return 27 - (x - lo) / (hi - lo) * 24; };
+    var d = "", area = "", seg = [];
+    function flush() {
+      if (!seg.length) return;
+      if (seg.length === 1) { d += "M" + (X(seg[0][0]) - 0.4).toFixed(2) + " " + Y(seg[0][1]).toFixed(2) + " L" + (X(seg[0][0]) + 0.4).toFixed(2) + " " + Y(seg[0][1]).toFixed(2) + " "; }
+      else {
+        d += "M" + seg.map(function (q) { return X(q[0]).toFixed(2) + " " + Y(q[1]).toFixed(2); }).join(" L") + " ";
+        area += "M" + X(seg[0][0]).toFixed(2) + " 30 L" + seg.map(function (q) { return X(q[0]).toFixed(2) + " " + Y(q[1]).toFixed(2); }).join(" L") + " L" + X(seg[seg.length - 1][0]).toFixed(2) + " 30 Z ";
+      }
+      seg = [];
+    }
+    vals.forEach(function (x, j) { x == null ? flush() : seg.push([j, x]); });
+    flush();
+    area && path("f", area); d && path("", d);
+    return svg;
+  }
+  // Короткое пояснение к плитке: первое предложение подсказки (полная подсказка — по наведению).
+  function shortHint(t) { t = String(t || ""); var j = t.search(/\.\s/); t = (j > 0 ? t.slice(0, j) : t).replace(/\.$/, ""); return t.length > 150 ? t.slice(0, 147) + "…" : t; }
 
   // ===== Обзор: разделы, шкала, показатели =====
   function overviewDraw() {
@@ -931,7 +982,10 @@ var TARGETS = {
     var c = curCtx(), R = range(), on = curOn();
     put("params", c.g.map(function (g) {
       return h("div", "pg", [h("div", "pg-h", g[0]), h("div", "pms", g[1].filter(function (k) { return PARAM[k]; }).map(function (k) {
-        var p = PARAM[k], b = h("button", "pm", [h("span", "pm-n", [h("i"), p.n]), h("span", "pm-v", fmtP(k, tileVal(k, R))), h("span", "pm-s", tileSub(k, R))]);
+        var p = PARAM[k], dl = tileDelta(k, R), sb = tileSub(k, R), v = arr(k), staleW = false;
+        if (/^work:|^got:/.test(k) && ST.mk && ST.mk.actLast && dayDiff(ST.mk.actLast, R.days[R.b]) > 1) { staleW = true; sb = { t: "журнал не пополнялся с " + dShort(ST.mk.actLast), c: "bad" }; }
+        var b = h("button", "pm", [h("span", "pm-n", [h("i"), p.n]), h("span", "pm-r", [h("span", "pm-v", fmtP(k, tileVal(k, R))), dl ? h("span", "pm-d " + dl.c, dl.t) : null]),
+          spark(v, R), h("span", "pm-t", shortHint(p.hint)), h("span", "pm-s " + sb.c, sb.t)]);
         b.type = "button"; b.setAttribute("data-k", k); b.setAttribute("data-tip", p.hint);
         b.onclick = function () { toggle(k); };
         return b;
