@@ -753,6 +753,29 @@ var TARGETS = {
       return out;
     };
   }
+  // Общий счётчик просмотров всех открытых роликов продукта на конец суток (снимок раз в час, без задержки Analytics):
+  // у каждого ролика последнее число держится до следующего снимка, числа роликов складываются.
+  function vidTotal(p) {
+    return function () {
+      var out = blank(), ix = IX();
+      if (!ST.mk) return out;
+      ST.mk.vids.forEach(function (v) {
+        var a = ST.mk.acc[v.account]; if (!a || !prodOk(a, p)) return;
+        var row = blank();
+        (v.d || []).forEach(function (x) { var i = ix[x[0]]; i != null && x[1] != null && (row[i] = +x[1]); });
+        mkFill(row).forEach(function (x, i) { x != null && (out[i] = (out[i] || 0) + x); });
+      });
+      return out;
+    };
+  }
+  // Прирост общего счётчика за сутки: сколько новых просмотров набрали ролики за эти сутки.
+  function vidGain(p) {
+    return function () {
+      var t = arr("ytv:" + p + ":total"), out = blank();
+      for (var i = 1; i < t.length; i++) if (t[i] != null && t[i - 1] != null) out[i] = Math.max(0, t[i] - t[i - 1]);
+      return out;
+    };
+  }
   // Ролики, выложенные за сутки (открытые ролики каналов YouTube по дню выхода).
   function vidsRow(p) {
     return function () {
@@ -823,6 +846,8 @@ var TARGETS = {
   // Маркетинг: продукт tabi, claylings или all (оба).
   ["all", "tabi", "claylings"].forEach(function (p) {
     var of = p === "all" ? "всех каналов YouTube Tabi и Claylings" : "каналов YouTube " + MK_PROD[p];
+    P("ytv:" + p + ":total", "Просмотры роликов, всего", "n", "last", "Сколько раз всего посмотрели открытые ролики " + of + " по общему счётчику YouTube на конец суток; снимок каждый час, без задержки отчёта Analytics.", vidTotal(p));
+    P("ytv:" + p + ":gain", "Новые просмотры за сутки", "n", "sum", "Сколько новых просмотров набрали открытые ролики " + of + " за сутки: прирост общего счётчика YouTube; снимок каждый час, без задержки отчёта Analytics.", vidGain(p));
     P("yt:" + p + ":views", "Просмотры роликов", "n", "sum", "Просмотры роликов " + of + " за сутки, включая удалённые и скрытые ролики." + YTA_LAG, ytDay(p, "day_views"), 1);
     P("yt:" + p + ":likes", "Отметки «нравится»", "n", "sum", "Отметки «нравится» роликов " + of + " за сутки." + YTA_LAG, ytDay(p, "day_likes"), 1);
     P("yt:" + p + ":comments", "Комментарии", "n", "sum", "Комментарии к роликам " + of + " за сутки." + YTA_LAG, ytDay(p, "day_comments"), 1);
@@ -851,15 +876,15 @@ var TARGETS = {
       ["Люди в приложении", ["fn_first_open", "new_people", "active_people", "minutes_per_person", "d1", "d7", "places"]],
       ["Деньги", ["buys", "plus_active", "ads"]],
       ["Надёжность", ["errors", "map_key_refusals"]],
-      ["Маркетинг Tabi", ["yt:tabi:views", "yt:tabi:subs", "aud:tabi", "work:tabi"]]] },
-    { id: "clay", t: "Игра Claylings", def: ["yt:claylings:views", "aud:claylings", "work:claylings"], g: [
-      ["Ролики YouTube", ["yt:claylings:views", "yt:claylings:likes", "yt:claylings:comments", "yt:claylings:shares", "yt:claylings:minutes", "yt:claylings:avg", "vids:claylings"]],
+      ["Маркетинг Tabi", ["ytv:tabi:gain", "ytv:tabi:total", "yt:tabi:views", "yt:tabi:subs", "aud:tabi", "work:tabi"]]] },
+    { id: "clay", t: "Игра Claylings", def: ["ytv:claylings:gain", "aud:claylings", "work:claylings"], g: [
+      ["Ролики YouTube", ["ytv:claylings:gain", "ytv:claylings:total", "yt:claylings:views", "yt:claylings:likes", "yt:claylings:comments", "yt:claylings:shares", "yt:claylings:minutes", "yt:claylings:avg", "vids:claylings"]],
       ["Сообщество", ["yt:claylings:subs", "aud:claylings", "acc:claylings-discord", "acc:claylings-telegram-ru"]],
       ["Наша работа", ["work:claylings", "got:claylings"]]] },
     { id: "site", t: "Сайт Tabi", def: ["site_visitors", "site_scans", "site_saves"], g: [
       ["Страница «Медиафайлы с компьютера»", ["site_visitors", "site_opens", "site_phones", "site_picks", "site_scans", "site_saves", "site_save_rate"]]] },
-    { id: "mkt", t: "Маркетинг в целом", def: ["yt:all:views", "aud:all", "work:all"], g: [
-      ["Ролики YouTube", ["yt:all:views", "yt:all:likes", "yt:all:comments", "yt:all:shares", "yt:all:minutes", "yt:all:avg", "vids:all"]],
+    { id: "mkt", t: "Маркетинг в целом", def: ["ytv:all:gain", "aud:all", "work:all"], g: [
+      ["Ролики YouTube", ["ytv:all:gain", "ytv:all:total", "yt:all:views", "yt:all:likes", "yt:all:comments", "yt:all:shares", "yt:all:minutes", "yt:all:avg", "vids:all"]],
       ["Аудитория", ["yt:all:subs", "aud:all", "aud:tabi", "aud:claylings"]],
       ["Наша работа", ["work:all", "got:all", "work:tabi", "work:claylings"]]] }
   ];
@@ -871,6 +896,7 @@ var TARGETS = {
     SEL.on[c.id] = SEL.on[c.id].filter(function (k) { return PARAM[k]; });
     SEL.slot[c.id] && typeof SEL.slot[c.id] === "object" || (SEL.slot[c.id] = {});
   });
+  if (!SEL.mig1) { SEL.mig1 = 1; [["clay", "ytv:claylings:gain"], ["mkt", "ytv:all:gain"]].forEach(function (m) { SEL.on[m[0]] && SEL.on[m[0]].indexOf(m[1]) < 0 && SEL.on[m[0]].unshift(m[1]); }); ls.set("tabiHqSel", JSON.stringify(SEL)); }
   CTXS.some(function (c) { return c.id === SEL.ctx; }) || (SEL.ctx = "app");
   SEL.scale === "own" || (SEL.scale = "common");
   var curCtx = function () { return CTXS.filter(function (c) { return c.id === SEL.ctx; })[0]; };
