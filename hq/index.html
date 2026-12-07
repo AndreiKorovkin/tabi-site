@@ -71,6 +71,13 @@ td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
 .ov{display:grid;gap:6px}
 .ov-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 #chart{width:100%;height:380px}
+.gal-p h2{margin:0 0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.gc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px;min-width:0}
+.gc h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.gc p{margin:2px 0 6px;color:var(--sub);font-size:12px;line-height:1.35}
+.gc-c,.gc-e{height:210px}
+.gc-e{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;text-align:center}
 .pgs{display:grid;gap:14px;margin-top:6px}
 .pg{display:grid;gap:8px}
 .pg-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
@@ -218,6 +225,10 @@ dialog.win .pc-b{display:grid;gap:16px}
         <div id="chart" role="img" aria-label="График выбранных показателей по дням"></div>
         <p class="line bad" id="chartErr" hidden></p>
         <div class="pgs" id="params" aria-label="Показатели раздела"></div>
+      </div>
+      <div class="panel gal-p">
+        <h2>Разные графики раздела</h2>
+        <div class="gal" id="gal" aria-label="Разные графики раздела"></div>
       </div>
     </section>
 
@@ -848,7 +859,7 @@ var TARGETS = {
     var of = p === "all" ? "всех каналов YouTube Tabi и Claylings" : "каналов YouTube " + MK_PROD[p];
     P("ytv:" + p + ":total", "Просмотры роликов, всего", "n", "last", "Сколько раз всего посмотрели открытые ролики " + of + " по общему счётчику YouTube на конец суток; снимок каждый час, без задержки отчёта Analytics.", vidTotal(p));
     P("ytv:" + p + ":gain", "Новые просмотры за сутки", "n", "sum", "Сколько новых просмотров набрали открытые ролики " + of + " за сутки: прирост общего счётчика YouTube; снимок каждый час, без задержки отчёта Analytics.", vidGain(p));
-    P("yt:" + p + ":views", "Просмотры роликов", "n", "sum", "Просмотры роликов " + of + " за сутки, включая удалённые и скрытые ролики." + YTA_LAG, ytDay(p, "day_views"), 1);
+    P("yt:" + p + ":views", "Просмотры (отчёт Analytics)", "n", "sum", "Просмотры роликов " + of + " за сутки, включая удалённые и скрытые ролики." + YTA_LAG, ytDay(p, "day_views"), 1);
     P("yt:" + p + ":likes", "Отметки «нравится»", "n", "sum", "Отметки «нравится» роликов " + of + " за сутки." + YTA_LAG, ytDay(p, "day_likes"), 1);
     P("yt:" + p + ":comments", "Комментарии", "n", "sum", "Комментарии к роликам " + of + " за сутки." + YTA_LAG, ytDay(p, "day_comments"), 1);
     P("yt:" + p + ":shares", "«Поделиться»", "n", "sum", "Сколько раз зрители поделились роликами " + of + " за сутки." + YTA_LAG, ytDay(p, "day_shares"), 1);
@@ -1058,7 +1069,7 @@ var TARGETS = {
   }
   function chartDraw() {
     if (!ST.ser || TAB !== "overview") return;
-    ecLoad().then(function (ec) { $("chartErr").hidden = true; $("chart").hidden = false; drawWith(ec); }, function () {
+    ecLoad().then(function (ec) { $("chartErr").hidden = true; $("chart").hidden = false; drawWith(ec); galDraw(ec); }, function () {
       $("chartErr").hidden = false;
       $("chartErr").textContent = "Библиотека графиков не загрузилась. Обновите страницу, когда связь восстановится; значения показателей видны на плитках.";
     });
@@ -1112,6 +1123,103 @@ var TARGETS = {
           }).join("") + "</div>";
         } } : { show: false }
     }, { notMerge: true });
+  }
+  // ===== Разные графики раздела: столбцы, стопки, полосы, кольцо, воронка =====
+  // Главный график показывает выбранные показатели линиями; здесь каждый вопрос раздела отвечает своя форма графика.
+  var GL = {}, ROG = window.ResizeObserver ? new ResizeObserver(function (es) {
+    es.forEach(function (e) { var c = GL[e.target.getAttribute("data-k")]; c && !c.isDisposed() && c.resize(); });
+  }) : null;
+  function galDraw(ec) {
+    var host = $("gal"), c = curCtx(), R = range();
+    if (!host) return;
+    Object.keys(GL).forEach(function (k) { GL[k] && !GL[k].isDisposed() && GL[k].dispose(); ROG && ROG.disconnect(); });
+    GL = {}; host.textContent = "";
+    var D = R.days.slice(R.a, R.b + 1), ink = cssv("--ink"), sub = cssv("--sub"), lineC = cssv("--line"), panel = cssv("--panel"), font = "Onest, system-ui, sans-serif";
+    var lab = { color: sub, fontFamily: font, fontSize: 11 }, col = function (i) { return cssv("--c" + (i % 12 + 1)); };
+    var fmt = function (v) { return Math.abs(v) >= 10000 ? CF.format(v) : NF1.format(v); };
+    var DS = function (k) { return arr(k).slice(R.a, R.b + 1).map(function (v) { return v == null ? null : +v; }); };
+    var has = function (v) { return v.some(function (x) { return x != null && x !== 0; }); };
+    var axX = { type: "category", data: D, axisLine: { lineStyle: { color: lineC } }, axisTick: { show: false }, axisLabel: Object.assign({ hideOverlap: true, formatter: function (v) { return dShort(v); } }, lab) };
+    var axY = function (pct) { return { type: "value", splitNumber: 3, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: lineC } },
+      axisLabel: Object.assign({ formatter: pct ? function (v) { return Math.round(v * 100) + " %"; } : fmt }, lab) }; };
+    var tip = { trigger: "axis", confine: true, backgroundColor: panel, borderColor: lineC, borderWidth: 1, padding: [7, 9], textStyle: { color: ink, fontFamily: font, fontSize: 12 },
+      extraCssText: "border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.25)" };
+    var base = function (o) { return Object.assign({ animation: !REDUCE, textStyle: { fontFamily: font, color: ink }, grid: { left: 42, right: 12, top: 18, bottom: 24 }, tooltip: tip }, o); };
+    var bar = function (name, data, i, stack) { return { type: "bar", name: name, data: data, stack: stack, barMaxWidth: 20, itemStyle: { color: col(i), borderRadius: stack ? 0 : [3, 3, 0, 0] } }; };
+    var line = function (name, data, i, area, y) { return { type: "line", name: name, data: data, yAxisIndex: y || 0, showSymbol: D.length <= 14, symbolSize: 5, connectNulls: false,
+      lineStyle: { width: 2, color: col(i) }, itemStyle: { color: col(i) }, areaStyle: area ? { color: col(i), opacity: .14 } : undefined }; };
+    var legend = { top: 0, right: 0, icon: "roundRect", itemWidth: 10, itemHeight: 8, textStyle: Object.assign({}, lab), data: null };
+    var cols = function (list) { var o = base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axX, yAxis: axY(false), series: list }); return o; };
+    var hbar = function (names, vals, i) {
+      return base({ grid: { left: 118, right: 28, top: 8, bottom: 8 }, tooltip: Object.assign({}, tip, { trigger: "item" }),
+        xAxis: { type: "value", show: false }, yAxis: { type: "category", inverse: true, data: names, axisLine: { show: false }, axisTick: { show: false }, axisLabel: Object.assign({ width: 108, overflow: "truncate" }, lab) },
+        series: [{ type: "bar", data: vals.map(function (v, j) { return { value: v, itemStyle: { color: col(i + (j % 3 === 0 ? 0 : 0)), borderRadius: [0, 3, 3, 0] } }; }), barMaxWidth: 16, label: { show: true, position: "right", color: sub, fontFamily: font, fontSize: 11, formatter: function (x) { return fmt(x.value); } } }] });
+    };
+    var specs = [], p = c.id === "clay" ? "claylings" : c.id === "mkt" ? "all" : "";
+    if (c.id === "app") {
+      specs.push({ t: "Новые и активные люди", s: "Столбцы — новые люди за сутки, линия — активные люди.", ok: has(DS("new_people")) || has(DS("active_people")),
+        o: function () { return cols([bar("Новые люди", DS("new_people"), 0), line("Активные люди", DS("active_people"), 1)]); } });
+      specs.push({ t: "Установки и удаления", s: "Парные столбцы по дням: сколько установили и сколько удалили Tabi.", ok: has(DS("gp_installs")) || has(DS("gp_uninstalls")),
+        o: function () { return cols([bar("Установки", DS("gp_installs"), 2), bar("Удаления", DS("gp_uninstalls"), 5)]); } });
+      specs.push({ t: "Удержание людей", s: "Какая доля новых людей вернулась через сутки (D1) и через неделю (D7).", ok: has(DS("d1")) || has(DS("d7")),
+        o: function () { return base({ grid: { left: 42, right: 12, top: 30, bottom: 24 }, legend: Object.assign({}, legend), xAxis: axX, yAxis: axY(true), series: [line("D1", DS("d1"), 3, true), line("D7", DS("d7"), 6, true)] }); } });
+      specs.push({ t: "Засчитанные места", s: "Особые места, засчитанные людям за сутки.", ok: has(DS("places")),
+        o: function () { return cols([bar("Места", DS("places"), 4)]); } });
+    } else if (c.id === "site") {
+      var fun = [["Посетители", "site_visitors"], ["Выбрали папку", "site_picks"], ["Проверки", "site_scans"], ["Сохранили итог", "site_saves"]].map(function (x) { return [x[0], sumA(arr(x[1]), R.a, R.b) || 0]; });
+      specs.push({ t: "Путь посетителя за период", s: "Сколько людей дошли до каждого шага страницы проверки снимков.", ok: fun.some(function (x) { return x[1] > 0; }),
+        o: function () { return hbar(fun.map(function (x) { return x[0]; }), fun.map(function (x) { return x[1]; }), 1); } });
+      specs.push({ t: "Посетители и заходы с телефона", s: "Столбцы по дням: все посетители и те, кто зашёл с телефона (проверка с телефона не запускается).", ok: has(DS("site_visitors")) || has(DS("site_phones")),
+        o: function () { return cols([bar("Посетители", DS("site_visitors"), 0), bar("С телефона", DS("site_phones"), 5)]); } });
+      specs.push({ t: "Проверки и сохранения", s: "Сколько проверок снимков запустили и сколько итогов сохранили за сутки.", ok: has(DS("site_scans")) || has(DS("site_saves")),
+        o: function () { return cols([bar("Проверки", DS("site_scans"), 2), bar("Сохранения", DS("site_saves"), 4)]); } });
+    } else {
+      var mk = ST.mk, from = R.days[R.a], to = R.days[R.b], kindMap = {};
+      MK_KIND.forEach(function (k) { k[2].forEach(function (x) { kindMap[x] = k[0]; }); });
+      specs.push({ t: "Новые просмотры по дням", s: "Столбец — сколько новых просмотров набрали открытые ролики за сутки (общий счётчик YouTube, без задержки).", ok: has(DS("ytv:" + p + ":gain")),
+        o: function () { return cols([bar("Новые просмотры", DS("ytv:" + p + ":gain"), 0)]); } });
+      var nets = {}, ix = {};
+      D.forEach(function (d, i) { ix[d] = i; });
+      mk && mk.acts.forEach(function (a) {
+        var pr = a[1] === "claylings" ? "claylings" : "tabi", k = kindMap[a[4]];
+        if ((p !== "all" && pr !== p) || ix[a[0]] == null || ["pub", "com", "rep", "dm"].indexOf(k) < 0) return;
+        var arr0 = nets[a[2]] = nets[a[2]] || D.map(function () { return 0; });
+        arr0[ix[a[0]]] += +a[5] || 0;
+      });
+      var netKeys = Object.keys(nets);
+      specs.push({ t: "Наши действия по дням и сетям", s: "Публикации, комментарии, ответы и личные сообщения; цвет столбца — сеть.", ok: netKeys.some(function (k) { return has(nets[k]); }),
+        o: function () { return cols(netKeys.map(function (k, i) { return bar(MK_NET[k] || k, nets[k], i, "w"); })); } });
+      var vids = mk ? mk.vids.filter(function (v) { var a = mk.acc[v.account]; return a && prodOk(a, p); }).map(function (v) {
+        var d = (v.d || []).filter(function (x) { return x[1] != null; }), L = d[d.length - 1];
+        return [mkTitle(v), L ? +L[1] : 0];
+      }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 8) : [];
+      specs.push({ t: "Просмотры по роликам", s: "Восемь самых просматриваемых роликов по последнему снимку счётчика.", ok: vids.some(function (x) { return x[1] > 0; }),
+        o: function () { return hbar(vids.map(function (x) { return x[0]; }), vids.map(function (x) { return x[1]; }), 0); } });
+      var aud = [];
+      mk && ST.mkt && (ST.mkt.accounts || []).forEach(function (a) {
+        if (!prodOk(a, p)) return;
+        var M = mk.met[a.id] || {}, f = accAt(M.followers || M.members, from, to);
+        f && f.n > 0 && aud.push({ name: mkName(a), value: +f.n });
+      });
+      specs.push({ t: "Аудитория по площадкам", s: "Подписчики и участники каждой площадки на конец периода; в центре — сумма.", ok: aud.length > 0,
+        o: function () {
+          var tot = aud.reduce(function (t, x) { return t + x.value; }, 0);
+          return base({ tooltip: { trigger: "item", confine: true, backgroundColor: panel, borderColor: lineC, borderWidth: 1, padding: [7, 9], textStyle: { color: ink, fontFamily: font, fontSize: 12 } },
+            legend: { orient: "vertical", right: 0, top: "middle", icon: "circle", itemWidth: 8, itemHeight: 8, textStyle: Object.assign({}, lab), formatter: function (n) { return n.length > 24 ? n.slice(0, 23) + "…" : n; } },
+            graphic: [{ type: "text", left: "21%", top: "42%", style: { text: fmt(tot), fill: ink, font: "700 20px " + font, textAlign: "center" } }],
+            series: [{ type: "pie", radius: ["50%", "74%"], center: ["27%", "50%"], avoidLabelOverlap: true, label: { show: false }, itemStyle: { borderColor: panel, borderWidth: 2 },
+              data: aud.map(function (x, i) { return { name: x.name, value: x.value, itemStyle: { color: col(i) } }; }) }] });
+        } });
+    }
+    specs.forEach(function (sp, i) {
+      var card = h("div", "gc"), tt = h("h3", null, sp.t), ss = h("p", null, sp.s);
+      card.appendChild(tt); card.appendChild(ss);
+      if (!sp.ok) { card.appendChild(h("div", "gc-e", "За выбранный период нет данных для этого графика.")); host.appendChild(card); return; }
+      var el = h("div", "gc-c"); el.setAttribute("data-k", "g" + i); el.setAttribute("role", "img"); el.setAttribute("aria-label", sp.t + ". " + sp.s);
+      card.appendChild(el); host.appendChild(card);
+      var ch = ec.init(el, null, { renderer: "canvas" });
+      GL["g" + i] = ch; ch.setOption(sp.o(), { notMerge: true }); ROG && ROG.observe(el);
+    });
   }
   // Тема сайта сменилась — график заново в цветах новой темы.
   new MutationObserver(function () { chartDraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
