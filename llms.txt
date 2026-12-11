@@ -16,7 +16,7 @@
 - Works offline: counting places, your collection and your route work without the internet; the map shows the areas opened in the last 29 days
 - Battery: no GPS or network while the phone lies still; at most one own position fix every fifteen minutes on the move
 - Rarity: five levels, from common to unique
-- Languages: English and Russian
+- Languages: the app itself works in English and Russian (more languages will come if it becomes popular); this website is available in ten languages: English, Russian, Czech, German, Spanish, French, Italian, Japanese, Korean and Portuguese
 - Account: you can start as a guest; an account (Google, Facebook or email) is needed before purchases and for a second phone
 - Data: route kept on the phone and sent to the account once a day; data export and account deletion in the app settings
 - Contact: support@tabimobile.com
@@ -129,7 +129,7 @@ Not yet: the first version is for Android.
 Tabi is already on Google Play for Android. Install it, and your collection starts filling up by itself. You can create an account with Google, Facebook or email at any time; you need one before purchases and to use Tabi on a second phone.
 
 ### Which languages does Tabi speak?
-English and Russian. More languages will come later if the app becomes popular.
+The app itself works in English and Russian. More languages will come later if the app becomes popular. This website is available in ten languages.
 
 ### How do I delete my account?
 In the app settings or on your account page on this site. What happens to your data after deletion is described in the privacy policy.
@@ -157,6 +157,14 @@ Earlier generations collected what they could hold: stamps, coins, postcards. Ta
 ## Languages
 
 - [English](https://tabimobile.com/)
+- [Čeština](https://tabimobile.com/cs/)
+- [Deutsch](https://tabimobile.com/de/)
+- [Español](https://tabimobile.com/es/)
+- [Français](https://tabimobile.com/fr/)
+- [Italiano](https://tabimobile.com/it/)
+- [日本語](https://tabimobile.com/ja/)
+- [한국어](https://tabimobile.com/ko/)
+- [Português](https://tabimobile.com/pt/)
 - [Русский](https://tabimobile.com/ru/)
 
 - [Privacy policy](https://tabimobile.com/privacy.html)
