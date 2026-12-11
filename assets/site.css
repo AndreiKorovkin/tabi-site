@@ -11,8 +11,7 @@
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-/* Полоса прокрутки страницы — в цветах сайта (21.11.2026, Андрей: серая системная не вписывалась): тонкая, бегунок — цветом
-   подписей, дорожка прозрачная. Chrome, Edge и Firefox — scrollbar-color; Safari — ::-webkit-scrollbar. */
+
 html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 55%,transparent) transparent}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -45,15 +44,13 @@ details.menu{display:none}
 @media (max-width:1100px){nav.sections{display:none}nav.sections+.tools{margin-left:auto}details.menu{display:block}}
 @media (max-width:560px){header.top .lang .cur{display:none}header.top .tools{gap:8px}}
 .tacc .pi{display:none;flex:none;width:19px;height:19px}
-/* Самые узкие экраны (21.11.2026, план Андрея: на 320 точках шапка была шире окна, по-немецки и по-французски — и на 360–390):
-   язык и меню — одними значками, знак учётной записи — кругом без подписи, промежутки меньше. Правила с header.top сильнее
-   стилей знака, которые добавляет общий сценарий входа. */
+
 @media (max-width:480px){header.top .wrap{gap:12px}header.top .tools,header.top .pc-tools,header.top .ac-tools{gap:6px}
 header.top details.lang summary{padding:8px}header.top details.lang:not(.menu) summary>svg:last-child{display:none}
 header.top .thm,header.top .pc-theme,header.top .ac-theme{width:36px;height:36px}
 header.top .tacc{padding:4px;max-width:none}header.top .tacc .nm{display:none}
 header.top .tacc.in{padding:0;width:38px;height:38px;justify-content:center}header.top .tacc.in .pi{display:block}}
-/* То же по замеру (сценарий входа, fitHead): шапка не поместилась — вкладки в «Меню» (tight), и так тесно — одни значки. */
+
 header.top.tight nav.sections{display:none}header.top.tight details.menu{display:block}
 header.top.tight nav.sections+.tools,header.top.tight nav.sections+.pc-tools,header.top.tight nav.sections+.ac-tools{margin-left:auto}
 header.top.tighter .wrap{gap:12px}header.top.tighter .tools,header.top.tighter .pc-tools,header.top.tighter .ac-tools{gap:6px}
@@ -62,7 +59,7 @@ header.top.tighter details.lang:not(.menu) summary>svg:last-child{display:none}
 header.top.tighter .thm,header.top.tighter .pc-theme,header.top.tighter .ac-theme{width:36px;height:36px}
 header.top.tighter .tacc{padding:4px;max-width:none}header.top.tighter .tacc .nm{display:none}
 header.top.tighter .tacc.in{padding:0;width:38px;height:38px;justify-content:center}header.top.tighter .tacc.in .pi{display:block}
-/* «Войти» — тем же цветом надписи, что у главных кнопок (21.11.2026, Андрей: белая на оранжевом выбивалась). */
+
 .tacc{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 details.lang{position:relative}
 details.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--panel);box-shadow:var(--shadow);font-weight:600;font-size:15px;color:var(--ink)}
@@ -129,13 +126,10 @@ section.alt{background:color-mix(in srgb,var(--bg2) 72%,transparent)}
 .faq summary .ic{color:var(--sub);transition:transform .25s ease}
 .faq details[open] summary .ic{transform:rotate(180deg)}
 .faq details p{margin:0 0 22px;color:var(--sub);max-width:44em}
-/* Окно сайта — один элемент на всех страницах (21.11.2026, Андрей: окно вопросов и ответов универсальное): затемнённый
-   фон, крестик [data-close] и щелчок мимо окна закрывают его (общий сценарий /assets/account.js). */
+
 dialog.win{border:1px solid var(--line);border-radius:24px;padding:26px;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow-y:auto;box-sizing:border-box;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
 dialog.win.wide{width:min(760px,calc(100vw - 32px))}
-/* Живой фон (21.11.2026, Андрей: фиолетово-сине-оранжевый, переливающийся, как отражения гирлянды): большие мягкие пятна
-   плывут и меняют яркость, мелкие огни мерцают; под содержимым страницы, не ловит нажатий; анимируются только transform и
-   opacity. Без движения — для тех, кто выключил анимации в системе. */
+
 .lights{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .lights i,.lights b{position:absolute;border-radius:50%;will-change:transform,opacity}
 .lights i{width:58vmax;height:58vmax;opacity:.5;animation:ltDrift 30s ease-in-out infinite alternate}
@@ -164,13 +158,11 @@ dialog.win.wide{width:min(760px,calc(100vw - 32px))}
 @keyframes ltTwinkle{0%,100%{opacity:0;transform:scale(.7)}45%{opacity:.55;transform:scale(1)}60%{opacity:.45;transform:scale(1.06)}}
 :root[data-theme=light] .lights{opacity:.55}
 @media (prefers-reduced-motion:reduce){.lights i,.lights b{animation:none}.lights i{opacity:.45}.lights b{opacity:.35}}
-/* Пока окно открыто, страница за ним не прокручивается (21.11.2026, Андрей: колесо листало страницу за окном) и не
-   сдвигается: место под полосой прокрутки остаётся, только если полоса у страницы была (21.11.2026, Андрей: у страницы без
-   полосы окно добавляло пустую полосу, и сайт дёргался). Классы ставит общий сценарий окон (account.js). */
+
 html.win-lock{overflow:hidden}
 html.win-lock.win-sb{scrollbar-gutter:stable}
 dialog.win{overscroll-behavior:contain}
-/* Полоса прокрутки окна — в цветах сайта (18.11.2026, Андрей: белые полосы выглядели чужими). */
+
 dialog.win{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 dialog.win::-webkit-scrollbar{width:8px}
 dialog.win::-webkit-scrollbar-track{background:transparent;margin:22px 0}
@@ -178,13 +170,13 @@ dialog.win::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
 dialog.win::backdrop{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(4px)}
 dialog.win h2{font-size:20px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
 dialog.win:has(.win-x) h2{padding-right:44px}
-/* Место под кнопку входа Google (account.js, gis): кнопку рисует Google, по центру; запасная своя кнопка — во всю ширину. */
+
 .gis{display:flex;justify-content:center;align-items:center;min-height:44px;color-scheme:normal}
 .gis>button{width:100%;max-width:400px;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;line-height:1.2}
 .win-x{position:absolute;top:18px;right:18px;appearance:none;border:0;width:36px;height:36px;border-radius:999px;background:var(--bg2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .win-x:hover{color:var(--accent)}
 .win-x .ic{width:18px;height:18px}
-/* Окно появляется и уходит плавно (21.11.2026, Андрей: появлялось резко); уход — класс closing (account.js, TabiWin). */
+
 dialog.win[open]{animation:winIn .26s cubic-bezier(.2,.8,.2,1)}
 dialog.win[open]::backdrop{animation:winFade .26s ease}
 dialog.win.closing{animation:winOut .2s ease forwards}
@@ -194,9 +186,9 @@ dialog.win.closing::backdrop{animation:winFadeOut .2s ease forwards}
 @keyframes winFade{from{opacity:0}to{opacity:1}}
 @keyframes winFadeOut{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){dialog.win,dialog.win::backdrop{animation:none!important}}
-/* Под открытым окном всё стоит (22.11.2026, Андрей: окно и выбор почты Google в нём тормозили): фон окна размыт, и любое движение под ним — огни сайта, мерцание — заставляло браузер заново размывать весь экран в каждом кадре. */
+
 html:has(dialog[open]) :not(dialog,dialog *){animation-play-state:paused!important}
-/* Вопросы окна — кнопками (21.11.2026, Андрей): нажатие раскрывает ответ под вопросом. */
+
 .qa{display:grid;gap:10px;margin-top:6px}
 .qa details{border:1px solid var(--line);border-radius:16px;background:var(--bg);transition:border-color .2s ease}
 .qa details[open]{border-color:var(--accent)}
@@ -213,12 +205,9 @@ html:has(dialog[open]) :not(dialog,dialog *){animation-play-state:paused!importa
 .cta{text-align:center;padding:104px 0;background:var(--glow)}
 .cta h2{margin:0 auto 14px}
 .cta p{color:var(--sub);font-size:19px;margin:0 0 28px}
-/* Подвал — всегда ниже первого экрана (21.11.2026, Андрей: на коротких страницах он стоял посреди экрана): содержимое
-   страницы занимает не меньше высоты окна без шапки (64 точки на любой ширине), и до подвала прокручивают; блоки
-   страниц-сеток при этом не растягиваются (align-content). */
+
 main{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);align-content:start}
-/* Подвал — вдвое ниже (21.11.2026, Андрей): сетка в две колонки — слева знак, подпись и ссылки соцсетей, справа разделы
-   и языки; источники — одной строкой внизу. На узком экране — столбцом. */
+
 footer{border-top:1px solid var(--line);padding:20px 0 22px;color:var(--sub);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:48px;row-gap:12px;align-items:center}
 footer .row{display:contents}

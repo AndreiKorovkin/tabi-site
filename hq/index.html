@@ -1,24 +1,17 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<!-- Штаб владельца закрыт строже остальных страниц: сценарии — только с сайта и из библиотеки графиков, запросы — только
-     к серверу Tabi. Ключ входа лежит в этом браузере, и чужой сценарий не должен иметь возможности его унести. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://ogrdnhwfgasbgcespsou.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Штаб Tabi</title>
 <meta name="theme-color" content="#121010">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="stylesheet" href="/assets/site.css?v=c402b2d950">
+<link rel="stylesheet" href="/assets/site.css?v=f28835d51b">
 <script>try{localStorage.getItem("tabiTheme")==="light"&&document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<!-- Вход — общий для всего сайта (/assets/account.js, ключ входа localStorage «tabiAcc»); метку версии ставит сборка сайта. -->
-<script src="/assets/account.js?v=7587f176fb"></script>
+<script src="/assets/account.js?v=105a5ba28e"></script>
 <style>
-/* Штаб владельца Tabi (перестроен 04.12.2026 по слову Андрея). Вкладки: «Обзор» — один график по дням и выбор показателей
-   четырёх разделов (приложение Tabi, игра Claylings, сайт Tabi, маркетинг в целом); подробные таблицы — во вкладках
-   разделов, людей и сервера. Пояснения — подсказками при наведении, без абзацев. График всегда одной высоты: выбор
-   показателей и разделов ничего на странице не сдвигает. Цвета рядов — двенадцать мест палитры (первые восемь проверены на
-   различимость при нарушениях цветового зрения); цвет состояния — всегда вместе со словом. */
+
 :root{--c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#0ca30c;--c7:#9085e9;--c8:#e66767;--c9:#2fa8b5;--c10:#b07d3a;--c11:#7fa22e;--c12:#b25fc4;
   --good:#0ca30c;--warn:#fab219;--serious:#ec835a;--crit:#d03b3b;--none:#7d766e}
 :root[data-theme=light]{--c1:#2a78d6;--c2:#eb6834;--c3:#1baf7a;--c4:#eda100;--c5:#e87ba4;--c6:#008300;--c7:#6250d6;--c8:#e34948;--c9:#1d95a3;--c10:#a86b22;--c11:#6b8f1f;--c12:#a24bb5}
@@ -50,24 +43,23 @@ body{background:var(--bg)}
 .busy{opacity:.55;transition:opacity .2s;pointer-events:none}
 #vIn,#vDeny,#vNet{max-width:560px;display:grid;gap:12px;justify-items:start}
 #vData{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-/* Общий стиль сайта даёт разделам страницы отступы и откладывает их отрисовку (content-visibility) — во вкладках штаба это
-   давало пустую полосу над графиком и скачки высоты. */
+
 .hq section.tabp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;padding:0;content-visibility:visible;contain-intrinsic-size:none}
-/* Вкладки */
+
 .tabs{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid var(--line)}
 .tabs button{appearance:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--sub);font:inherit;font-weight:700;font-size:14.5px;padding:9px 12px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .tabs .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--k,var(--none))}
 .dot.crit{--k:var(--crit)}.dot.warn{--k:var(--warn)}
-/* Подсказки: значок «i» и любые элементы с data-tip; одна всплывающая карточка на странице. */
+
 .hint{appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--sub);font:700 11px/1 Onest,system-ui,sans-serif;padding:0;margin-left:8px;cursor:help}
 .hint:hover,.hint:focus-visible{color:var(--ink);border-color:var(--sub)}
 h1 .hint{width:20px;height:20px;font-size:12px;margin-left:10px}
 #tip{position:fixed;left:0;top:0;z-index:60;max-width:min(360px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.45;font-weight:500;color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.3);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}
 #tip.on{opacity:1;visibility:visible}
 td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
-/* Обзор: разделы, шкала, график, показатели */
+
 .ov{display:grid;gap:6px}
 .ov-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 #chart{width:100%;height:380px}
@@ -108,7 +100,7 @@ td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
 .tt-r i{flex:none;width:12px;height:3px;border-radius:2px}
 .tt-r b{font-variant-numeric:tabular-nums}
 .tt-r span{color:var(--sub)}
-/* Плитки чисел и таблицы подробных вкладок */
+
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{background:var(--bg2);border-radius:14px;padding:10px 12px;min-width:0}
 .tile b{display:block;font-size:20px;line-height:1.2;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -131,7 +123,7 @@ td[data-tip] .u{border-bottom:1px dotted var(--sub);cursor:help}
 .st{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
 .st::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--k,var(--none))}
 .st.good{--k:var(--good)}.st.warn{--k:var(--warn)}.st.serious{--k:var(--serious)}.st.crit{--k:var(--crit)}
-/* Разделы вкладки приложения — открываются и закрываются; открытые запоминаются. */
+
 details.sec{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}
 details.sec>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;border-radius:20px;user-select:none}
 details.sec>summary::-webkit-details-marker{display:none}
@@ -143,7 +135,7 @@ details.sec>summary h2{flex:0 1 auto;min-width:0}
 details.sec[open]>summary .tg::after{content:"Свернуть"}
 .sec-b{overflow:hidden}
 .sec-in{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-/* Цели */
+
 .okr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
 .obj{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;align-content:start;min-width:0}
 .obj-h{display:flex;align-items:baseline;gap:10px}
@@ -156,20 +148,20 @@ details.sec[open]>summary .tg::after{content:"Свернуть"}
 .bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--k,var(--none)) 18%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px;background:var(--k,var(--none));transition:width .3s ease}
 .kr .s{font-size:12.5px}
-/* Сбалансированная система показателей */
+
 .bsc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .bsc>div{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
 .kv span{color:var(--sub)}
 .kv b{font-variant-numeric:tabular-nums;text-align:right}
-/* Воронка до входа */
+
 .fun{display:grid;gap:6px}
 .fun-r{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto auto;align-items:center;gap:10px;font-size:14px}
 .fun-r .fb{height:14px;border-radius:4px;background:color-mix(in srgb,var(--c1) 14%,transparent);overflow:hidden}
 .fun-r .fb i{display:block;height:100%;border-radius:4px;background:var(--c1)}
 .fun-r b{font-variant-numeric:tabular-nums;min-width:3em;text-align:right}
 .fun-r .s{min-width:4.5em;text-align:right}
-/* Карточка человека — окно сайта */
+
 dialog.win .pc-h{display:grid;gap:2px;margin:0 40px 12px 0}
 dialog.win .pc-h b{font-size:22px}
 dialog.win .pc-b{display:grid;gap:16px}
@@ -308,25 +300,21 @@ dialog.win .pc-b{display:grid;gap:16px}
   <div id="pBody"></div>
 </dialog>
 <script>
-// ===== Цели (OKR) — числа задаёт владелец. Страница сама считает прогресс за выбранный период. =====
 var TARGETS = {
-  errorsPerDay: 0,          // O1 «Всё работает верно»: ошибок приложения в сутки — не больше
-  mapKeyRefusalsPerDay: 0,  // O1: людей, оставшихся без ключа карты, в сутки — не больше
-  dbShareMax: 0.8,          // O1: база занимает меньше этой доли квоты
-  newPeoplePerWeek: 20,     // O2 «Люди приходят»: новых людей в неделю — не меньше
-  d7Min: 0.2,               // O3 «Люди остаются»: удержание D7 — не ниже
-  minutesPerPersonDay: 5    // O4 «Люди активны»: минут на человека в день — не меньше
+  errorsPerDay: 0,
+  mapKeyRefusalsPerDay: 0,
+  dbShareMax: 0.8,
+  newPeoplePerWeek: 20,
+  d7Min: 0.2,
+  minutesPerPersonDay: 5
 };
 
 (function () {
   "use strict";
-  // Данные отдают функции базы только владельцу (is_owner); без входа и чужой учётной записи страница данных не
-  // показывает. Ключ — общий вход сайта (TabiAcc), отдельного входа у штаба нет.
   var SB = "https://ogrdnhwfgasbgcespsou.supabase.co", KEY = "sb_publishable_lrMZwDEvMLZLgofMLje33Q_E8KB0Tq5";
-  // Библиотека графиков Apache ECharts — точной версии, с проверкой подлинности файла (SRI).
   var EC_URL = "https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js",
     EC_SRI = "sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR";
-  var DB_QUOTA = 500, DB_WORK = 480; // квота базы, МБ; рабочий предел записи (tools/sql.sh)
+  var DB_QUOTA = 500, DB_WORK = 480;
   var ACC = window.TabiAcc;
   var $ = function (id) { return document.getElementById(id); };
   var ls = {
@@ -334,12 +322,10 @@ var TARGETS = {
     set: function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   };
   var jget = function (k, d) { try { var v = JSON.parse(ls.get(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
-  // Следы прежних устройств штаба: вход во вкладке (до 27.11.2026) и выбор рядов прежнего графика (до 04.12.2026).
   try { sessionStorage.removeItem("tabiHq"); sessionStorage.removeItem("tabiHqVer"); } catch (e) {}
   ls.set("tabiHqOn", null);
   var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  // ===== Числа и даты =====
   var NF = new Intl.NumberFormat("ru-RU"), NF1 = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }),
     PF = new Intl.NumberFormat("ru-RU", { style: "percent", maximumFractionDigits: 1 }),
     CF = new Intl.NumberFormat("ru-RU", { notation: "compact", maximumFractionDigits: 1 });
@@ -365,7 +351,6 @@ var TARGETS = {
   var ccName = function (cc) { cc = String(cc || "").toUpperCase(); var n = ""; try { n = REG && /^[A-Z]{2}$/.test(cc) ? REG.of(cc) : ""; } catch (e) {} return n && n !== cc ? cc + " · " + n : cc || "—"; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
-  // ===== Разметка: строки ставятся только через textContent =====
   function h(tag, cls, kids) {
     var e = document.createElement(tag);
     cls && (e.className = cls);
@@ -376,23 +361,18 @@ var TARGETS = {
   }
   function put(id, kids) { var e = typeof id === "string" ? $(id) : id; e.textContent = ""; (Array.isArray(kids) ? kids : [kids]).forEach(function (k) { k && e.appendChild(k); }); return e; }
   function line(t, bad) { return h("p", "line" + (bad ? " bad" : ""), t); }
-  // Значок «i» с подсказкой: текст — по наведению, по фокусу и по касанию.
   function hint(text, label) {
     if (!text) return null;
     var b = h("button", "hint", "i");
     b.type = "button"; b.setAttribute("data-tip", text); b.setAttribute("aria-label", label || "Пояснение");
     return b;
   }
-  // Блок с заголовком; пояснение — подсказкой у заголовка, а не абзацем под таблицей.
   function block(title, kids, note) {
     return h("div", null, [title ? h("h3", null, [title, hint(note)]) : null].concat(kids));
   }
   function tiles(list) {
     return h("div", "tiles", list.filter(Boolean).map(function (t) { return h("div", "tile", [h("b", null, t[1]), h("span", null, t[0])]); }));
   }
-  // Таблица: первые limit строк, остальные — кнопкой «Показать все». Ячейка — текст, число, [текст, пояснение],
-  // { st: [класс, текст] } — состояние со знаком, или { v: текст, tip: подсказка }. Колонка с «#» в начале заголовка —
-  // числовая (вправо). Строка с функцией open — кнопка в первой ячейке.
   function table(head, rows, opt) {
     opt = opt || {};
     var lim = opt.limit || 10, wrap = h("div", null), tw = h("div", "tw"), t = h("table"), tr = h("tr");
@@ -432,9 +412,6 @@ var TARGETS = {
       .map(function (k) { return [lab ? lab(k) : k, num(o[k])]; });
   };
 
-  // ===== Подсказки: одна карточка на странице для всех элементов с data-tip =====
-  // Значок «i» и ячейка таблицы показывают подсказку сразу, плитка показателя — после короткой задержки, чтобы подсказки
-  // не мелькали, когда мышь просто проходит над плитками. Касание значка открывает и закрывает подсказку.
   var TIP = $("tip"), tipEl = null, tipT = 0;
   function tipShow(el) {
     var t = el && el.getAttribute("data-tip");
@@ -463,9 +440,6 @@ var TARGETS = {
   document.addEventListener("keydown", function (e) { e.key === "Escape" && tipHide(); });
   window.addEventListener("scroll", tipHide, { passive: true });
 
-  // ===== Запросы к серверу =====
-  // Не больше четырёх запросов одновременно: сервер пускает шесть одновременных запросов от одной учётной записи, и
-  // место остаётся шапке сайта. Ответ «подождите» (429) — повтор через указанное время, не больше двух раз.
   var Q = [], RUN = 0, MAXQ = 4, TIMES = {};
   function rpc(fn, args) { return new Promise(function (done) { Q.push([fn, args, done]); pump(); }); }
   function pump() { while (RUN < MAXQ && Q.length) go1(Q.shift()); }
@@ -489,8 +463,6 @@ var TARGETS = {
       });
     }).catch(function () { tm && clearTimeout(tm); return { fn: fn, st: 0, kind: "net", ms: Math.round(performance.now() - t0) }; });
   }
-  // Чужой учётной записи stat_site и stat_server отвечают { ok: false }, остальные сводки — ошибкой «only the owner»;
-  // у карточки человека { ok: false } значит «не найден».
   function kindOf(fn, st, j, x) {
     if (st >= 200 && st < 300) return j && j.ok === false && (fn === "stat_site" || fn === "stat_server") ? "deny" : "ok";
     if (/only the owner/i.test(x)) return "deny";
@@ -507,14 +479,11 @@ var TARGETS = {
   var failText = function (r) { return !r ? WHYFAIL.net : WHYFAIL[r.kind] || "Сервер ответил ошибкой (код " + r.st + "). Нажмите «Обновить»."; };
   var good = function (r) { return r && r.kind === "ok" ? r.j : null; };
 
-  // ===== Период =====
-  // n — дней, заканчивая сегодняшними сутками; p — период запросов вкладок; e — период ошибок (сервер отдаёт не больше 90).
   var PER = { d7: { n: 7, p: 7, e: 7, t: "7 дней", dat: "7 дням" }, d30: { n: 30, p: 30, e: 30, t: "30 дней", dat: "30 дням" }, all: { n: 0, p: 366, e: 90, t: "С начала" } };
   var ST = { period: PER[ls.get("tabiHqPeriod")] ? ls.get("tabiHqPeriod") : "d30", ser: null, serR: null, srv: null, people: null, mkt: null, mktR: null, mk: null,
     per: {}, gen: 0, at: null, idx: null };
   function range() {
     var d = ST.ser ? ST.ser.days || [] : [], b = d.length - 1, n = PER[ST.period].n, a = n ? Math.max(0, b - n + 1) : 0;
-    // Полные сутки — без сегодняшних: средние за сутки по ним не занижаются неполным днём.
     return { a: a, b: b, fb: b > a ? b - 1 : b, days: d, n: b - a + 1 };
   }
   var V = function (k) { return (ST.ser && ST.ser.series && ST.ser.series[k]) || []; };
@@ -523,23 +492,18 @@ var TARGETS = {
   function anyOf(k) { return V(k).some(function (x) { return +x > 0; }); }
   var perNote = function () { return ST.period === "all" ? "с начала статистики" : "за " + PER[ST.period].t; };
 
-  // ===== Виды ===== (ожидание, вход, нет доступа, нет связи, данные)
   function view(v) {
     ["vWait", "vIn", "vDeny", "vNet", "vData"].forEach(function (id) { $(id).hidden = id !== v; });
     $("ctl").hidden = $("tabs").hidden = v !== "vData";
     v === "vData" && tabShow(TAB, true);
   }
 
-  // ===== Загрузка =====
-  // Сводки вкладок — за выбранный период; ряды по дням, сервер, список людей и маркетинг (все числа с первого дня) — один
-  // раз на загрузку: период для них считает сама страница.
   function perLoad(p) {
     if (ST.per[p]) return Promise.resolve(ST.per[p]);
     var d = PER[p].p;
     return Promise.all([rpc("stat_site", { p_days: d }), rpc("stat_overview", { p_days: d }), rpc("stat_engage", { p_days: d }),
       rpc("stat_money", { p_days: d }), rpc("stat_errors", { p_days: PER[p].e })]).then(function (r) {
       var o = { site: r[0], ov: r[1], eng: r[2], money: r[3], err: r[4] };
-      // Удачный ответ хранится до «Обновить»; неудачный запрос при следующем выборе периода повторяется.
       r.every(function (x) { return x.kind === "ok"; }) && (ST.per[p] = o);
       return o;
     });
@@ -557,7 +521,6 @@ var TARGETS = {
         rpc("stat_marketing", { p_days: 400 })]).then(function (r) {
         if (gen !== ST.gen) return;
         var c = r[1], all = [r[0], r[2], r[3], r[4], c.site, c.ov, c.eng, c.money, c.err];
-        // Владельца подтверждает сервер: отказ хоть одной сводки — «только владельцу».
         if (all.some(function (x) { return x && x.kind === "deny"; })) return deny();
         if (!ACC.get()) return view("vIn");
         if (all.every(function (x) { return !x || x.kind !== "ok"; })) {
@@ -583,7 +546,6 @@ var TARGETS = {
     if (!PER[p] || p === ST.period) return;
     ST.period = p; ls.set("tabiHqPeriod", p);
     periodButtons();
-    // Обзор — сразу из рядов по дням; вкладки — после ответа своего периода (прежний вид остаётся приглушённым).
     overviewDraw();
     var gen = ST.gen;
     if (ST.per[p]) { ST.cur = ST.per[p]; return renderTabs(); }
@@ -604,7 +566,6 @@ var TARGETS = {
   }
   $("bRe").onclick = $("bNet").onclick = function () { ST.per = {}; load(); };
 
-  // ===== Вкладки =====
   var TABS = [["overview", "Обзор"], ["app", "Приложение Tabi"], ["clay", "Игра Claylings"], ["site", "Сайт Tabi"], ["mkt", "Маркетинг"],
     ["people", "Люди"], ["srv", "Сервер"]];
   var tabOk = function (k) { return TABS.some(function (t) { return t[0] === k; }); };
@@ -640,7 +601,6 @@ var TARGETS = {
   }
   window.addEventListener("hashchange", function () { var k = location.hash.slice(1); tabOk(k) && k !== TAB && tabShow(k); });
 
-  // ===== Всё на странице =====
   function render() {
     periodButtons();
     $("at").textContent = ST.at ? "Обновлено в " + ST.at.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
@@ -649,7 +609,6 @@ var TARGETS = {
     overviewDraw();
     renderTabs();
   }
-  // Сбой одной вкладки не останавливает остальные: каждая строится отдельно.
   function safe(id, f) { try { f(); } catch (e) { window.console && console.error(id, e); put(id, line("Раздел не построился: " + e.message, true)); } }
   function renderTabs() {
     var R = range();
@@ -673,9 +632,6 @@ var TARGETS = {
     tabsDraw();
   }
 
-  // ===== Маркетинг: подготовка чисел (stat_marketing, все числа с первого дня) =====
-  // met[учётная запись][показатель][день] = число. Показатели учётных записей — подписчики, участники и просмотры (снимок
-  // на сутки), а у каналов YouTube ещё суточные числа YouTube Analytics (day_views, day_likes и другие, сутки Google).
   var MK_PROD = { tabi: "Tabi", claylings: "Claylings" };
   var MK_NET = { instagram: "Instagram", threads: "Threads", tiktok: "TikTok", youtube: "YouTube", telegram: "Telegram", discord: "Discord",
     "google-play": "Google Play", "google-ads": "Google Ads", reddit: "Reddit", other: "Без сети" };
@@ -708,10 +664,6 @@ var TARGETS = {
     ST.mk = mk;
   }
 
-  // ===== Показатели обзора =====
-  // Каждый показатель — ряд по дням общей шкалы времени (сутки stat_series) и правило итога за период: sum — сумма,
-  // last — последнее значение (накопительные числа), avg — среднее за полные сутки, функция — своё правило (доли).
-  // lag — источник отдаёт сутки с задержкой: плитка называет последние сутки данных.
   var ARR = {}, PARAM = {};
   function blank() { return ((ST.ser && ST.ser.days) || []).map(function () { return null; }); }
   function IX() { if (!ST.idx) { ST.idx = {}; ((ST.ser && ST.ser.days) || []).forEach(function (d, i) { ST.idx[d] = i; }); } return ST.idx; }
@@ -725,7 +677,6 @@ var TARGETS = {
   function div(nk, dk) { return function () { var n = arr(nk), d = arr(dk); return n.map(function (x, i) { return d[i] ? (x || 0) / d[i] : null; }); }; }
   function plus(k1, k2) { return function () { var x = arr(k1), y = arr(k2); return x.map(function (v, i) { return v == null && y[i] == null ? null : (v || 0) + (y[i] || 0); }); }; }
   function mkFill(row) { var f = -1; row.forEach(function (x, i) { x != null && f < 0 && (f = i); }); if (f >= 0) for (var i = f + 1; i < row.length; i++) row[i] == null && (row[i] = row[i - 1]); return row; }
-  // Суточные числа каналов YouTube продукта (YouTube Analytics): сумма по каналам; сутки без данных ни одного канала — пусто.
   function ytAccs(p) { var mk = ST.mk || { acc: {} }; return Object.keys(mk.acc).filter(function (id) { return mk.acc[id].network === "youtube" && prodOk(mk.acc[id], p); }); }
   function ytDay(p, metric) {
     return function () {
@@ -734,7 +685,6 @@ var TARGETS = {
       return out;
     };
   }
-  // Доля досмотра за сутки — средняя по каналам, взвешенная просмотрами; за период — так же по всем суткам периода.
   function ytAvgParts(p) {
     var key = "~avg:" + p;
     if (!ARR[key]) {
@@ -747,8 +697,6 @@ var TARGETS = {
     }
     return ARR[key];
   }
-  // Подписчики и участники: последнее число каждой учётной записи, которую программа снимает сама, держится до следующего
-  // замера; ручные замеры (профили без ключа, Google Ads) сюда не входят — одна точка в несколько дней не ряд.
   function audRow(p, only) {
     return function () {
       var out = blank(), ix = IX();
@@ -764,8 +712,6 @@ var TARGETS = {
       return out;
     };
   }
-  // Общий счётчик просмотров всех открытых роликов продукта на конец суток (снимок раз в час, без задержки Analytics):
-  // у каждого ролика последнее число держится до следующего снимка, числа роликов складываются.
   function vidTotal(p) {
     return function () {
       var out = blank(), ix = IX();
@@ -779,7 +725,6 @@ var TARGETS = {
       return out;
     };
   }
-  // Прирост общего счётчика за сутки: сколько новых просмотров набрали ролики за эти сутки.
   function vidGain(p) {
     return function () {
       var out = blank(), ix = IX();
@@ -794,7 +739,6 @@ var TARGETS = {
       return out;
     };
   }
-  // Ролики, выложенные за сутки (открытые ролики каналов YouTube по дню выхода).
   function vidsRow(p) {
     return function () {
       var out = blank(), ix = IX(), f = null;
@@ -807,8 +751,6 @@ var TARGETS = {
       return out;
     };
   }
-  // Наша работа и ответы людей по журналу маркетинга: сутки от первой до последней записи журнала; после последней записи —
-  // пусто, а не ноль: остановившийся журнал не выдаётся за дни без работы.
   function actRow(p, kinds) {
     return function () {
       var out = blank(), D = (ST.ser && ST.ser.days) || [], ix = IX(), mk = ST.mk;
@@ -822,7 +764,6 @@ var TARGETS = {
       return out;
     };
   }
-  // Люди без ключа карты за период — разные люди: сервер отдаёт пары [день, обезличенная метка человека].
   function nokeyPeople(R, a) {
     var from = R.days[a == null ? R.a : a], to = R.days[R.b], seen = {};
     ((ST.ser && ST.ser.nokey) || []).forEach(function (x) { if (x[0] >= from && x[0] <= to) seen[x[1]] = 1; });
@@ -831,7 +772,6 @@ var TARGETS = {
 
   var GP_LAG = " Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой 3–4 суток.",
     YTA_LAG = " Числа — по YouTube Analytics за сутки Google (тихоокеанское время); Google отдаёт их с задержкой 2–3 суток.";
-  // Приложение Tabi
   P("gp_installs", "Установки по Google Play", "n", "sum", "Новые установки Tabi за сутки по ежедневному отчёту Google Play; сюда входят и устройства проверки Google." + GP_LAG, ser("gp_installs"), 1);
   P("gp_uninstalls", "Удаления по Google Play", "n", "sum", "Удаления Tabi за сутки по ежедневному отчёту Google Play." + GP_LAG, ser("gp_uninstalls"), 1);
   P("gp_visitors", "Посетители страницы в Google Play", "n", "sum", "Люди, открывшие страницу Tabi в Google Play за сутки." + GP_LAG, ser("gp_visitors"), 1);
@@ -853,7 +793,6 @@ var TARGETS = {
   P("errors", "Ошибки приложения", "n", "sum", "Ошибки приложения у настоящих людей и до входа в учётную запись за сутки.", ser("errors"));
   P("map_key_refusals", "Люди без ключа карты", "n", function (R) { return nokeyPeople(R); },
     "Люди, у которых телефон к концу сеанса и ещё через 10 минут не получил ключа карты; без ключа пусты карта и коллекция. Итог — разные люди за период.", ser("map_key_refusals"));
-  // Сайт Tabi
   P("site_visitors", "Посетители страницы проверки медиафайлов", "n", "sum", "Разные посетители страницы «Медиафайлы с компьютера» за сутки по отпечатку адреса; человек, пришедший в разные дни, учтён в каждом из них.", ser("site_visitors"));
   P("site_opens", "Открытия страницы", "n", "sum", "Сколько раз страницу «Медиафайлы с компьютера» открыли на компьютере за сутки.", ser("site_opens"));
   P("site_phones", "Заходы с телефона", "n", "sum", "Сколько раз страницу «Медиафайлы с компьютера» открыли с телефона за сутки.", ser("site_phones"));
@@ -861,7 +800,6 @@ var TARGETS = {
   P("site_scans", "Проверки медиафайлов", "n", "sum", "Сколько раз страница проверила выбранную папку с медиафайлами за сутки.", ser("site_scans"));
   P("site_saves", "Сохранения итога", "n", "sum", "Сколько раз посетитель сохранил итог проверки в учётную запись Tabi за сутки.", ser("site_saves"));
   P("site_save_rate", "Доля сохранений", "pct", ratio("site_saves", "site_scans"), "Доля проверок медиафайлов на сайте, после которых итог сохранили в учётную запись.", div("site_saves", "site_scans"));
-  // Маркетинг: продукт tabi, claylings или all (оба).
   ["all", "tabi", "claylings"].forEach(function (p) {
     var of = p === "all" ? "всех каналов YouTube Tabi и Claylings" : "каналов YouTube " + MK_PROD[p];
     P("ytv:" + p + ":total", "Просмотры роликов, всего", "n", "last", "Сколько раз всего посмотрели открытые ролики " + of + " по общему счётчику YouTube на конец суток; снимок каждый час, без задержки отчёта Analytics.", vidTotal(p));
@@ -887,7 +825,6 @@ var TARGETS = {
   P("acc:claylings-discord", "Участники Discord", "n", "last", "Участники сервера Claylings в Discord на конец суток; программа снимает число каждый час.", audRow("claylings", "claylings-discord"));
   P("acc:claylings-telegram-ru", "Подписчики Telegram", "n", "last", "Подписчики канала @claylingsgame в Telegram на конец суток; программа снимает число каждый час.", audRow("claylings", "claylings-telegram-ru"));
 
-  // Разделы обзора: группы показателей и показатели, выбранные по умолчанию.
   var CTXS = [
     { id: "app", t: "Приложение Tabi", def: ["gp_installs", "new_people", "active_people"], g: [
       ["Google Play", ["gp_installs", "gp_uninstalls", "gp_visitors", "gp_conv", "gp_active"]],
@@ -906,7 +843,6 @@ var TARGETS = {
       ["Аудитория", ["yt:all:subs", "aud:all", "aud:tabi", "aud:claylings"]],
       ["Наша работа", ["work:all", "got:all", "work:tabi", "work:claylings"]]] }
   ];
-  // Выбор: раздел, включённые показатели каждого раздела и место цвета каждого показателя (не меняется, пока он включён).
   var SEL = jget("tabiHqSel", null);
   if (!SEL || typeof SEL !== "object" || !SEL.on || !SEL.slot) SEL = { ctx: "app", on: {}, slot: {}, scale: "common" };
   CTXS.forEach(function (c) {
@@ -941,7 +877,6 @@ var TARGETS = {
     var i = lastI(v, R.a, R.b);
     return i == null ? null : v[i];
   }
-  // Строка под числом: у источников с задержкой — по какое число есть данные; иначе — за какой срок число.
   function tileSub(k, R) {
     var p = PARAM[k], v = arr(k), li = lastI(v, R.a, R.b);
     if (li == null) return { t: "нет данных за период", c: "" };
@@ -950,14 +885,10 @@ var TARGETS = {
     if (p.agg === "avg") return { t: "в среднем в сутки", c: "" };
     return { t: ST.period === "all" ? "за всё время" : "за " + PER[ST.period].t, c: "" };
   }
-  // Показатели, у которых рост — плохо: рост красный, падение зелёное.
   var BADUP = { gp_uninstalls: 1, errors: 1, map_key_refusals: 1 };
   function shiftR(R, n) { return { a: R.a - n, b: R.b - n, fb: R.fb - n, days: R.days, n: R.n }; }
-  // Сравнение с прошлым таким же по длине периодом: подпись ▲ или ▼ и цвет (up — зелёный, dn — красный, fl — серый).
-  // У источников с задержкой сравниваются равные отрезки, оканчивающиеся последним днём с данными.
   function tileDelta(k, R) {
     var p = PARAM[k], v = arr(k), all = ST.period === "all", tail = all ? " · 7 дн." : "";
-    // «С начала»: изменение показывают последние 7 суток против прошлых 7 суток, число плитки остаётся за всё время.
     var B = all ? { a: Math.max(R.a, R.b - 6), b: R.b, fb: R.fb, days: R.days, n: Math.min(7, R.b - R.a + 1) } : R, li = lastI(v, B.a, B.b);
     if (li == null) return null;
     var Rc = p.lag && li < B.b ? { a: B.a, b: li, fb: Math.min(B.fb, li), days: R.days, n: li - B.a + 1 } : B;
@@ -975,7 +906,6 @@ var TARGETS = {
     return { t: (dir > 0 ? "▲ " : "▼ ") + txt + tail, c: (dir > 0) !== bad ? "up" : "dn" };
   }
   var SVGNS = "http://www.w3.org/2000/svg";
-  // Линия показателя по дням периода: видно ход, а не одно число. Пустые сутки разрывают линию.
   function spark(v, R) {
     var svg = document.createElementNS(SVGNS, "svg");
     svg.setAttribute("viewBox", "0 0 100 30"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "pm-sp"); svg.setAttribute("aria-hidden", "true");
@@ -1004,10 +934,8 @@ var TARGETS = {
     area && path("f", area); d && path("", d);
     return svg;
   }
-  // Короткое пояснение к плитке: первое предложение подсказки (полная подсказка — по наведению).
   function shortHint(t) { t = String(t || ""); var j = t.search(/\.\s/); t = (j > 0 ? t.slice(0, j) : t).replace(/\.$/, ""); return t.length > 150 ? t.slice(0, 147) + "…" : t; }
 
-  // ===== Обзор: разделы, шкала, показатели =====
   function overviewDraw() {
     if (!ST.ser) return;
     put("ctx", CTXS.map(function (c) {
@@ -1041,7 +969,6 @@ var TARGETS = {
     }));
     tilesMark();
   }
-  // Включение и выключение меняет только отметки плиток: плитки остаются на месте.
   function tilesMark() {
     var on = curOn();
     [].forEach.call($("params").querySelectorAll(".pm"), function (b) {
@@ -1056,9 +983,6 @@ var TARGETS = {
     saveSel(); tilesMark(); chartDraw();
   }
 
-  // ===== График (Apache ECharts) =====
-  // Одна область постоянной высоты: время снизу, числа справа, доли — слева, если они выбраны. В режиме «Своя шкала» у
-  // каждого ряда своя невидимая ось. Без выбранных показателей остаются оси и надпись — высота та же.
   var ECP = null, CH = null, RO = window.ResizeObserver ? new ResizeObserver(function () { CH && !CH.isDisposed() && CH.resize(); }) : null;
   function ecLoad() {
     if (ECP) return ECP;
@@ -1087,8 +1011,6 @@ var TARGETS = {
       CH = ec.init(el, null, { renderer: "canvas" });
       RO ? RO.observe(el) : window.addEventListener("resize", function () { CH && !CH.isDisposed() && CH.resize(); });
     }
-    // Подсказка, открытая мышью, закрывается до новой разметки графика: иначе библиотека показывает её снова уже на
-    // удалённом элементе прежней разметки (ошибка ECharts 5.5 при замене всех настроек).
     CH.dispatchAction({ type: "hideTip" });
     CH.resize();
     var ink = cssv("--ink"), sub = cssv("--sub"), lineC = cssv("--line"), panel = cssv("--panel"), font = "Onest, system-ui, sans-serif";
@@ -1131,8 +1053,6 @@ var TARGETS = {
         } } : { show: false }
     }, { notMerge: true });
   }
-  // ===== Разные графики раздела: столбцы, стопки, полосы, кольцо, воронка =====
-  // Главный график показывает выбранные показатели линиями; здесь каждый вопрос раздела отвечает своя форма графика.
   var GL = {}, ROG = window.ResizeObserver ? new ResizeObserver(function (es) {
     es.forEach(function (e) { var c = GL[e.target.getAttribute("data-k")]; c && !c.isDisposed() && c.resize(); });
   }) : null;
@@ -1156,7 +1076,6 @@ var TARGETS = {
     var line = function (name, data, i, area, y) { return { type: "line", name: name, data: data, yAxisIndex: y || 0, showSymbol: D.length <= 14, symbolSize: 5, connectNulls: false,
       lineStyle: { width: 2, color: col(i) }, itemStyle: { color: col(i) }, areaStyle: area ? { color: col(i), opacity: .14 } : undefined }; };
     var legend = { top: 0, right: 0, icon: "roundRect", itemWidth: 10, itemHeight: 8, textStyle: Object.assign({}, lab), data: null };
-    // Пустые дни слева (до начала наблюдений) отрезаются: график начинается за день до первого числа.
     var trim = function (list) {
       var t0 = D.length;
       list.forEach(function (sr) { for (var i = 0; i < sr.data.length; i++) if (sr.data[i] != null && sr.data[i] !== 0) { t0 = Math.min(t0, i); break; } });
@@ -1235,10 +1154,8 @@ var TARGETS = {
       GL["g" + i] = ch; ch.setOption(sp.o(), { notMerge: true }); ROG && ROG.observe(el);
     });
   }
-  // Тема сайта сменилась — график заново в цветах новой темы.
   new MutationObserver(function () { chartDraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  // ===== Знаки на вкладках: что требует внимания =====
   function dotsCompute(R) {
     DOTS = {};
     if (ST.ser) {
@@ -1255,7 +1172,6 @@ var TARGETS = {
     notes.length && (DOTS.srv = [failed.length || bad.length ? "crit" : "warn", notes.join(" ")]);
   }
 
-  // ===== Цели (OKR) =====
   var STATUS = function (p) { return p == null ? ["", "нет данных"] : p >= 1 ? ["good", "достигнуто"] : p >= 0.7 ? ["warn", "близко к цели"] : ["crit", "далеко от цели"]; };
   function dbNow() {
     var s = good(ST.srv);
@@ -1306,7 +1222,6 @@ var TARGETS = {
     put("secOkr", h("div", "okr", objs));
   }
 
-  // ===== Сбалансированная система показателей =====
   function renderBsc(R) {
     var cur = ST.cur || {}, ov = good(cur.ov) || {}, eng = good(cur.eng) || {}, money = good(cur.money) || {}, ret7 = (eng.ret || {}).d7, db = dbNow();
     var apps = Object.keys(ov.app || {}).filter(function (k) { return /^\d+$/.test(k); }).sort(function (x, y) { return y - x; }), phones = 0;
@@ -1331,8 +1246,6 @@ var TARGETS = {
     }))]);
   }
 
-  // ===== Сайт =====
-  // Причины, по которым у файла нет места, и откуда место пришло иначе (страница «Медиафайлы с компьютера»).
   var WHY = { cam: "Камера не записала место", shot: "Снимки экрана и картинки", msg: "Пересланы через мессенджер или соцсеть", gone: "Сведения о съёмке удалены",
     edit: "Только время, без камеры", video: "Видео без места", fmt: "Форматы без места", tiny: "Картинки меньше 320 точек — не учтены" };
   var FROM = { side: "Место из описаний Google Фото", tl: "Точки истории местоположений Google", trk: "Точки из файлов маршрута (GPX, KML, TCX, GeoJSON)",
@@ -1362,7 +1275,6 @@ var TARGETS = {
     ]);
   }
 
-  // ===== Приложение =====
   var KIND = { person: "Люди", owner: "Андрей (три учётные записи)", emulator: "Эмуляторы и нагрузочные проверки Claude",
     google: "Проверка Google: проверяющие и устройства проверки сборок", tester: "Тестировщики Fiverr (заблокированы 06.11.2026)",
     guest: "Безымянные записи: до регистрации (со сборки 224) и прежние гостевые", gone: "Удалённые учётные записи" };
@@ -1377,9 +1289,6 @@ var TARGETS = {
     maker: ["Производитель", {}]
   };
   var NO218 = "Данные появятся со сборки 218.";
-  // Воронка до входа: суммы за период по суткам, доля каждого шага от шага, из которого человек на него приходит.
-  // Проверка медиафайлов — ветвь после открытия, а экран входа идёт и после неё, и после пропуска, поэтому доля экрана
-  // входа считается от открытия. Шаг берётся по имени, а не по месту в списке.
   var FUN = [["fn_first_open", "Установки", null], ["fn_open", "Открыли", "fn_first_open"], ["fn_photos", "Экран медиафайлов", "fn_open"],
     ["fn_scan_done", "Проверили медиафайлы", "fn_photos"], ["fn_scan_found", "Проверка нашла места", "fn_scan_done"],
     ["fn_account", "Экран входа", "fn_open"], ["fn_auth_tap", "Нажали вход", "fn_account"], ["fn_signed", "Вошли", "fn_auth_tap"]];
@@ -1454,7 +1363,6 @@ var TARGETS = {
           num((+d.coin_buys || 0) + (+d.plus_buys || 0)), num(d.ads), num(d.errors)];
       }), { limit: 14 })], "D1, D7 и D30 суток — доля людей, впервые открывших приложение за сутки, за 7 и за 30 суток до этого дня, которые открыли его в этот день."));
   }
-  // Установки по странам: сумма ежедневных отчётов Google Play за период.
   function renderGp(R) {
     if (!ST.ser) { $("sumGp").textContent = ""; return put("secGp", line(failText(ST.serR), true)); }
     var from = R.days[R.a], to = R.days[R.b], cc = {}, tot = 0, l = lastOf("gp_installs", 0, R.b);
@@ -1465,7 +1373,6 @@ var TARGETS = {
       "Новые установки по ежедневным отчётам Google Play, сюда входят и устройства проверки Google. Google считает сутки по тихоокеанскому времени и выкладывает отчёт с задержкой 3–4 суток."));
   }
 
-  // ===== Ошибки =====
   function renderErr() {
     var r = (ST.cur || {}).err, e = good(r);
     if (!e) { $("sumErr").textContent = ""; return put("secErr", line(failText(r), true)); }
@@ -1481,7 +1388,6 @@ var TARGETS = {
     ]);
   }
 
-  // ===== Деньги =====
   var PSTATE = { ok: "оплачена", revoked: "деньги возвращены", pending: "ждёт оплаты", canceled: "отменена" };
   var noFmt = function (n) { return "#" + String(n || "").replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
   function renderMoney() {
@@ -1506,8 +1412,6 @@ var TARGETS = {
     ]);
   }
 
-  // ===== Маркетинг: таблицы вкладок «Игра Claylings», «Маркетинг» и раздела «Маркетинг Tabi» =====
-  // Все числа считаются здесь же из ответа stat_marketing за всё время: прирост — от последнего числа до начала периода.
   var MKF = ["all", "tabi", "claylings"].indexOf(ls.get("tabiHqMkF")) >= 0 ? ls.get("tabiHqMkF") : "all";
   function mkFilter() {
     put("mkF", [["all", "Tabi и Claylings"], ["tabi", "Tabi"], ["claylings", "Claylings"]].map(function (x) {
@@ -1519,7 +1423,6 @@ var TARGETS = {
   }
   var plusMinus = function (d) { return d == null || !d ? "" : (d > 0 ? "+" : "−") + num(Math.abs(d)); };
   function mkTitle(v) { var t0 = String(v.title || v.id), t = t0.replace(/[\s:|—–,-]*(Claylings|Tabi)[^?!.]*$/i, ""); t.length < 12 && (t = t0); return t.length > 60 ? t.slice(0, 59) + "…" : t; }
-  // Число учётной записи на конец периода и прирост от последнего числа до начала периода.
   function accAt(m, from, to) {
     var ds = Object.keys(m || {}).sort(), last = null, base = null;
     ds.forEach(function (d) { d <= to && (last = d); d < from && (base = d); });
@@ -1531,18 +1434,15 @@ var TARGETS = {
     if (!mk || !m) { sumId && ($(sumId).textContent = ""); return put(id, line(failText(ST.mktR), true)); }
     var R = range(), from = R.days[R.a], to = R.days[R.b];
     var accs = (m.accounts || []).filter(function (a) { return prodOk(a, p); }), all = p === "all";
-    // Ролики: последний снимок, прирост просмотров за последние сутки и числа YouTube Analytics за всё время ролика.
     var vids = mk.vids.filter(function (v) { var a = mk.acc[v.account]; return a && prodOk(a, p); });
     var vidRows = vids.map(function (v) {
       var a = mk.acc[v.account] || {}, d = v.d || [], y = d.filter(function (x) { return x[1] != null; }), L = y[y.length - 1], Pv = y[y.length - 2],
         A = d.filter(function (x) { return x[4] != null; }).pop();
       return { n: L ? +L[1] : 0, r: [[mkTitle(v), (all ? MK_PROD[a.product] + ", " : "") + "YouTube " + String(a.lang || "").toUpperCase() + (v.published ? " · вышел " + dShort(v.published) : "") + (v.duration_s ? ", " + num(v.duration_s) + " с" : "")],
-        // Просмотры не убывают: вчерашнее число из YouTube Analytics может на единицы обгонять сегодняшний общий счётчик.
         L ? [num(L[1]), Pv && L[1] - Pv[1] > 0 ? plusMinus(L[1] - Pv[1]) + " за сутки" : null] : "—", L ? num(L[2]) : "—", L ? num(L[3]) : "—",
         A ? [pct(A[4]), A[5] != null ? num(A[5]) + " с в среднем" : null] : "—", A && A[6] != null ? num(A[6]) : "—",
         A && A[7] != null ? num(A[7]) : "—", A && A[8] != null ? num(A[8]) : "—"] };
     }).sort(function (x, y) { return y.n - x.n; }).map(function (x) { return x.r; });
-    // Учётные записи: подписчики (или участники) и просмотры на конец периода, прирост за период, последний замер.
     var accRows = accs.map(function (a) {
       var M = mk.met[a.id] || {}, f = accAt(M.followers || M.members, from, to), v = accAt(M.views || M.views_30d, from, to), lastDay = null, src = null;
       Object.keys(a.m || {}).forEach(function (k) { var x = a.m[k]; if (/^day_/.test(k) || !x || !x.day) return; (!lastDay || x.day > lastDay) && (lastDay = x.day, src = x.src); });
@@ -1551,7 +1451,6 @@ var TARGETS = {
       return [[mkName(a), a.handle], f ? [num(f.n), f.d ? plusMinus(f.d) + " за период" : null] : "—", v ? [num(v.n), M.views ? null : "за 30 дней"] : "—", rest || "—",
         lastDay ? { st: [dayDiff(lastDay, to) > 1 ? "warn" : "good", dShort(lastDay) + (src === "manual" ? " · вручную" : " · сам")] } : (a.network === "google-play" ? "во вкладке приложения" : "нет замера")];
     });
-    // Наша работа за период по сетям и видам действий.
     var kindMap = {}, zero = function () { var o = {}; MK_KIND.forEach(function (k) { o[k[0]] = 0; }); return o; }, byCh = {}, tot = zero();
     MK_KIND.forEach(function (k) { k[2].forEach(function (x) { kindMap[x] = k[0]; }); });
     mk.acts.forEach(function (a) {
@@ -1582,8 +1481,6 @@ var TARGETS = {
     ]);
   }
 
-  // ===== Свежесть данных =====
-  // Последние сутки каждого источника и обычная задержка источника: в норме, запаздывает, не обновляется.
   function freshRows() {
     var D = (ST.ser && ST.ser.days) || [], today = D[D.length - 1], mk = ST.mk || {}, rows = [];
     var lastDay = function (k) { var l = lastOf(k, 0, D.length - 1); return l ? D[l.i] : null; };
@@ -1596,7 +1493,6 @@ var TARGETS = {
     add("YouTube Analytics: суточные числа каналов", mk.ytaLast || null, 3, 5, "Google отдаёт суточные числа каналов с задержкой 2–3 суток; программа на компьютере забирает их каждый час.");
     add("YouTube, Telegram, Discord: подписчики и участники", mk.autoLast || null, 0, 1, "Программа на компьютере снимает числа каждый час.");
     add("Журнал наших действий", mk.actLast || null, 1, 2, "Сессия маркетинга записывает каждое действие в момент выполнения; программа на компьютере забирает журнал каждый час.");
-    // Все профили Instagram, Threads и TikTok снимаются программой сами; вручную остаётся только Google Ads, а его кампания остановлена 30.11.2026.
     rows.push(["Google Ads: кампания остановлена", mk.manualLast || null, ["good", "остановлена, итог внесён"], "Кампания поставлена на паузу 30.11.2026 по вашему слову; итог за 23–29.11 внесён в штаб, новые числа не появляются, пока кампания не включена."]);
     add("Размер базы", lastDay("db_mb"), 1, 2, "Ночное задание базы записывает размер раз в сутки.");
     return rows;
@@ -1607,7 +1503,6 @@ var TARGETS = {
     }), { limit: 20 }));
   }
 
-  // ===== Сервер =====
   var FN = { stat_series: "Ряды по дням", stat_site: "Сайт", stat_overview: "Приложение", stat_engage: "Действия в приложении", stat_money: "Деньги",
     stat_errors: "Ошибки", stat_server: "Сервер", stat_people: "Список людей", stat_user: "Карточка человека", stat_marketing: "Маркетинг" };
   function renderSrv() {
@@ -1632,7 +1527,6 @@ var TARGETS = {
     put("secSrv", kids);
   }
 
-  // ===== Люди =====
   var PQ = { q: "", all: false, res: null };
   function renderPeople() {
     var cur = ST.cur || {}, ov = good(cur.ov), e = good(cur.eng), kids = [];
@@ -1646,7 +1540,6 @@ var TARGETS = {
         return { cells: [r.mail || "—", r.created ? dFull(r.created) : "—", r.via || "—", r.phone || "—", r.app || "—", num(r.sessions), num(Math.round((r.seconds || 0) / 60)),
           r.onboarded ? "пройдено" : "не пройдено", num(r.places), num(r.media), r.last ? dTime(r.last) : "—"], open: r.mail ? function () { person(r.mail); } : null };
       }), { limit: 10, none: "За период никто не приходил и не заходил." })], "Нажмите на почту, чтобы открыть карточку человека."));
-    // Поиск: ник, номер или почта; флажок — и проверочные учётные записи.
     var inp = h("input"), chk = h("input"), go = h("button", "qb", "Найти"), lbl = h("label", null, [chk, "Проверочные учётные записи"]), out = h("div");
     inp.type = "search"; inp.placeholder = "Ник, номер или почта"; inp.value = PQ.q; inp.setAttribute("aria-label", "Ник, номер или почта");
     chk.type = "checkbox"; chk.checked = PQ.all; go.type = "button";
@@ -1670,7 +1563,6 @@ var TARGETS = {
     put("secPeople", kids);
     list(PQ.res || ST.people);
   }
-  // Карточка человека (stat_user): окно сайта.
   function person(q) {
     var d = $("pDlg"), b = $("pBody");
     put(b, h("p", "wait", "Загружаю карточку…"));
@@ -1705,7 +1597,6 @@ var TARGETS = {
     });
   }
 
-  // ===== Разделы вкладки приложения: плавно открываются и закрываются, открытые запоминаются =====
   var OPEN = jget("tabiHqOpen", {});
   [].forEach.call(document.querySelectorAll("details.sec"), function (d) {
     var k = d.getAttribute("data-k"), sm = d.querySelector("summary"), body = d.querySelector(".sec-b");
@@ -1720,7 +1611,6 @@ var TARGETS = {
         if (!REDUCE && body.animate) d._a = body.animate([{ height: "0px", opacity: 0 }, { height: body.scrollHeight + "px", opacity: 1 }], { duration: 220, easing: "ease-out" });
       } else if (!REDUCE && body.animate) {
         d._closing = true;
-        // Закрытие завершается концом движения, а если вкладка в это время не рисует кадров — через 260 мс.
         var fin = function () { if (!d._closing) return; d._closing = false; d._a = null; d.open = false; };
         d._a = body.animate([{ height: body.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 180, easing: "ease-in" });
         d._a.onfinish = fin; d._t = setTimeout(fin, 260);
@@ -1728,7 +1618,6 @@ var TARGETS = {
     });
   });
 
-  // ===== Тема (как в шапке сайта: тёмная по умолчанию, выбор помнится) =====
   (function () {
     var b = $("thm"), r = document.documentElement,
       SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -1742,7 +1631,6 @@ var TARGETS = {
     paint();
   })();
 
-  // Вход или выход в другой вкладке сайта — штаб загружается заново под новый вход.
   var lastU = ACC.uid();
   ACC.on(function () { var u = ACC.uid(); if (u === lastU) return; lastU = u; ST.per = {}; ST.data = false; PQ.res = null; load(); });
   tabsDraw();
