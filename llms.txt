@@ -7,7 +7,7 @@
 - Type: Android app that collects the special places a person has visited (travel, category Travel & Local on Google Play)
 - Price: free to download and use, with ads and in-app purchases (coin packs and the optional Tabi Plus subscription, 4.99 EUR per month in euro countries; prices in other countries are shown in Google Play)
 - Platform: Android 7 and newer; no iPhone version yet
-- Availability: on Google Play for Android (open testing), https://play.google.com/store/apps/details?id=app.tabi.mobile
+- Availability: for Android, as an installation file from the website, https://tabimobile.com/tabi.apk
 - Past trips from a computer: https://tabimobile.com/computer/ reads the location and time of photos and videos in the browser; the files never leave the computer
 - Places: more than 73,000 special places on every continent (castles, monasteries, peaks, waterfalls, islands, caves, nature reserves, city landmarks), most with a photo and a Wikipedia introduction
 - How places are counted: automatically in the background when you are inside a place's zone, even with the app closed; places you only drive past are not counted
@@ -111,7 +111,7 @@ No. Tabi counts the places you have visited, not those that flashed past a car o
 There is nothing to check in: Tabi notices where you have been by itself. And it collects special places, not cafés and shops: castles, monasteries, national parks, islands, peaks.
 
 ### Is Tabi free?
-Yes. Tabi is free to install and use, with ads and in-app purchases. In the free version you can watch short videos, when you choose, to earn coins. The optional Tabi Plus subscription removes the videos and adds extra features: €4.99 per month in euro countries (in other countries the price is shown in Google Play). Coin packs are also sold in the app.
+Yes. Tabi is free to install and use, with ads and in-app purchases. In the free version you can watch short videos, when you choose, to earn coins. The optional Tabi Plus subscription removes the videos and adds extra features: €4.99 per month in euro countries (in other countries the price is shown in the app). Coin packs are also sold in the app.
 
 ### Does Tabi use much battery?
 No. While your phone lies still, Tabi uses neither GPS nor network.
@@ -126,7 +126,7 @@ Your route is kept on your phone and sent to your account once a day. Tabi does 
 Not yet: the first version is for Android.
 
 ### Where can I get Tabi?
-Tabi is already on Google Play for Android. Install it, and your collection starts filling up by itself. You can create an account with Google, Facebook or email at any time; you need one before purchases and to use Tabi on a second phone.
+Tabi for Android is downloaded from this site: tap “Download Tabi now” and open the downloaded file. Install it, and your collection starts filling up by itself. You can create an account with Google, Facebook or email at any time; you need one before purchases and to use Tabi on a second phone.
 
 ### Which languages does Tabi speak?
 The app itself works in English and Russian. More languages will come later if the app becomes popular. This website is available in ten languages.

@@ -145,7 +145,7 @@ details.lang li button:hover,details.lang li button[aria-current]{background:var
 (function () {
   "use strict";
   var ACC = window.TabiAcc,
-    PLAY = "https://play.google.com/store/apps/details?id=app.tabi.mobile",
+    PLAY = "https://tabimobile.com/tabi.apk",
     BACK = location.origin + location.pathname;
   var T = {
     "google": {"en": "Continue with Google", "ru": "Вход с аккаунтом Google", "cs": "Pokračovat pomocí Googlu", "de": "Weiter mit Google", "fr": "Continuer avec Google", "es": "Continuar con Google", "it": "Continua con Google", "pt": "Continuar com o Google", "ja": "Googleで続行", "ko": "Google로 계속하기"},
@@ -289,7 +289,7 @@ details.lang li button:hover,details.lang li button[aria-current]{background:var
       delNo: "delNo", delYes: "delYes", bDelOpen: "delBtn", outDlgT: "outDlgT", outDlgX: "outDlgX", outNo: "delNo", outYes: "out" };
     for (var id in set) $(id).textContent = t(set[id]);
     $("mail").placeholder = t("mailPh"); $("code").placeholder = t("codePh"); $("delCode").placeholder = t("codePh");
-    $("bPlay").href = PLAY + "&hl=" + L;
+    $("bPlay").href = PLAY;
     $("bPc").href = L === "en" ? "/computer/" : "/" + L + "/computer/";
     $("accChip").setAttribute("data-lang", L); $("accChip").setAttribute("data-in", t("accIn")); ACC.repaint && ACC.repaint();
     errKey && err(errKey);
