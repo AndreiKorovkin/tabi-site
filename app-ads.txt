@@ -6,7 +6,7 @@ vungle.com, 6b26f206cd1040de1bbe3604, DIRECT, c107d686becd2d77
 liftoff.ai, 6b26f206cd1040de1bbe3604, DIRECT, c107d686becd2d77
 
 # Meta Audience Network
-facebook.com, 1567663351873293, RESELLER, c3e20eee3f780d68
+facebook.com, 1620817116409111, DIRECT, c3e20eee3f780d68
 
 # Unity Ads
 adwmg.com, 159512, RESELLER, c9688a22012618e7
