@@ -35,36 +35,36 @@
 
 <section id="main">
 <h1>Tabi: Tower &amp; City Builder — Privacy Policy</h1>
-<p class="sub">Effective 19 December 2026.</p>
+<p class="sub">Effective 21 December 2026.</p>
 
 <p>This policy explains how the Android game Tabi: Tower &amp; City Builder (“the game”, shown on your phone as Tabi Tower) handles data. It applies only to the game. Our travel app Tabi is a separate product with its own privacy policy at <a href="https://tabimobile.com/privacy.html">tabimobile.com/privacy.html</a>; that policy does not apply to the game, and this policy does not apply to the travel app.</p>
 
 <h2 id="who">Who we are</h2>
 <p>The game is developed by Tabi Mobile (<a href="https://tabimobile.com">tabimobile.com</a>). Tabi Mobile decides how the game handles data and is responsible for it (the “controller” under the GDPR). For any question about privacy or this policy, or to exercise your rights, write to <a href="mailto:support@tabimobile.com">support@tabimobile.com</a>.</p>
-<p>Google processes analytics and crash reports for us as our processor. Google AdMob and the other ad networks listed under <a href="#partners">Partners</a> handle the data they collect to deliver ads as independent controllers, under their own privacy policies.</p>
+<p>Google processes analytics and crash reports for us as our processor, and Supabase stores the game’s pseudonymous statistics and purchase-verification records for us as our processor. Google AdMob and the other ad networks listed under <a href="#partners">Partners</a> handle the data they collect to deliver ads as independent controllers, under their own privacy policies.</p>
 
 <h2 id="short">In short</h2>
 <ul>
-<li>There is no account and no sign-in. The game never asks for your name, email address or phone number.</li>
-<li>Your game progress is saved only on your phone. The game has no server of its own.</li>
-<li>The game asks for no permission that needs your approval: no location, camera, microphone, contacts, photos, files or notifications.</li>
+<li>Guest play does not require an account. Adult players may optionally sign in to Google Play Games in supported versions. We do not ask for your email address or phone number.</li>
+<li>Your game progress and its backup are saved on your phone. Supported versions can also synchronise progress with your Google Play Games account if you sign in.</li>
+<li>The game asks for permission to send reminders after you build your first home. You can turn reminders off. It does not request location, camera, microphone, contacts, photos or files.</li>
 <li>The game is free. It is funded by ads, served by Google AdMob and the ad networks it works with, and by optional purchases made through Google Play.</li>
-<li>Google Analytics for Firebase and Firebase Crashlytics tell us how the game is played and when it fails. They never receive your advertising ID.</li>
+<li>Google Analytics for Firebase, Firebase Crashlytics and the game’s own pseudonymous statistics tell us how the game is played and when it fails. They never receive your advertising ID.</li>
 <li>A neutral question about your year of birth sets the game up for your age. Children and players under 16 see only non-personalised ads suitable for all ages and are never asked for consent.</li>
 <li>You can open this policy at any time in the game: Settings → Privacy policy.</li>
 </ul>
 
 <h2 id="not">What we do not collect</h2>
 <ul>
-<li>No account, name, email address, phone number or payment details.</li>
+<li>No required account, email address, phone number or payment card details.</li>
 <li>No precise (GPS) location. The game never asks for your location; Google and the ad networks estimate only an approximate location from your IP address (see below).</li>
 <li>No contacts, photos, videos, files, camera or microphone.</li>
-<li>No runtime permissions. The game uses only permissions that Android grants at installation without asking you: internet access and network state, vibration, Google Play billing and the advertising ID, together with a few that Google's and the ad networks' software add for network status and ad measurement.</li>
-<li>No chat, friends list or public profile. The name you may give your builder and your year of birth stay on your phone and are never sent anywhere.</li>
+<li>Optional reminders use Android's notification permission on versions of Android that require it. The game also uses internet access, network state, vibration, Google Play billing and the advertising ID, together with permissions needed by the advertising SDKs for network status and ad measurement.</li>
+<li>No chat or friends list. Your year of birth stays on your phone. The game may display your chosen builder name and, if you opt in to Google Play Games, your Google gamer profile and records.</li>
 </ul>
 
 <h2 id="device">Data stored on your phone</h2>
-<p>The game keeps the following in its private storage on your phone, where other apps cannot read it and Tabi Mobile cannot see it:</p>
+<p>The game keeps the following in its private storage on your phone, where other apps cannot read it:</p>
 <ul>
 <li>your game progress: coins, buildings and districts, upgrades, items, records, tasks and awards, and the days you played;</li>
 <li>your settings: sound, music, vibration and language;</li>
@@ -77,7 +77,7 @@
 <p>If Android backup is turned on, Android may include this data in the backup it keeps in your Google account, under Google’s control.</p>
 
 <h2 id="collect">Data that leaves your phone, and why</h2>
-<p>The game sends data only to Google and to the ad networks listed under <a href="#partners">Partners</a>, always over encrypted connections.</p>
+<p>The game sends data only to Google, to Supabase (the host of the game’s statistics and purchase-verification database) and to the ad networks listed under <a href="#partners">Partners</a>, always over encrypted connections.</p>
 
 <h3>Device and advertising identifiers</h3>
 <p>To deliver ads, Google AdMob and the ad networks it works with receive your device’s advertising ID and app set ID. For a child, Google’s ads software leaves the advertising ID out of ad requests (see <a href="#children">Children</a>). For statistics and crash reports, Firebase uses random identifiers that it creates for this installation of the game (the app instance ID and the Firebase installation ID). The game switches off Firebase’s collection of the advertising ID and the Android ID for every player.</p>
@@ -98,6 +98,8 @@
 <li><b>Three user properties:</b> the game’s language, the age group (“child”, “teen” or “adult”, never the year of birth) and whether the player has made a purchase.</li>
 </ul>
 <p>Firebase also records by itself the first launch, sessions and their length, updates of the game, purchases made through Google Play (product, price and currency) and the source of the installation reported by Google Play. We use these statistics to understand how the game is played, to balance its difficulty and economy, and to fix problems. Events never contain your builder’s name, anything you type, or your year of birth. Analytics starts only after the age question and, where the law requires consent, only with your consent (see <a href="#consent">Consent and your choices</a>).</p>
+<p>The game also sends the same events, under the same consent, to its own statistics database, hosted by Supabase in the European Union (Frankfurt). With them go: a random number the game creates at its first launch and keeps only on your phone (it changes if you reinstall the game), the start, pauses and end of each session, the windows and screens opened and how long they stayed open, and at the start of each session the state of your game (coins, crystals, abilities in stock, records, residents, cities opened, designs bought, the number of purchases and whether ads are removed). This database holds no advertising ID, no Android ID, no name, nothing you type and no year of birth. These pseudonymous records are used to measure gameplay and diagnose failures. We keep these records for at most 26 months and then delete them.</p>
+<p>Adult players may sign in to Google Play Games in supported versions. Google Play Games supplies your player identifier and gamer name to the game, and receives your records for Google Play leaderboards. Saved Games keeps a copy of your game progress, including buildings, currency, earned items, style choices, records, purchase-credit references and purchase-recovery credentials, in your Google account to enable restoration on another device. Your year of birth and device settings are excluded from this copy. The game does not receive your email address through Play Games. Signing in is optional. Guest players can build and save cities locally. Saved Games may also contain private recovery codes. These enable verification of purchases made on another installation and should be kept confidential.</p>
 
 <h3>Crash diagnostics</h3>
 <p>When the game crashes or meets an error, Firebase Crashlytics receives a report: the technical details of the error (the stack trace), the phone model, the Android version, the game version, the phone’s free memory and storage, and a Crashlytics installation identifier. Before an error from the game’s own code is sent, the game removes any quoted text from it, shortens web addresses to a file name, and replaces anything that looks like an email address, a token or a long number. Crash reports follow the same decision as analytics: none is sent before the age question and, where the law requires consent, none is sent without your consent to storing information on your phone. Until that decision, errors from the game’s own code wait only in the phone’s memory and are deleted if collection stays off; a crash report that Crashlytics keeps on your phone in the meantime is sent only if collection is turned on.</p>
@@ -106,7 +108,7 @@
 <p>The ad networks record which ads were shown, whether a video was watched to the end or closed early, and whether you tapped an ad. They need this to deliver ads and pay for them, to grant your reward, to limit how often you see the same ad, to measure ads and to prevent fraud.</p>
 
 <h3>Purchases</h3>
-<p>Purchases are made and paid for in Google Play; we never see your payment details, name or email address. Google gives the game the product, a purchase token, the order number and the time of purchase; the game checks Google’s signature on your phone and then credits the item. These records are not sent to any server of ours. Google keeps its own records of your purchases under its privacy policy.</p>
+<p>Purchases are made and paid for in Google Play; we never receive your card or bank details. Google provides the app with product and transaction information. In versions supporting server receipt verification, the game sends the purchase token, product and a random purchase-recovery credential over HTTPS to our Supabase function. The function checks the purchase using Google's publisher API. For a pending purchase from an older app version, a signed Google purchase record is also sent for verification. The server stores a pseudonymous receipt record including the product, quantity, dates, delivery status, promotional bonus and hashes of the transaction and recovery identifiers. We use this record to prevent duplicate delivery, help restore purchases and investigate payment problems. Google keeps its own payment records under its privacy policy.</p>
 
 <h3>Rating and updates</h3>
 <p>After a clear success, the game may ask Google Play to show its rating card. Google decides whether the card appears and does not tell the game whether you rated the game or what you wrote; a review you post is public on Google Play under Google’s terms. The game also asks Google Play whether a newer version exists and, if you agree, lets Google Play download and install it.</p>
@@ -135,6 +137,8 @@
 <ul class="partners">
 <li><b>Google AdMob</b> (Google): ads and the consent form (User Messaging Platform). <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>.</li>
 <li><b>Google Analytics for Firebase and Firebase Crashlytics</b> (Google): statistics and crash reports, processed on our behalf. <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>.</li>
+<li><b>Supabase</b>: the game’s statistics and purchase-verification database in the European Union (Frankfurt), processed on our behalf. <a href="https://supabase.com/privacy">Privacy policy</a>.</li>
+<li><b>Google Play Games</b> (Google): optional sign-in, leaderboards and Saved Games for adult players. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 <li><b>Google Play, Google Play services and Google Play Billing</b> (Google): installation, payments, the rating card and in-app updates. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&amp;ldt=privacynotice">Google Payments Privacy Notice</a>.</li>
 <li><b>AppLovin</b>: ads through mediation. <a href="https://legal.applovin.com/privacy/">Privacy policy</a>.</li>
 <li><b>Unity Ads</b> (Unity): ads through mediation. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Privacy policy</a>.</li>
@@ -171,7 +175,7 @@
 <h2 id="rights">Your rights</h2>
 <h3>European Economic Area, United Kingdom and Switzerland</h3>
 <p>You have the right to access your personal data, to have it corrected or deleted, to restrict or object to its processing, to receive it in a portable format, and to withdraw your consent at any time without affecting processing that took place before. You may also complain to the data protection authority of your country: in the EU, see the <a href="https://www.edpb.europa.eu/about-edpb/our-members_en">list of the European Data Protection Board</a>; in the UK, the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
-<p>The game has no accounts and keeps no data on any server of ours, so we hold nothing that names you. Most of your data is on your phone, where you control it; our partners hold the rest under their policies, and you can also contact them directly. Write to us and we will help with any request.</p>
+<p>Guest play does not require an account or your contact details. If you choose Google Play Games, Google manages your account and its cloud copies. We store pseudonymous statistics and purchase records as described above. For data access or deletion requests, contact us. We will verify that the request relates to your data and help you exercise your rights.</p>
 <p><b>Withdrawing consent:</b> open Privacy settings in the game’s Settings screen (shown where Google’s consent rules apply to you), delete or reset your advertising ID in the phone’s settings, or uninstall the game.</p>
 
 <h3>California and other US states</h3>
@@ -182,22 +186,25 @@
 <h2 id="retention">How long data is kept</h2>
 <ul>
 <li><b>Data on your phone:</b> until you uninstall the game or clear its storage.</li>
-<li><b>Analytics:</b> event data linked to an installation is kept for the retention period set in our Firebase project, which is at most 14 months; after that, only aggregated reports remain.</li>
+<li><b>Analytics:</b> event data linked to an installation is kept in Firebase for up to 14 months and in Supabase for up to 26 months. Installation identifiers are pseudonymous. Aggregated reports may be retained longer.</li>
+<li><b>Saved Games and Play Games records:</b> Google stores them in your Play Games account under its own retention and privacy settings.</li>
 <li><b>Crash reports:</b> 90 days in Firebase Crashlytics.</li>
 <li><b>Ad data:</b> as set out in each ad partner’s privacy policy.</li>
-<li><b>Purchase records:</b> Google keeps them under its own privacy policy.</li>
+<li><b>Purchase records:</b> Google keeps them under its own privacy policy. Our pseudonymous receipt records are retained as needed to provide and restore purchases, prevent duplicate delivery and fraud, resolve disputes and comply with applicable legal obligations.</li>
 <li><b>Messages you send us:</b> as long as we need them to answer you and complete your request.</li>
 </ul>
 
 <h2 id="delete">Deleting your data</h2>
 <ul>
-<li><b>On your phone.</b> Uninstalling the game deletes everything it stored on your phone. To start over without uninstalling, open the phone’s Settings → Apps → Tabi Tower → Storage → Clear storage. Permanent purchases such as “No ads” return from Google Play the next time the game starts; coins already credited are part of your progress and are deleted with it. A copy kept in an Android backup can be deleted in the backup settings of your Google account.</li>
+<li><b>Google Play Games.</b> Use the <a href="https://support.google.com/googleplay/answer/9130646">Google Play Games data deletion controls</a> to remove this game's cloud data and scores. Disconnect or delete the cloud data before clearing local storage if you wish to start a new city without restoring the previous cloud copy.</li>
+<li><b>Purchase recovery and data requests.</b> Contact support@tabimobile.com about a purchase, including the Google Play order number if available. We will verify that the request relates to your purchase before sharing or restoring anything. We handle requests to delete transaction-related data subject to necessary fraud-prevention and legal retention.</li>
+<li><b>On your phone.</b> Uninstalling the game deletes everything it stored on your phone. To start over without uninstalling, open the phone’s Settings → Apps → Tabi Tower → Storage → Clear storage. Permanent purchases such as “No ads” return from Google Play the next time the game starts; the balance of coins already credited is part of your local progress. In versions supporting purchase recovery, a private recovery code allows verified purchase records to be retrieved. Use your saved game to restore your actual remaining balance and progress. A copy kept in an Android backup can be deleted in the backup settings of your Google account.</li>
 <li><b>Analytics and crash data.</b> This data is linked only to random identifiers of the installation, which the game does not show, so we cannot find a particular player’s records from a name or an email address. After you uninstall the game or clear its storage, the game gets new identifiers and the old records are no longer linked to your phone; they are deleted automatically when their retention period ends. If you want us to try to delete them sooner, write to <a href="mailto:support@tabimobile.com">support@tabimobile.com</a> and we will do what Firebase’s tools allow.</li>
 <li><b>Ad data.</b> Delete or reset your advertising ID in the phone’s settings, and use the tools that each ad partner describes in its privacy policy.</li>
 </ul>
 
 <h2 id="security">Security</h2>
-<p>Data leaves your phone only through the software of Google and our ad partners, over encrypted connections (HTTPS); the game sends nothing to any server of its own. Your saved game sits in the game’s private storage, which Android protects from other apps. Every purchase is checked against Google’s signature before it is credited, and error reports from the game’s own code are cleaned of text that could identify you before they are sent. No system is perfectly secure, but we keep the data that leaves your phone to what the game needs.</p>
+<p>Data is sent over encrypted connections (HTTPS) to Google, the ad partners described above and Supabase. Your saved game sits in the game’s private storage, which Android protects from other apps; optional Saved Games copies are handled by Google. Purchases are checked against Google’s signature before crediting in supported versions. The server-verification feature additionally checks purchases using Google’s publisher API before delivery. Game error reports are filtered to remove identifying text before sending. We limit transmitted data to what the game needs.</p>
 
 <h2 id="transfers">International transfers</h2>
 <p>Google and our ad partners process data in the United States and in other countries whose data protection laws may differ from those of your country. When they transfer personal data out of the EEA, the UK or Switzerland, they rely on safeguards recognised by law, such as the European Commission’s Standard Contractual Clauses or the EU–US Data Privacy Framework.</p>
