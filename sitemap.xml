@@ -1280,4 +1280,10 @@
 <xhtml:link rel="alternate" hreflang="ja" href="https://tabimobile.com/terms.ja.html"/>
 <xhtml:link rel="alternate" hreflang="ko" href="https://tabimobile.com/terms.ko.html"/>
 </url>
+<url><loc>https://tabimobile.com/tower/</loc></url>
+<url><loc>https://tabimobile.com/tower/ru/</loc></url>
+<url><loc>https://tabimobile.com/tower/es/</loc></url>
+<url><loc>https://tabimobile.com/tower/de/</loc></url>
+<url><loc>https://tabimobile.com/tower/fr/</loc></url>
+<url><loc>https://tabimobile.com/tower/pt/</loc></url>
 </urlset>
