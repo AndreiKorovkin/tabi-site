@@ -68,3 +68,5 @@ footer{border-top:1px solid #a6caec20;color:#a6bad0;font-size:13px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 
 .demo-frame{height:auto;aspect-ratio:auto}.demo-shell{max-width:306px}.hero h1,.mode h3{overflow-wrap:anywhere;hyphens:auto}.mode{min-width:0}.lead,.mode p{text-wrap:pretty}@media(max-width:365px){.hero h1{font-size:33px}}
+
+.cta.trial{background:#183662;color:white;border:1px solid #6399d4}.cta.trial:hover,.cta.trial:focus-visible{background:#244a7d}

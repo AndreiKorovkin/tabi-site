@@ -48,7 +48,7 @@
 <li>Guest play does not require an account. Adult players may optionally sign in to Google Play Games in supported versions. We do not ask for your email address or phone number.</li>
 <li>Your game progress and its backup are saved on your phone. Supported versions can also synchronise progress with your Google Play Games account if you sign in.</li>
 <li>Players aged 18 or over can choose to share new Endless Tower scores under a game-generated alias. This is a separate choice on each installation. See <a href="#competition">Leaderboards</a>.</li>
-<li>The game asks for permission to send reminders after you build your first home. You can turn reminders off. It does not request location, camera, microphone, contacts, photos or files.</li>
+<li>Reminders are optional. The game asks for Android notification permission only if you turn them on. You can choose a time and topic or turn them off in Settings. It does not request location, camera, microphone, contacts, photos or files.</li>
 <li>The game is free. It is funded by ads, served by Google AdMob and the ad networks it works with, and by optional purchases made through Google Play.</li>
 <li>Google Analytics for Firebase, Firebase Crashlytics and the game’s own pseudonymous statistics tell us how the game is played and when it fails. They never receive your advertising ID.</li>
 <li>A neutral question about your year of birth sets the game up for your age. Children and players under 16 see only non-personalised ads suitable for all ages and are never asked for consent.</li>
@@ -80,6 +80,8 @@
 
 <h2 id="collect">Data that leaves your phone, and why</h2>
 <p>The game sends data only to Google, to Supabase (the host of the game’s statistics, competition and purchase-verification services) and to the ad networks listed under <a href="#partners">Partners</a>, always over encrypted connections.</p>
+
+<p>For adult players with analytics enabled, ad reports can include the format, amount, currency and precision of an ad revenue estimate. This measurement helps us compare ad earnings with player retention. The game does not include the ad response ID or advertising ID in this event.</p>
 
 <h3>Device and advertising identifiers</h3>
 <p>To deliver ads, Google AdMob and the ad networks it works with receive your device’s advertising ID and app set ID. For a child, Google’s ads software leaves the advertising ID out of ad requests (see <a href="#children">Children</a>). For statistics and crash reports, Firebase uses random identifiers that it creates for this installation of the game (the app instance ID and the Firebase installation ID). The game switches off Firebase’s collection of the advertising ID and the Android ID for every player.</p>
