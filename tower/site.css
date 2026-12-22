@@ -49,10 +49,10 @@ h2{font-size:clamp(27px,3.8vw,42px);line-height:1.15;letter-spacing:-.025em;marg
 figure{margin:0;padding:14px;background:#1b2f48;border:1px solid #45658180;border-radius:19px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
 figure img{width:min(100%,240px);height:auto;max-height:450px;object-fit:contain;display:block;border-radius:12px;box-shadow:0 7px 26px #0e1a3366}
 figcaption{padding:15px 7px 4px;color:#e3edf8;text-align:center;font-size:14px;font-weight:600}
-.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .mode{min-height:185px;background:linear-gradient(140deg,#1c344f,#16283f);border:1px solid #3c5976;border-radius:14px;padding:22px 18px}
 .mode-mark{width:38px;height:5px;border-radius:3px;background:var(--accent,var(--cyan));margin-bottom:20px}
-.mode-0{--accent:#69d0f9}.mode-1{--accent:#ff8a7a}.mode-2{--accent:#81db9a}.mode-3{--accent:#ffce59}
+.mode-0{--accent:#69d0f9}.mode-1{--accent:#ff8a7a}.mode-2{--accent:#81db9a}
 .mode h3{margin-bottom:9px;font-size:19px;line-height:1.2}
 .mode p{margin:0;font-size:14px;color:#c0d0e3}
 .closing{text-align:center;background:radial-gradient(ellipse at 50% 120%,#32648b55,transparent 70%);padding:56px 0}
@@ -62,9 +62,9 @@ footer{border-top:1px solid #a6caec20;color:#a6bad0;font-size:13px}
 .foot-inner{min-height:90px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .foot-links{display:flex;gap:20px;flex-wrap:wrap}
 .foot-links a:hover{text-decoration:underline}
-@media(max-width:850px){.hero-grid{gap:34px;padding:45px 0;min-height:auto}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.wrap{width:calc(100% - 34px)}.mast-inner{min-height:65px;gap:10px}.brand{gap:8px;font-size:15px}.brand img{width:35px;height:35px}nav{display:none}.hero-grid{grid-template-columns:1fr;padding:38px 0 42px;gap:37px}.hero h1{font-size:clamp(38px,11vw,57px)}.hero-meta{font-size:12px}.lead{font-size:17px}.demo-shell{width:min(100%,310px)}.demo-shell::before{inset:25px -20px}.section{padding:40px 0}.gallery{gap:9px}.gallery figure{padding:6px;border-radius:12px}.gallery figure img{border-radius:7px}.gallery figcaption{font-size:11px;padding:8px 3px}.mode-grid{gap:9px}.mode{padding:16px 12px;min-height:180px}.mode h3{font-size:16px}.mode p{font-size:13px}.closing{padding:36px 0}.foot-inner{padding:17px 0}}
+@media(max-width:850px){.hero-grid{gap:34px;padding:45px 0;min-height:auto}.mode{padding:18px 14px}}
+@media(max-width:640px){.wrap{width:calc(100% - 34px)}.mast-inner{min-height:65px;gap:10px}.brand{gap:8px;font-size:15px}.brand img{width:35px;height:35px}nav{display:none}.hero-grid{grid-template-columns:1fr;padding:38px 0 42px;gap:37px}.hero h1{font-size:clamp(38px,11vw,57px)}.hero-meta{font-size:12px}.lead{font-size:17px}.demo-shell{width:min(100%,310px)}.demo-shell::before{inset:25px -20px}.section{padding:40px 0}.gallery{gap:9px}.gallery figure{padding:6px;border-radius:12px}.gallery figure img{border-radius:7px}.gallery figcaption{font-size:11px;padding:8px 3px}.mode-grid{grid-template-columns:1fr;gap:12px}.mode{padding:18px;min-height:0}.mode-mark{margin-bottom:12px}.mode h3{font-size:16px}.mode p{font-size:13px}.closing{padding:36px 0}.foot-inner{padding:17px 0}}
 @media(max-width:520px){.gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(68%,240px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding-bottom:10px}.gallery figure{scroll-snap-align:start;padding:9px}.gallery figcaption{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 
-.demo-frame{height:auto;aspect-ratio:auto}.demo-shell{max-width:306px}.hero h1,.mode h3{overflow-wrap:anywhere;hyphens:auto}.mode{min-width:0}.lead,.mode p{text-wrap:pretty}@media(max-width:365px){.mode-grid{grid-template-columns:1fr}.mode{min-height:0}.hero h1{font-size:33px}}
+.demo-frame{height:auto;aspect-ratio:auto}.demo-shell{max-width:306px}.hero h1,.mode h3{overflow-wrap:anywhere;hyphens:auto}.mode{min-width:0}.lead,.mode p{text-wrap:pretty}@media(max-width:365px){.hero h1{font-size:33px}}

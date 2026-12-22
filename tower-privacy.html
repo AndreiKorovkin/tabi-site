@@ -31,22 +31,23 @@
 </head>
 <body>
 <main>
-<nav class="docs" aria-label="Contents"><a href="#collect">Data we collect</a><a href="#ads">Ads</a><a href="#children">Children</a><a href="#rights">Your rights</a><a href="#delete">Deleting data</a><a href="#contact">Contact</a></nav>
+<nav class="docs" aria-label="Contents"><a href="#collect">Data we collect</a><a href="#competition">Leaderboards</a><a href="#ads">Ads</a><a href="#children">Children</a><a href="#rights">Your rights</a><a href="#delete">Deleting data</a><a href="#contact">Contact</a></nav>
 
 <section id="main">
 <h1>Tabi: Tower &amp; City Builder — Privacy Policy</h1>
-<p class="sub">Effective 21 December 2026.</p>
+<p class="sub">Updated 22 December 2026.</p>
 
 <p>This policy explains how the Android game Tabi: Tower &amp; City Builder (“the game”, shown on your phone as Tabi Tower) handles data. It applies only to the game. Our travel app Tabi is a separate product with its own privacy policy at <a href="https://tabimobile.com/privacy.html">tabimobile.com/privacy.html</a>; that policy does not apply to the game, and this policy does not apply to the travel app.</p>
 
 <h2 id="who">Who we are</h2>
 <p>The game is developed by Tabi Mobile (<a href="https://tabimobile.com">tabimobile.com</a>). Tabi Mobile decides how the game handles data and is responsible for it (the “controller” under the GDPR). For any question about privacy or this policy, or to exercise your rights, write to <a href="mailto:support@tabimobile.com">support@tabimobile.com</a>.</p>
-<p>Google processes analytics and crash reports for us as our processor, and Supabase stores the game’s pseudonymous statistics and purchase-verification records for us as our processor. Google AdMob and the other ad networks listed under <a href="#partners">Partners</a> handle the data they collect to deliver ads as independent controllers, under their own privacy policies.</p>
+<p>Google processes analytics and crash reports for us as our processor, and Supabase stores the game’s pseudonymous statistics, competition results and purchase-verification records for us as our processor. Google AdMob and the other ad networks listed under <a href="#partners">Partners</a> handle the data they collect to deliver ads as independent controllers, under their own privacy policies.</p>
 
 <h2 id="short">In short</h2>
 <ul>
 <li>Guest play does not require an account. Adult players may optionally sign in to Google Play Games in supported versions. We do not ask for your email address or phone number.</li>
 <li>Your game progress and its backup are saved on your phone. Supported versions can also synchronise progress with your Google Play Games account if you sign in.</li>
+<li>Players aged 18 or over can choose to share new Endless Tower scores under a game-generated alias. This is a separate choice on each installation. See <a href="#competition">Leaderboards</a>.</li>
 <li>The game asks for permission to send reminders after you build your first home. You can turn reminders off. It does not request location, camera, microphone, contacts, photos or files.</li>
 <li>The game is free. It is funded by ads, served by Google AdMob and the ad networks it works with, and by optional purchases made through Google Play.</li>
 <li>Google Analytics for Firebase, Firebase Crashlytics and the game’s own pseudonymous statistics tell us how the game is played and when it fails. They never receive your advertising ID.</li>
@@ -60,7 +61,7 @@
 <li>No precise (GPS) location. The game never asks for your location; Google and the ad networks estimate only an approximate location from your IP address (see below).</li>
 <li>No contacts, photos, videos, files, camera or microphone.</li>
 <li>Optional reminders use Android's notification permission on versions of Android that require it. The game also uses internet access, network state, vibration, Google Play billing and the advertising ID, together with permissions needed by the advertising SDKs for network status and ad measurement.</li>
-<li>No chat or friends list. Your year of birth stays on your phone. The game may display your chosen builder name and, if you opt in to Google Play Games, your Google gamer profile and records.</li>
+<li>No chat or friends list. Your year of birth stays on your phone. The game may display your chosen builder name and, if you opt in to Google Play Games, your Google gamer profile. Neither name is sent to the competition service.</li>
 </ul>
 
 <h2 id="device">Data stored on your phone</h2>
@@ -68,6 +69,7 @@
 <ul>
 <li>your game progress: coins, buildings and districts, upgrades, items, records, tasks and awards, and the days you played;</li>
 <li>your settings: sound, music, vibration and language;</li>
+<li>your choice about competition participation and any pending request to remove your scores, stored separately from your city save;</li>
 <li>the name you give your builder, if any;</li>
 <li>your answer to the age question (the year of birth);</li>
 <li>a record of the purchases already credited, so that no purchase is credited twice or lost;</li>
@@ -77,7 +79,7 @@
 <p>If Android backup is turned on, Android may include this data in the backup it keeps in your Google account, under Google’s control.</p>
 
 <h2 id="collect">Data that leaves your phone, and why</h2>
-<p>The game sends data only to Google, to Supabase (the host of the game’s statistics and purchase-verification database) and to the ad networks listed under <a href="#partners">Partners</a>, always over encrypted connections.</p>
+<p>The game sends data only to Google, to Supabase (the host of the game’s statistics, competition and purchase-verification services) and to the ad networks listed under <a href="#partners">Partners</a>, always over encrypted connections.</p>
 
 <h3>Device and advertising identifiers</h3>
 <p>To deliver ads, Google AdMob and the ad networks it works with receive your device’s advertising ID and app set ID. For a child, Google’s ads software leaves the advertising ID out of ad requests (see <a href="#children">Children</a>). For statistics and crash reports, Firebase uses random identifiers that it creates for this installation of the game (the app instance ID and the Firebase installation ID). The game switches off Firebase’s collection of the advertising ID and the Android ID for every player.</p>
@@ -99,7 +101,13 @@
 </ul>
 <p>Firebase also records by itself the first launch, sessions and their length, updates of the game, purchases made through Google Play (product, price and currency) and the source of the installation reported by Google Play. We use these statistics to understand how the game is played, to balance its difficulty and economy, and to fix problems. Events never contain your builder’s name, anything you type, or your year of birth. Analytics starts only after the age question and, where the law requires consent, only with your consent (see <a href="#consent">Consent and your choices</a>).</p>
 <p>The game also sends the same events, under the same consent, to its own statistics database, hosted by Supabase in the European Union (Frankfurt). With them go: a random number the game creates at its first launch and keeps only on your phone (it changes if you reinstall the game), the start, pauses and end of each session, the windows and screens opened and how long they stayed open, and at the start of each session the state of your game (coins, crystals, abilities in stock, records, residents, cities opened, designs bought, the number of purchases and whether ads are removed). This database holds no advertising ID, no Android ID, no name, nothing you type and no year of birth. These pseudonymous records are used to measure gameplay and diagnose failures. We keep these records for at most 26 months and then delete them.</p>
-<p>Adult players may sign in to Google Play Games in supported versions. Google Play Games supplies your player identifier and gamer name to the game, and receives your records for Google Play leaderboards. Saved Games keeps a copy of your game progress, including buildings, currency, earned items, style choices, records, purchase-credit references and purchase-recovery credentials, in your Google account to enable restoration on another device. Your year of birth and device settings are excluded from this copy. The game does not receive your email address through Play Games. Signing in is optional. Guest players can build and save cities locally. Saved Games may also contain private recovery codes. These enable verification of purchases made on another installation and should be kept confidential.</p>
+<p>Adult players may sign in to Google Play Games in supported versions. Google Play Games supplies your player identifier and gamer name to the game. This version does not submit scores to Google Play leaderboards. Saved Games keeps a copy of your game progress, including buildings, currency, earned items, style choices, records, purchase-credit references and purchase-recovery credentials, in your Google account to enable restoration on another device. Your year of birth, device settings and competition choice are excluded from this copy. The game does not receive your email address through Play Games. Signing in is optional. Guest players can build and save cities locally. Saved Games may also contain private recovery codes. These enable verification of purchases made on another installation and should be kept confidential.</p>
+
+<h3 id="competition">Optional Endless Tower leaderboards</h3>
+<p>In supported versions, the game makes the competition available only to players it can identify as 18 or older from their birth year. You can view the world and language tables and public profiles without joining. The service receives a confirmation that the age check passed and the requested table and game language or the alias you look up. Browsing before you join sends no private competition identifier. As with any online request, the server receives your IP address.</p>
+<p>To compete, open <b>Leaders</b>, choose <b>Join competition</b> and confirm. This choice applies on this installation only and is separate from Google sign-in and advertising preferences. The game submits only new Endless Tower runs. Once you join, the service uses your private competition identifier to show your own position when you open a table. To check scores and protect your entry, the service receives the participation confirmation, game language, run ticket and floor count. It records the start time and counts requests to prevent abuse.</p>
+<p>The game generates a private competition identifier from an installation-specific secret also used for purchase recovery. The ranking database stores a hash of this identifier to recognise your entries and handle deletion. The service receives neither the underlying secret nor your purchase history, Google account details, builder name, real name or birth year.</p>
+<p><b>What others can see.</b> The service assigns a random public alias. Other players can see your place, all-time and current weekly best scores, number of accepted runs and tier. Appearing in a language table can reveal your game language. Weekly groups match players by tier and performance. The service keeps weekly results and group assignments and uses your standing in the last week you played to determine promotion or relegation when you return. Weeks start on Monday at 00:00 UTC. See <a href="#remove-scores">how to remove your scores</a>.</p>
 
 <h3>Crash diagnostics</h3>
 <p>When the game crashes or meets an error, Firebase Crashlytics receives a report: the technical details of the error (the stack trace), the phone model, the Android version, the game version, the phone’s free memory and storage, and a Crashlytics installation identifier. Before an error from the game’s own code is sent, the game removes any quoted text from it, shortens web addresses to a file name, and replaces anything that looks like an email address, a token or a long number. Crash reports follow the same decision as analytics: none is sent before the age question and, where the law requires consent, none is sent without your consent to storing information on your phone. Until that decision, errors from the game’s own code wait only in the phone’s memory and are deleted if collection stays off; a crash report that Crashlytics keeps on your phone in the meantime is sent only if collection is turned on.</p>
@@ -137,8 +145,8 @@
 <ul class="partners">
 <li><b>Google AdMob</b> (Google): ads and the consent form (User Messaging Platform). <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>.</li>
 <li><b>Google Analytics for Firebase and Firebase Crashlytics</b> (Google): statistics and crash reports, processed on our behalf. <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a>.</li>
-<li><b>Supabase</b>: the game’s statistics and purchase-verification database in the European Union (Frankfurt), processed on our behalf. <a href="https://supabase.com/privacy">Privacy policy</a>.</li>
-<li><b>Google Play Games</b> (Google): optional sign-in, leaderboards and Saved Games for adult players. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><b>Supabase</b>: the game’s statistics, competition and purchase-verification services in the European Union (Frankfurt), processed on our behalf. <a href="https://supabase.com/privacy">Privacy policy</a>.</li>
+<li><b>Google Play Games</b> (Google): optional sign-in and Saved Games for adult players. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 <li><b>Google Play, Google Play services and Google Play Billing</b> (Google): installation, payments, the rating card and in-app updates. <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&amp;ldt=privacynotice">Google Payments Privacy Notice</a>.</li>
 <li><b>AppLovin</b>: ads through mediation. <a href="https://legal.applovin.com/privacy/">Privacy policy</a>.</li>
 <li><b>Unity Ads</b> (Unity): ads through mediation. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Privacy policy</a>.</li>
@@ -167,7 +175,7 @@
 
 <h2 id="legal">Legal bases (EEA, UK and Switzerland)</h2>
 <ul>
-<li><b>Consent:</b> personalised ads; storing and reading information on your phone for ads, analytics and crash reports where consent is required; the use of analytics data to measure ads.</li>
+<li><b>Consent.</b> We rely on your consent to enter the competition and publish your pseudonymous results. We ask separately for consent to personalised ads, to storing and reading information on your phone for ads, analytics and crash reports where required, and to using analytics data to measure ads.</li>
 <li><b>Legitimate interests:</b> crash reports where no consent is required, and the security of the game; non-personalised or limited ads, which keep the game free; fraud prevention.</li>
 <li><b>Performance of a contract:</b> processing your purchases and delivering what you bought.</li>
 </ul>
@@ -175,11 +183,11 @@
 <h2 id="rights">Your rights</h2>
 <h3>European Economic Area, United Kingdom and Switzerland</h3>
 <p>You have the right to access your personal data, to have it corrected or deleted, to restrict or object to its processing, to receive it in a portable format, and to withdraw your consent at any time without affecting processing that took place before. You may also complain to the data protection authority of your country: in the EU, see the <a href="https://www.edpb.europa.eu/about-edpb/our-members_en">list of the European Data Protection Board</a>; in the UK, the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
-<p>Guest play does not require an account or your contact details. If you choose Google Play Games, Google manages your account and its cloud copies. We store pseudonymous statistics and purchase records as described above. For data access or deletion requests, contact us. We will verify that the request relates to your data and help you exercise your rights.</p>
-<p><b>Withdrawing consent:</b> open Privacy settings in the game’s Settings screen (shown where Google’s consent rules apply to you), delete or reset your advertising ID in the phone’s settings, or uninstall the game.</p>
+<p>Guest play does not require an account or your contact details. If you choose Google Play Games, Google manages your account and its cloud copies. We store pseudonymous statistics, optional competition records and purchase records as described above. For data access or deletion requests, contact us. We will verify that the request relates to your data and help you exercise your rights.</p>
+<p><b>Withdrawing consent.</b> For competition results, use <a href="#remove-scores">Remove my scores</a>. For advertising and analytics, open Privacy settings in the game’s Settings screen (shown where Google’s consent rules apply to you), delete or reset your advertising ID in the phone’s settings, or uninstall the game.</p>
 
 <h3>California and other US states</h3>
-<p>Through Google and our ad partners, the game collects these categories of personal information under the California Consumer Privacy Act as amended by the California Privacy Rights Act (CCPA): identifiers (advertising ID, app set ID, app instance ID, IP address); internet or other electronic network activity (gameplay events, ad interactions, crash reports); commercial information (records of purchases, handled by Google Play); and approximate location derived from the IP address. This information comes from your phone and is used for the purposes described above.</p>
+<p>Through Google, Supabase and our ad partners, the game collects these categories of personal information under the California Consumer Privacy Act as amended by the California Privacy Rights Act (CCPA): identifiers (advertising ID, app set ID, app instance ID, IP address, competition identifier and alias); internet or other electronic network activity (gameplay events, competition results, ad interactions, crash reports); commercial information (records of purchases, handled by Google Play); and approximate location derived from the IP address. This information comes from your phone and is used for the purposes described above.</p>
 <p>We do not sell personal information for money. The ad networks’ use of identifiers to show personalised ads may count as “selling” or “sharing” for cross-context behavioural advertising under California law. We do not collect sensitive personal information, and we do not knowingly sell or share the personal information of children under 13.</p>
 <p>You have the right to know what personal information is collected, to have it deleted or corrected, to opt out of its sale or sharing, and not to be discriminated against for using these rights. To opt out, delete your advertising ID or opt out of personalised ads in the phone’s settings, and use Privacy settings in the game if it appears for you. For any other request, write to <a href="mailto:support@tabimobile.com">support@tabimobile.com</a>. You may act through an authorised agent; we may ask you to confirm the request.</p>
 
@@ -187,7 +195,8 @@
 <ul>
 <li><b>Data on your phone:</b> until you uninstall the game or clear its storage.</li>
 <li><b>Analytics:</b> event data linked to an installation is kept in Firebase for up to 14 months and in Supabase for up to 26 months. Installation identifiers are pseudonymous. Aggregated reports may be retained longer.</li>
-<li><b>Saved Games and Play Games records:</b> Google stores them in your Play Games account under its own retention and privacy settings.</li>
+<li><b>Competition.</b> The competition service keeps your pseudonymous profile, scores and weekly history until removal. The service periodically clears run sessions older than 24 hours and request counters older than one hour. This cleanup runs when the service handles requests, so records may remain longer during quiet periods. Profile removal also clears these records.</li>
+<li><b>Saved Games.</b> Google stores cloud saves in your Play Games account under its own retention and privacy settings.</li>
 <li><b>Crash reports:</b> 90 days in Firebase Crashlytics.</li>
 <li><b>Ad data:</b> as set out in each ad partner’s privacy policy.</li>
 <li><b>Purchase records:</b> Google keeps them under its own privacy policy. Our pseudonymous receipt records are retained as needed to provide and restore purchases, prevent duplicate delivery and fraud, resolve disputes and comply with applicable legal obligations.</li>
@@ -196,7 +205,9 @@
 
 <h2 id="delete">Deleting your data</h2>
 <ul>
-<li><b>Google Play Games.</b> Use the <a href="https://support.google.com/googleplay/answer/9130646">Google Play Games data deletion controls</a> to remove this game's cloud data and scores. Disconnect or delete the cloud data before clearing local storage if you wish to start a new city without restoring the previous cloud copy.</li>
+<li id="remove-scores"><b>Competition.</b> Open <b>Leaders → Remove my scores</b> and confirm. Sharing stops immediately. Once the server accepts the request, it deletes your competition profile, scores, weekly entries and associated session and request records. Your local city, local records and purchases remain. If the request fails, the game keeps it on this device. You can retry in Leaders. The game also retries at startup and when connectivity returns if the adult age check is satisfied.</li>
+<li><b>Resetting or reinstalling.</b> Resetting progress in the game pauses sharing and keeps the removal option available. Your existing scores remain visible until removed. Resetting, uninstalling, clearing storage and deleting a Google cloud save do not by themselves delete competition entries. Before uninstalling, clearing storage or changing devices, request removal and wait until the pending notice disappears. Losing the installation identifier may prevent the new installation from managing the old entry. If this happens, <a href="#contact">contact us</a> with the public alias if available. We may need to verify the request. Never send us private recovery codes.</li>
+<li><b>Google Play Games.</b> Use the <a href="https://support.google.com/googleplay/answer/9130646">Google Play Games data deletion controls</a> to remove this game’s Google cloud data. Disconnect or delete the cloud data before clearing local storage if you wish to start a new city without restoring the previous cloud copy.</li>
 <li><b>Purchase recovery and data requests.</b> Contact support@tabimobile.com about a purchase, including the Google Play order number if available. We will verify that the request relates to your purchase before sharing or restoring anything. We handle requests to delete transaction-related data subject to necessary fraud-prevention and legal retention.</li>
 <li><b>On your phone.</b> Uninstalling the game deletes everything it stored on your phone. To start over without uninstalling, open the phone’s Settings → Apps → Tabi Tower → Storage → Clear storage. Permanent purchases such as “No ads” return from Google Play the next time the game starts; the balance of coins already credited is part of your local progress. In versions supporting purchase recovery, a private recovery code allows verified purchase records to be retrieved. Use your saved game to restore your actual remaining balance and progress. A copy kept in an Android backup can be deleted in the backup settings of your Google account.</li>
 <li><b>Analytics and crash data.</b> This data is linked only to random identifiers of the installation, which the game does not show, so we cannot find a particular player’s records from a name or an email address. After you uninstall the game or clear its storage, the game gets new identifiers and the old records are no longer linked to your phone; they are deleted automatically when their retention period ends. If you want us to try to delete them sooner, write to <a href="mailto:support@tabimobile.com">support@tabimobile.com</a> and we will do what Firebase’s tools allow.</li>
